@@ -1,12 +1,65 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#063d2b">
   <title>Tijara — Votre commerce, partout en Afrique</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Bienvenue sur Tijara</h1>
-  <p>Créez votre propre boutique en ligne et développez votre commerce partout en Afrique.</p>
+
+<header>
+  <div class="logo">TIJARA.</div>
+  <nav>
+    <button data-language="fr">FR</button>
+    <button data-language="ar">عربي</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p>LE COMMERCE AFRICAIN CHANGE</p>
+    <h1 data-translate="welcome">Bienvenue sur Tijara</h1>
+    <p data-translate="description">
+      Votre commerce, partout en Afrique.
+    </p>
+    <a href="#features" class="btn" data-translate="start">
+      Créer ma boutique
+    </a>
+  </section>
+
+  <section class="features" id="features">
+    <h2 data-translate="features">
+      Tout pour développer votre commerce
+    </h2>
+
+    <div class="feature">
+      <h3>🏪</h3>
+      <p data-translate="stores">Votre propre boutique en ligne</p>
+    </div>
+
+    <div class="feature">
+      <h3>📦</h3>
+      <p data-translate="orders">Gestion simple des commandes</p>
+    </div>
+
+    <div class="feature">
+      <h3>🚚</h3>
+      <p data-translate="delivery">Paiement à la livraison</p>
+    </div>
+
+    <div class="feature">
+      <h3>🌍</h3>
+      <p data-translate="languages">Français et arabe</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Tijara — Le commerce sans frontières.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
