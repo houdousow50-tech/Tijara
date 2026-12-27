@@ -1,718 +1,559 @@
-/* TIJARA — JAVASCRIPT
-   Langues, thèmes, tarifs, animations et formulaires.
-   Supabase sera activé après configuration de ses clés publiques.
-*/
+/* =========================================================
+   TIJARA — SCRIPT.JS
+   Interactions, animations, tarifs et navigation
+   ========================================================= */
 
 "use strict";
 
-/* 1. CONFIGURATION SUPABASE */
+document.addEventListener("DOMContentLoaded", () => {
 
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = ""; 
-// Utilise uniquement la clé publique anon/publishable.
-// Ne mets JAMAIS la clé secrète service_role ici.
+  /* -----------------------------
+     OUTILS
+  ----------------------------- */
 
-/* 2. FORMULES ET TARIFS — EXEMPLES À CONFIRMER */
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
 
-const PLANS = [
-  {limit:50, fr:"Gratuit", ar:"مجاني", price:0},
-  {limit:300, fr:"Starter", ar:"المبتدئة", price:299},
-  {limit:1500, fr:"Business", ar:"الأعمال", price:599},
-  {limit:2999, fr:"Pro", ar:"احترافية", price:1199}
-];
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
 
-const PACKS = [
-  {fr:"Nom de domaine personnalisé",ar:"نطاق خاص",price:300},
-  {fr:"Messages aux clients",ar:"رسائل للعملاء",price:400},
-  {fr:"Statistiques avancées",ar:"إحصائيات متقدمة",price:250},
-  {fr:"Accès pour plusieurs membres",ar:"إمكانية وصول عدة أعضاء",price:500}
-];
-
-const BILLING = [
-  {months:1,discount:0,fr:"Mensuel",ar:"شهري"},
-  {months:3,discount:.10,fr:"Trimestriel · −10 %",ar:"ربع سنوي · خصم 10٪"},
-  {months:12,discount:.20,fr:"Annuel · −20 %",ar:"سنوي · خصم 20٪"}
-];
-
-/* 3. OUTILS */
-
-const $ = (selector, root=document) => root.querySelector(selector);
-const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-
-const safeStore = {
-  get(key) {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-
-  set(key,value) {
-    try {
-      localStorage.setItem(key,value);
-    } catch {}
-  }
-};
-
-let language = safeStore.get("tijara-language")==="ar" ? "ar" : "fr";
-let billingIndex = 0;
-let supabaseClient = null;
-let supabasePromise = null;
-let lastOpener = null;
-let priceFrame = 0;
-
-const translate = (fr,ar) => language==="ar" ? ar : fr;
-
-const formatNumber = value =>
-  new Intl.NumberFormat(language==="ar"?"ar":"fr-FR").format(value);
-
-/* 4. SIMULATEUR DE TARIFS */
-
-function renderPricing() {
-  const bill = $("#bill");
-  const packs = $("#packs");
-
-  if(!bill || !packs) return;
-
-  bill.innerHTML = BILLING.map((item,index) => `
-    <button
-      type="button"
-      data-billing="${index}"
-      class="${index===billingIndex?"on":""}"
-      aria-pressed="${index===billingIndex}">
-      ${item[language]}
-    </button>
-  `).join("");
-
-  packs.innerHTML = PACKS.map((item,index) => `
-    <label class="pack">
-      <input
-        type="checkbox"
-        value="${index}"
-        aria-label="${item[language]}">
-      <span>${item[language]}</span>
-      <b>+${formatNumber(item.price)} MRU</b>
-    </label>
-  `).join("");
-
-  updatePrice();
-}
-
-function updatePrice() {
-  const usage = $("#usage");
-  const usageOut = $("#usageOut");
-  const total = $("#total");
-  const save = $("#save");
-  const whatsapp = $("#wa");
-
-  if(!usage || !total || !save) return;
-
-  const orderCount = Number(usage.value);
-  const billing = BILLING[billingIndex];
-
-  const selectedPlan = PLANS.find(
-    plan => orderCount <= plan.limit
-  );
-
-  const isCustom = !selectedPlan;
-
-  const selectedPacks = $$("#packs input:checked")
-    .map(input => PACKS[Number(input.value)]);
-
-  const monthlyBase = isCustom ? 0 : selectedPlan.price;
-
-  const addons = selectedPacks.reduce(
-    (sum,item) => sum + item.price,
-    0
-  );
-
-  const monthlyBeforeDiscount = monthlyBase + addons;
-
-  const monthlyAfterDiscount = Math.round(
-    monthlyBeforeDiscount * (1-billing.discount)
-  );
-
-  const totalPeriod = monthlyAfterDiscount * billing.months;
-
-  if(usageOut) {
-    usageOut.textContent = formatNumber(orderCount);
-  }
-
-  total.textContent = isCustom
-    ? translate("Sur devis","حسب الطلب")
-    : `${formatNumber(monthlyAfterDiscount)} MRU`;
-
-  save.textContent = isCustom
-    ? translate(
-        "Formule Entreprise — parlons de vos besoins.",
-        "باقة المؤسسات — تواصل معنا لتحديد احتياجاتك."
-      )
-    : billing.months===1
-      ? `${selectedPlan[language]} · ${translate("par mois","شهرياً")}${addons ? ` · ${formatNumber(addons)} MRU ${translate("d’options","إضافات")}` : ""}`
-      : `${translate("Total sur","الإجمالي لمدة")} ${billing.months} ${translate("mois","أشهر")} : ${formatNumber(totalPeriod)} MRU · ${translate("soit","أي")} ${formatNumber(monthlyAfterDiscount)} MRU/${translate("mois","شهر")}`;
-
-  if(whatsapp) {
-    const packNames = selectedPacks
-      .map(item => item.fr)
-      .join(", ");
-
-    const planName = isCustom
-      ? "Entreprise"
-      : selectedPlan.fr;
-
-    const message =
-      `Bonjour Tijara, je souhaite des informations sur la formule ${planName}. ` +
-      `Volume : ${orderCount} commandes/mois. ` +
-      `Facturation : ${billing.fr}. ` +
-      `Estimation : ${total.textContent}. ` +
-      `Options : ${packNames || "Aucune"}.`;
-
-    whatsapp.href =
-      `https://wa.me/22241375308?text=${encodeURIComponent(message)}`;
-  }
-
-  $$("#bill button").forEach((button,index) => {
-    const active = index===billingIndex;
-
-    button.classList.toggle("on",active);
-
-    button.setAttribute(
-      "aria-pressed",
-      String(active)
-    );
-  });
-}
-
-function schedulePrice() {
-  if(priceFrame) {
-    cancelAnimationFrame(priceFrame);
-  }
-
-  priceFrame = requestAnimationFrame(() => {
-    priceFrame = 0;
-    updatePrice();
-  });
-}
-
-/* 5. LANGUE FRANÇAISE / ARABE */
-
-function setLanguage(nextLanguage) {
-  language = nextLanguage==="ar" ? "ar" : "fr";
-
-  safeStore.set("tijara-language",language);
-
-  document.documentElement.lang = language;
-
-  document.documentElement.dir =
-    language==="ar" ? "rtl" : "ltr";
-
-  $$("[data-fr][data-ar]").forEach(element => {
-    const value = element.dataset[language];
-
-    if(value!==undefined && element.innerHTML!==value) {
-      element.innerHTML = value;
-    }
-  });
-
-  const translations = {
-    "E-mail":"البريد الإلكتروني",
-    "Mot de passe":"كلمة المرور",
-    "Nom complet":"الاسم الكامل",
-    "Mot de passe (8 min.)":"كلمة المرور (8 أحرف على الأقل)",
-    "+222 / indicatif de votre pays":"رقم الهاتف مع رمز الدولة"
+  const debounce = (callback, delay = 350) => {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => callback(...args), delay);
+    };
   };
 
-  $$(".pane input").forEach(input => {
-    if(!input.dataset.originalPlaceholder) {
-      input.dataset.originalPlaceholder = input.placeholder;
+  /* -----------------------------
+     NOTIFICATIONS
+  ----------------------------- */
+
+  function notify(message, type = "success") {
+    let container = $(".toast-container");
+
+    if (!container) {
+      container = document.createElement("div");
+      container.className = "toast-container";
+      container.setAttribute("aria-live", "polite");
+      document.body.appendChild(container);
     }
 
-    input.placeholder = language==="ar"
-      ? translations[input.dataset.originalPlaceholder] ||
-        input.dataset.originalPlaceholder
-      : input.dataset.originalPlaceholder;
-  });
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+    toast.textContent = message;
 
-  const languageButton = $("#languageBtn");
+    container.appendChild(toast);
 
-  if(languageButton) {
-    languageButton.textContent =
-      language==="fr" ? "عربي" : "FR";
+    requestAnimationFrame(() => toast.classList.add("show"));
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
   }
 
-  renderPricing();
-}
+  /* -----------------------------
+     MENU MOBILE
+  ----------------------------- */
 
-/* 6. PALETTES DE COULEURS */
+  const menuButton = $("[data-menu-toggle]");
+  const mobileMenu = $("[data-mobile-menu]");
 
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  safeStore.set("tijara-theme",theme);
-}
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener("click", () => {
+      const opened = mobileMenu.classList.toggle("active");
 
-const themes = ["lime","violet","nuit"];
+      menuButton.setAttribute("aria-expanded", String(opened));
+      document.body.classList.toggle("menu-open", opened);
+    });
 
-const savedTheme = safeStore.get("tijara-theme");
-
-setTheme(
-  themes.includes(savedTheme)
-    ? savedTheme
-    : "lime"
-);
-
-/* 7. OUVERTURE ET FERMETURE DES FORMULAIRES */
-
-function openAuth(tab,opener) {
-  const modal = $("#authModal");
-  const auth = $("#auth");
-
-  if(!modal || !auth) return;
-
-  lastOpener = opener || document.activeElement;
-
-  auth.classList.toggle("reg",tab==="signup");
-
-  $("#demoMessage").textContent = "";
-
-  modal.classList.add("open");
-
-  modal.setAttribute("aria-hidden","false");
-
-  document.body.style.overflow = "hidden";
-
-  const target = tab==="signup"
-    ? $("#signupForm input")
-    : $("#loginForm input");
-
-  window.setTimeout(() => target?.focus(),100);
-
-  loadSupabase().catch(() => {});
-}
-
-function closeAuth() {
-  const modal = $("#authModal");
-
-  if(!modal) return;
-
-  modal.classList.remove("open");
-
-  modal.setAttribute("aria-hidden","true");
-
-  document.body.style.overflow = "";
-
-  lastOpener?.focus?.();
-}
-
-function switchAuth(tab) {
-  const auth = $("#auth");
-
-  auth?.classList.toggle("reg",tab==="signup");
-
-  $("#demoMessage").textContent = "";
-
-  const target = tab==="signup"
-    ? $("#signupForm input")
-    : $("#loginForm input");
-
-  window.setTimeout(() => target?.focus(),180);
-}
-
-/* 8. CHARGEMENT DIFFÉRÉ DE SUPABASE */
-
-function loadSupabase() {
-  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    return Promise.resolve(null);
+    $$("a", mobileMenu).forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        document.body.classList.remove("menu-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
-  if(supabaseClient) {
-    return Promise.resolve(supabaseClient);
-  }
+  /* -----------------------------
+     NAVBAR AU DÉFILEMENT
+  ----------------------------- */
 
-  if(supabasePromise) {
-    return supabasePromise;
-  }
+  const navbar = $(".navbar, header");
 
-  supabasePromise = new Promise((resolve,reject) => {
-    const script = document.createElement("script");
+  let lastScroll = 0;
+  let ticking = false;
 
-    script.src =
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
 
-    script.async = true;
+    ticking = true;
 
-    script.onload = () => {
-      try {
-        supabaseClient = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_ANON_KEY
-        );
+    requestAnimationFrame(() => {
+      const currentScroll = window.scrollY;
 
-        resolve(supabaseClient);
-      } catch(error) {
-        supabasePromise = null;
-        reject(error);
+      if (navbar) {
+        navbar.classList.toggle("scrolled", currentScroll > 40);
       }
-    };
 
-    script.onerror = () => {
-      script.remove();
+      lastScroll = currentScroll;
+      ticking = false;
+    });
+  }, { passive: true });
 
-      supabasePromise = null;
+  /* -----------------------------
+     LANGUES FRANÇAIS / ARABE
+  ----------------------------- */
 
-      reject(
-        new Error("Impossible de charger le service de connexion.")
+  const translations = {
+    fr: {
+      "nav.home": "Accueil",
+      "nav.features": "Fonctionnalités",
+      "nav.pricing": "Tarifs",
+      "nav.login": "Connexion",
+      "nav.signup": "Créer ma boutique",
+      "hero.badge": "La nouvelle génération du commerce africain",
+      "hero.title": "Votre commerce mérite mieux.",
+      "hero.description": "Créez une boutique en ligne professionnelle et développez votre activité partout en Afrique.",
+      "hero.cta": "Créer ma boutique gratuitement",
+      "hero.demo": "Découvrir la plateforme"
+    },
+    ar: {
+      "nav.home": "الرئيسية",
+      "nav.features": "المميزات",
+      "nav.pricing": "الأسعار",
+      "nav.login": "تسجيل الدخول",
+      "nav.signup": "أنشئ متجرك",
+      "hero.badge": "الجيل الجديد من التجارة الأفريقية",
+      "hero.title": "تجارتك تستحق الأفضل.",
+      "hero.description": "أنشئ متجراً إلكترونياً احترافياً وطور نشاطك التجاري في جميع أنحاء أفريقيا.",
+      "hero.cta": "أنشئ متجرك مجاناً",
+      "hero.demo": "اكتشف المنصة"
+    }
+  };
+
+  function setLanguage(language) {
+    if (!translations[language]) return;
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+    $$("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      const translation = translations[language][key];
+
+      if (translation) element.textContent = translation;
+    });
+
+    $$("[data-language]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.language === language
       );
-    };
+    });
 
-    document.head.append(script);
+    try {
+      localStorage.setItem("tijara-language", language);
+    } catch (_) {}
+
+    document.dispatchEvent(
+      new CustomEvent("tijara:language-change", {
+        detail: { language }
+      })
+    );
+  }
+
+  $$("[data-language]").forEach(button => {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.language);
+    });
   });
-
-  return supabasePromise;
-}
-
-/* 9. INSCRIPTION ET CONNEXION */
-
-async function handleAuthSubmit(event) {
-  event.preventDefault();
-
-  const form = event.currentTarget;
-
-  const button = $('button[type="submit"]',form);
-
-  const message = $("#demoMessage");
-
-  if(button.disabled) return;
-
-  const isSignup = form.id==="signupForm";
-
-  const values = new FormData(form);
-
-  const email = String(
-    values.get("email") || ""
-  ).trim();
-
-  const password = String(
-    values.get(
-      isSignup ? "new-password" : "current-password"
-    ) || ""
-  );
-
-  const originalLabel = button.textContent;
-
-  button.disabled = true;
-
-  button.setAttribute("aria-busy","true");
-
-  button.innerHTML =
-    `<span class="button-spinner" aria-hidden="true"></span> ${translate("Connexion…","جارٍ الاتصال…")}`;
-
-  message.textContent = translate(
-    "Vérification en cours…",
-    "جارٍ التحقق…"
-  );
-
-  let timeoutId;
 
   try {
-    const client = await Promise.race([
-      loadSupabase(),
+    const savedLanguage = localStorage.getItem("tijara-language");
+    if (savedLanguage) setLanguage(savedLanguage);
+  } catch (_) {}
 
-      new Promise((_,reject) => {
-        timeoutId = window.setTimeout(
-          () => reject(new Error("timeout")),
-          12000
-        );
-      })
-    ]);
+  /* -----------------------------
+     MODALES CONNEXION / INSCRIPTION
+  ----------------------------- */
 
-    if(!client) {
-      message.textContent = translate(
-        "Mode aperçu : aucun compte n’est créé. Configure Supabase dans script.js pour activer l’inscription réelle.",
-        "وضع المعاينة: لم يتم إنشاء حساب. قم بإعداد Supabase في script.js لتفعيل التسجيل."
-      );
+  const authModal = $("[data-auth-modal]");
 
+  function openAuth(mode = "signup") {
+    if (!authModal) {
+      notify("Le formulaire sera bientôt disponible.", "info");
       return;
     }
 
-    const authRequest = isSignup
-      ? client.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: values.get("name"),
-              phone: values.get("tel")
-            }
-          }
-        })
-      : client.auth.signInWithPassword({
-          email,
-          password
-        });
+    authModal.classList.add("active");
+    authModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
 
-    const result = await Promise.race([
-      authRequest,
+    $$("[data-auth-tab]").forEach(tab => {
+      tab.classList.toggle("active", tab.dataset.authTab === mode);
+    });
 
-      new Promise((_,reject) => {
-        timeoutId = window.setTimeout(
-          () => reject(new Error("timeout")),
-          12000
+    $$("[data-auth-panel]").forEach(panel => {
+      panel.hidden = panel.dataset.authPanel !== mode;
+    });
+  }
+
+  function closeAuth() {
+    if (!authModal) return;
+
+    authModal.classList.remove("active");
+    authModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+
+  $$("[data-open-signup]").forEach(button => {
+    button.addEventListener("click", () => openAuth("signup"));
+  });
+
+  $$("[data-open-login]").forEach(button => {
+    button.addEventListener("click", () => openAuth("login"));
+  });
+
+  $$("[data-close-modal]").forEach(button => {
+    button.addEventListener("click", closeAuth);
+  });
+
+  $$("[data-auth-tab]").forEach(tab => {
+    tab.addEventListener("click", () => openAuth(tab.dataset.authTab));
+  });
+
+  if (authModal) {
+    authModal.addEventListener("click", event => {
+      if (event.target === authModal) closeAuth();
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeAuth();
+  });
+
+  /* -----------------------------
+     FORMULAIRES DE DÉMONSTRATION
+  ----------------------------- */
+
+  $$("[data-demo-form]").forEach(form => {
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const button = $('button[type="submit"]', form);
+      const originalText = button?.textContent;
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Chargement...";
+      }
+
+      setTimeout(() => {
+        if (button) {
+          button.disabled = false;
+          button.textContent = originalText;
+        }
+
+        notify(
+          "Démo : Supabase doit être connecté pour activer les comptes réels.",
+          "info"
         );
-      })
-    ]);
+      }, 600);
+    });
+  });
 
-    if(result.error) {
-      throw result.error;
+  /* -----------------------------
+     TARIFS : MENSUEL / ANNUEL
+  ----------------------------- */
+
+  const billingButtons = $$("[data-billing]");
+  const priceElements = $$("[data-price]");
+
+  function updateBilling(period) {
+    billingButtons.forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.billing === period
+      );
+    });
+
+    priceElements.forEach(element => {
+      const monthly = Number(element.dataset.monthly || 0);
+      const yearly = Number(element.dataset.yearly || monthly * 10);
+
+      const price = period === "yearly" ? yearly : monthly;
+
+      element.textContent = new Intl.NumberFormat("fr-FR").format(price);
+    });
+
+    $$("[data-billing-label]").forEach(label => {
+      label.textContent =
+        period === "yearly" ? "Par an" : "Par mois";
+    });
+  }
+
+  billingButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      updateBilling(button.dataset.billing);
+    });
+  });
+
+  /* -----------------------------
+     SLIDER : TARIF DYNAMIQUE
+  ----------------------------- */
+
+  const usageSlider = $("[data-usage-slider]");
+  const usageValue = $("[data-usage-value]");
+  const usagePrice = $("[data-usage-price]");
+
+  function updateUsage() {
+    if (!usageSlider) return;
+
+    const value = Number(usageSlider.value);
+    const basePrice = Number(usageSlider.dataset.basePrice || 0);
+    const unitPrice = Number(usageSlider.dataset.unitPrice || 1);
+
+    const total = basePrice + value * unitPrice;
+
+    if (usageValue) usageValue.textContent = value.toLocaleString("fr-FR");
+
+    if (usagePrice) {
+      usagePrice.textContent = total.toLocaleString("fr-FR");
+    }
+  }
+
+  if (usageSlider) {
+    usageSlider.addEventListener("input", updateUsage);
+    updateUsage();
+  }
+
+  /* -----------------------------
+     CONSTRUIRE SON FORFAIT
+  ----------------------------- */
+
+  const packOptions = $$("[data-pack-option]");
+  const packTotal = $("[data-pack-total]");
+
+  function updatePack() {
+    let total = 0;
+
+    packOptions.forEach(option => {
+      if (option.checked) {
+        total += Number(option.dataset.price || 0);
+      }
+    });
+
+    if (packTotal) {
+      packTotal.textContent = total.toLocaleString("fr-FR");
     }
 
-    message.textContent = isSignup
-      ? translate(
-          "Inscription envoyée. Vérifie ta boîte e-mail pour confirmer ton compte.",
-          "تم إرسال التسجيل. تحقق من بريدك لتأكيد الحساب."
-        )
-      : translate(
-          "Connexion réussie. La redirection vers l’espace commerçant reste à connecter.",
-          "تم تسجيل الدخول. لا يزال ربط الانتقال إلى مساحة التاجر مطلوباً."
-        );
-
-  } catch(error) {
-    const isTimeout = error.message==="timeout";
-
-    message.textContent = isTimeout
-      ? translate(
-          "Le serveur met trop de temps à répondre. Réessaie avec une meilleure connexion.",
-          "استجابة الخادم بطيئة. حاول مجدداً مع اتصال أفضل."
-        )
-      : translate(
-          `Impossible de continuer : ${error.message || "erreur inconnue"}`,
-          `تعذر المتابعة: ${error.message || "خطأ غير معروف"}`
-        );
-
-  } finally {
-    window.clearTimeout(timeoutId);
-
-    button.disabled = false;
-
-    button.removeAttribute("aria-busy");
-
-    button.textContent = originalLabel;
-  }
-}
-
-/* 10. MENU MOBILE */
-
-function initMenu() {
-  const toggle = $("#menuToggle");
-  const nav = $("#navLinks");
-
-  if(!toggle || !nav) return;
-
-  toggle.addEventListener("click",() => {
-    const open = nav.classList.toggle("show");
-
-    toggle.setAttribute(
-      "aria-expanded",
-      String(open)
+    document.dispatchEvent(
+      new CustomEvent("tijara:pack-change", {
+        detail: { total }
+      })
     );
-
-    toggle.textContent = open ? "×" : "☰";
-  });
-
-  $$("#navLinks a").forEach(link => {
-    link.addEventListener("click",() => {
-      nav.classList.remove("show");
-
-      toggle.setAttribute("aria-expanded","false");
-
-      toggle.textContent = "☰";
-    });
-  });
-}
-
-/* 11. ANIMATIONS ET NAVIGATION FLOTTANTE */
-
-function initScrollEffects() {
-  const revealItems = $$(".reveal");
-
-  if(!("IntersectionObserver" in window)) {
-    revealItems.forEach(item => {
-      item.classList.add("visible");
-    });
-
-    return;
   }
 
-  const revealObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) {
-          entry.target.classList.add("visible");
+  packOptions.forEach(option => {
+    option.addEventListener("change", updatePack);
+  });
 
-          revealObserver.unobserve(entry.target);
+  updatePack();
+
+  /* -----------------------------
+     FAQ ACCORDÉON
+  ----------------------------- */
+
+  $$("[data-faq-question]").forEach(question => {
+    question.addEventListener("click", () => {
+      const item = question.closest("[data-faq-item]");
+      if (!item) return;
+
+      const wasOpen = item.classList.contains("active");
+
+      $$("[data-faq-item]").forEach(other => {
+        other.classList.remove("active");
+
+        const button = $("[data-faq-question]", other);
+        if (button) button.setAttribute("aria-expanded", "false");
+      });
+
+      if (!wasOpen) {
+        item.classList.add("active");
+        question.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* -----------------------------
+     ANIMATIONS AU SCROLL
+  ----------------------------- */
+
+  const revealElements = $$(
+    ".reveal, .fade-up, .animate-on-scroll, [data-reveal]"
+  );
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
       });
-    },
-    {
-      threshold:.1,
-      rootMargin:"0px 0px 40px 0px"
-    }
-  );
-
-  revealItems.forEach(item => {
-    revealObserver.observe(item);
-  });
-
-  const dock = $("#dock");
-
-  if(dock) {
-    const links = $$("#dock a");
-    const pill = $("i",dock);
-
-    const moveTo = index => {
-      if(pill && index>=0) {
-        pill.style.transform =
-          `translateX(${index*100}%)`;
-      }
-    };
-
-    const sections = [
-      "top",
-      "solutions",
-      "tarifs",
-      "comment"
-    ];
-
-    const sectionObserver = new IntersectionObserver(
-      entries => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort(
-            (a,b) => b.intersectionRatio-a.intersectionRatio
-          )[0];
-
-        if(visible) {
-          moveTo(
-            Math.max(0,sections.indexOf(visible.target.id))
-          );
-        }
-      },
-      {
-        rootMargin:"-42% 0px -42% 0px",
-        threshold:[0,.25,.5]
-      }
-    );
-
-    sections.forEach(id => {
-      const element = document.getElementById(id);
-
-      if(element) {
-        sectionObserver.observe(element);
-      }
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
     });
 
-    links.forEach((link,index) => {
-      link.addEventListener("click",() => moveTo(index));
-    });
+    revealElements.forEach(element => observer.observe(element));
+  } else {
+    revealElements.forEach(element => element.classList.add("visible"));
   }
-}
 
-/* 12. INITIALISATION */
+  /* -----------------------------
+     COMPTEURS ANIMÉS
+  ----------------------------- */
 
-function init() {
-  $("#languageBtn")?.addEventListener(
-    "click",
-    () => setLanguage(language==="fr"?"ar":"fr")
-  );
+  const counters = $$("[data-counter]");
 
-  $("#themeBtn")?.addEventListener("click",() => {
-    const current = themes.indexOf(
-      document.documentElement.dataset.theme
-    );
+  function animateCounter(element) {
+    const target = Number(element.dataset.counter);
+    const duration = 1400;
+    const start = performance.now();
 
-    setTheme(
-      themes[(current+1)%themes.length]
-    );
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+
+      element.textContent = Math.round(target * eased).toLocaleString("fr-FR");
+
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+  }
+
+  /* -----------------------------
+     AVANT / APRÈS
+  ----------------------------- */
+
+  const comparisonSlider = $("[data-comparison-slider]");
+  const comparisonAfter = $("[data-comparison-after]");
+
+  function updateComparison() {
+    if (!comparisonSlider || !comparisonAfter) return;
+
+    const value = comparisonSlider.value;
+    comparisonAfter.style.clipPath = `inset(0 ${100 - value}% 0 0)`;
+  }
+
+  if (comparisonSlider) {
+    comparisonSlider.addEventListener("input", updateComparison);
+    updateComparison();
+  }
+
+  /* -----------------------------
+     RECHERCHE TEMPORISÉE
+  ----------------------------- */
+
+  const searchInputs = $$("[data-search-input]");
+
+  searchInputs.forEach(input => {
+    const performSearch = debounce(value => {
+      const query = value.trim().toLowerCase();
+
+      const target = input.dataset.searchTarget;
+      if (!target) return;
+
+      $$(target).forEach(item => {
+        const content = item.textContent.toLowerCase();
+        item.hidden = query.length > 0 && !content.includes(query);
+      });
+    }, 300);
+
+    input.addEventListener("input", event => {
+      performSearch(event.target.value);
+    });
   });
 
-  document.addEventListener("click",event => {
-    const opener = event.target.closest("[data-open]");
+  /* -----------------------------
+     IMAGES : CHARGEMENT DIFFÉRÉ
+  ----------------------------- */
 
-    if(opener) {
-      openAuth(opener.dataset.open,opener);
-      return;
+  $$("img").forEach(image => {
+    if (!image.hasAttribute("loading")) {
+      image.loading = "lazy";
     }
 
-    const switcher = event.target.closest(".switch");
-
-    if(switcher) {
-      switchAuth(
-        $("#auth").classList.contains("reg")
-          ? "login"
-          : "signup"
-      );
-
-      return;
-    }
-
-    if(event.target.closest("#modalClose")) {
-      closeAuth();
-      return;
-    }
-
-    if(event.target.id==="authModal") {
-      closeAuth();
-      return;
-    }
+    image.decoding = "async";
   });
 
-  $("#authModal")?.addEventListener("submit",event => {
-    if(event.target.matches(".pane")) {
-      handleAuthSubmit(event);
-    }
+  /* -----------------------------
+     BOUTONS RETOUR EN HAUT
+  ----------------------------- */
+
+  $$("[data-scroll-top]").forEach(button => {
+    button.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
   });
 
-  document.addEventListener("keydown",event => {
-    if(
-      event.key==="Escape" &&
-      $("#authModal")?.classList.contains("open")
-    ) {
-      closeAuth();
-    }
+  /* -----------------------------
+     LIENS ANCRES FLUIDES
+  ----------------------------- */
+
+  $$('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const id = link.getAttribute("href");
+      const target = id && $(id);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
   });
 
-  $("#usage")?.addEventListener(
-    "input",
-    schedulePrice,
-    {passive:true}
-  );
+  /* -----------------------------
+     ANNÉE AUTOMATIQUE
+  ----------------------------- */
 
-  $("#packs")?.addEventListener(
-    "change",
-    updatePrice
-  );
-
-  $("#bill")?.addEventListener("click",event => {
-    const button = event.target.closest("[data-billing]");
-
-    if(!button) return;
-
-    billingIndex = Number(button.dataset.billing);
-
-    updatePrice();
+  $$("[data-current-year]").forEach(element => {
+    element.textContent = new Date().getFullYear();
   });
 
-  initMenu();
-  initScrollEffects();
-  setLanguage(language);
-}
+  /* -----------------------------
+     FIN INITIALISATION
+  ----------------------------- */
 
-if(document.readyState==="loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    init,
-    {once:true}
-  );
-} else {
-  init();
-}
+  document.documentElement.classList.add("js-ready");
+
+  console.log("Tijara : interface initialisée avec succès.");
+
+});
