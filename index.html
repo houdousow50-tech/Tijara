@@ -1,1404 +1,826 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#071c16">
-  <meta name="description" content="Tijara : créez votre boutique en ligne, gérez vos produits et recevez des commandes partout en Afrique.">
-
-  <meta name="robots" content="index, follow">
-
-  <title>Tijara — Le commerce africain, nouvelle génération</title>
+  <meta name="theme-color" content="#10291f">
+  <meta name="description" content="Tijara — Créez votre boutique en ligne, gérez vos commandes et développez votre commerce partout en Afrique.">
+  <title>Tijara — Votre commerce mérite mieux.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
-  <script src="script.js" defer></script>
 </head>
 
-<body id="top">
+<body>
 
-  <!-- BARRE D'ANNONCE -->
-
-  <div class="announcement">
-    <span class="announcement-dot"></span>
-    <span data-fr="La nouvelle génération du commerce africain est arrivée."
-          data-ar="وصل الجيل الجديد من التجارة الأفريقية.">
-      La nouvelle génération du commerce africain est arrivée.
-    </span>
-    <span class="announcement-arrow">↗</span>
+  <!-- LOADING SCREEN -->
+  <div class="loader" id="loader" aria-label="Chargement de Tijara">
+    <div class="loader-logo">T<span>•</span></div>
+    <p>Tijara</p>
+    <div class="loader-line"></div>
   </div>
 
-
   <!-- NAVIGATION -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navigation principale">
 
-  <header class="navbar">
-
-    <a href="#top" class="brand" aria-label="Tijara accueil">
-      <span class="brand-icon">T</span>
-      tijara<span class="brand-dot">.</span>
-    </a>
-
-    <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
-
-      <a href="#solutions"
-         data-fr="Solutions"
-         data-ar="الحلول">
-        Solutions
+      <a href="#top" class="brand" aria-label="Tijara accueil">
+        <span class="brand-symbol">T</span>
+        <span class="brand-name">tijara<span>.</span></span>
       </a>
 
-      <a href="#fonctionnalites"
-         data-fr="Fonctionnalités"
-         data-ar="المميزات">
-        Fonctionnalités
-      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Fonctionnalités</a>
+        <a href="#demo">Découvrir</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#about">À propos</a>
+      </div>
 
-      <a href="#comment"
-         data-fr="Comment ça marche"
-         data-ar="كيف يعمل">
-        Comment ça marche
-      </a>
+      <div class="nav-actions">
+        <button class="language-btn" id="languageBtn" type="button">
+          FR <span>⌄</span>
+        </button>
 
-      <a href="#tarifs"
-         data-fr="Tarifs"
-         data-ar="الأسعار">
-        Tarifs
-      </a>
+        <button class="btn btn-outline nav-login" data-open-auth="login" type="button">
+          Connexion
+        </button>
+
+        <button class="btn btn-primary nav-register" data-open-auth="signup" type="button">
+          Créer ma boutique <span>↗</span>
+        </button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" type="button">
+        <span></span>
+        <span></span>
+      </button>
 
     </nav>
-
-    <div class="nav-actions">
-
-      <button
-        class="language-btn"
-        id="themeBtn"
-        type="button"
-        aria-label="Changer le thème">
-        🎨
-      </button>
-
-      <button
-        class="language-btn"
-        id="languageBtn"
-        type="button"
-        aria-label="Changer la langue">
-        عربي
-      </button>
-
-      <button
-        class="login-link"
-        type="button"
-        data-open="login"
-        data-fr="Connexion"
-        data-ar="تسجيل الدخول">
-        Connexion
-      </button>
-
-      <button
-        class="nav-cta"
-        type="button"
-        data-open="signup"
-        data-fr="Créer ma boutique ↗"
-        data-ar="أنشئ متجرك ↗">
-        Créer ma boutique ↗
-      </button>
-
-    </div>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Ouvrir le menu"
-      aria-controls="navLinks"
-      aria-expanded="false">
-      ☰
-    </button>
-
   </header>
 
 
   <main>
 
     <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
 
-    <section class="hero">
+      <div class="container hero-grid">
 
-      <div class="hero-glow glow-one"></div>
-      <div class="hero-glow glow-two"></div>
+        <div class="hero-content reveal">
 
-      <div class="hero-content reveal">
-
-        <div class="eyebrow">
-          <span class="eyebrow-star">✳</span>
-          <span data-fr="LA PLATEFORME DU COMMERCE AFRICAIN"
-                data-ar="منصة التجارة الأفريقية">
-            LA PLATEFORME DU COMMERCE AFRICAIN
-          </span>
-        </div>
-
-        <h1
-          data-fr="Votre commerce.<br><span>Vos ambitions.</span><br>Sans frontières."
-          data-ar="تجارتك.<br><span>طموحاتك.</span><br>بلا حدود.">
-          Votre commerce.
-          <br>
-          <span>Vos ambitions.</span>
-          <br>
-          Sans frontières.
-        </h1>
-
-        <p
-          class="hero-description"
-          data-fr="Créez votre boutique en ligne en quelques minutes. Présentez vos produits, recevez des commandes et développez votre activité partout en Afrique."
-          data-ar="أنشئ متجرك الإلكتروني في دقائق. اعرض منتجاتك واستقبل الطلبات وطوّر تجارتك في جميع أنحاء أفريقيا.">
-          Créez votre boutique en ligne en quelques minutes.
-          Présentez vos produits, recevez des commandes et
-          développez votre activité partout en Afrique.
-        </p>
-
-        <div class="hero-buttons">
-
-          <button
-            class="primary-btn"
-            type="button"
-            data-open="signup">
-            <span data-fr="Lancer ma boutique"
-                  data-ar="ابدأ متجرك">
-              Lancer ma boutique
-            </span>
-            <span>↗</span>
-          </button>
-
-          <a href="#solutions" class="secondary-btn">
-            <span class="play-icon">▶</span>
-            <span data-fr="Découvrir Tijara"
-                  data-ar="اكتشف تيجارة">
-              Découvrir Tijara
-            </span>
-          </a>
-
-        </div>
-
-        <div class="hero-proof">
-
-          <div class="proof-avatars">
-            <span>H</span>
-            <span>A</span>
-            <span>M</span>
-            <span>+</span>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            LE COMMERCE AFRICAIN ENTRE DANS UNE NOUVELLE ÈRE
           </div>
 
-          <div>
-            <strong
-              data-fr="Pensé pour les commerçants africains"
-              data-ar="مصمم للتجار الأفارقة">
-              Pensé pour les commerçants africains
-            </strong>
+          <h1>
+            Votre commerce.<br>
+            Votre univers.<br>
+            <span class="gradient-text">Votre réussite.</span>
+          </h1>
 
-            <small
-              data-fr="Simple. Moderne. Accessible."
-              data-ar="بسيط. عصري. متاح للجميع.">
-              Simple. Moderne. Accessible.
-            </small>
+          <p class="hero-description">
+            Créez une boutique en ligne professionnelle, présentez vos produits
+            et recevez vos commandes facilement. Tout ce qu'il faut pour
+            développer votre commerce, au même endroit.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn btn-primary btn-large" data-open-auth="signup" type="button">
+              Créer ma boutique gratuitement
+              <span>↗</span>
+            </button>
+
+            <a href="#demo" class="btn btn-glass btn-large">
+              Découvrir Tijara <span>↓</span>
+            </a>
           </div>
 
-        </div>
-
-      </div>
-
-
-      <!-- APERÇU DU TABLEAU DE BORD -->
-
-      <div class="hero-visual reveal delay-2">
-
-        <div class="visual-orbit orbit-one"></div>
-        <div class="visual-orbit orbit-two"></div>
-
-        <div class="dashboard-window">
-
-          <div class="dash-top">
-
-            <div class="dash-brand">
-              <span class="mini-brand">T</span>
-              tijara
+          <div class="hero-trust">
+            <div class="trust-avatars">
+              <span>👨🏾</span>
+              <span>👩🏽</span>
+              <span>👨🏿</span>
+              <span>👩🏾</span>
             </div>
 
-            <div class="dash-top-right">
+            <div>
+              <div class="trust-stars">★★★★★</div>
+              <p>Conçu pour les entrepreneurs africains</p>
+            </div>
+          </div>
 
-              <span class="dash-status">
-                ●
-                <span data-fr="En direct"
-                      data-ar="مباشر">
-                  En direct
-                </span>
+        </div>
+
+
+        <!-- VISUAL DASHBOARD -->
+        <div class="hero-visual reveal">
+
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+
+          <div class="dashboard-window">
+
+            <div class="dashboard-topbar">
+              <div class="window-controls">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="dashboard-url">app.tijara.africa</span>
+              <span class="dashboard-status">
+                <i></i> En ligne
               </span>
-
-              <span class="dash-avatar">HS</span>
-
             </div>
 
-          </div>
+            <div class="dashboard-layout">
 
-
-          <div class="dash-body">
-
-            <aside class="dash-sidebar">
-
-              <div class="side-item active">
-                ▦
-                <span data-fr="Vue générale"
-                      data-ar="نظرة عامة">
-                  Vue générale
-                </span>
-              </div>
-
-              <div class="side-item">
-                ▣
-                <span data-fr="Produits"
-                      data-ar="المنتجات">
-                  Produits
-                </span>
-              </div>
-
-              <div class="side-item">
-                ▤
-                <span data-fr="Commandes"
-                      data-ar="الطلبات">
-                  Commandes
-                </span>
-              </div>
-
-              <div class="side-item">
-                ♙
-                <span data-fr="Clients"
-                      data-ar="العملاء">
-                  Clients
-                </span>
-              </div>
-
-              <div class="side-item">
-                ⚙
-                <span data-fr="Paramètres"
-                      data-ar="الإعدادات">
-                  Paramètres
-                </span>
-              </div>
-
-            </aside>
-
-
-            <div class="dash-main">
-
-              <div class="dash-heading">
-
-                <div>
-
-                  <small
-                    data-fr="ESPACE COMMERÇANT"
-                    data-ar="مساحة التاجر">
-                    ESPACE COMMERÇANT
-                  </small>
-
-                  <h3
-                    data-fr="Bonjour, Houdou ↗"
-                    data-ar="مرحباً بك 👋">
-                    Bonjour, Houdou ↗
-                  </h3>
-
+              <aside class="dashboard-sidebar">
+                <div class="mini-brand">
+                  <span class="brand-symbol">T</span>
+                  <b>tijara.</b>
                 </div>
 
-                <span class="period"
-                      data-fr="Cette semaine ↗"
-                      data-ar="هذا الأسبوع ↗">
-                  Cette semaine ↗
-                </span>
+                <div class="sidebar-label">MENU PRINCIPAL</div>
 
-              </div>
+                <a class="side-link active" href="#demo">
+                  <span>▦</span> Vue générale
+                </a>
+                <a class="side-link" href="#features">
+                  <span>◇</span> Produits
+                </a>
+                <a class="side-link" href="#features">
+                  <span>▤</span> Commandes
+                </a>
+                <a class="side-link" href="#features">
+                  <span>♙</span> Clients
+                </a>
+                <a class="side-link" href="#features">
+                  <span>▥</span> Statistiques
+                </a>
+
+                <div class="sidebar-label sidebar-bottom">BOUTIQUE</div>
+                <a class="side-link" href="#demo">
+                  <span>⌂</span> Ma boutique
+                </a>
+                <a class="side-link" href="#features">
+                  <span>⚙</span> Paramètres
+                </a>
+
+                <div class="sidebar-profile">
+                  <div class="profile-avatar">H</div>
+                  <div>
+                    <b>Ma boutique</b>
+                    <small>Administrateur</small>
+                  </div>
+                </div>
+              </aside>
 
 
-              <div class="stat-grid">
+              <div class="dashboard-main">
 
-                <div class="stat-card">
-
-                  <small data-fr="Ventes totales"
-                         data-ar="إجمالي المبيعات">
-                    Ventes totales
-                  </small>
-
-                  <strong>245 800 <i>MRU</i></strong>
-
-                  <span class="stat-up">↗ +12,8%</span>
-
+                <div class="dashboard-heading">
+                  <div>
+                    <small>DIMANCHE 27 DÉCEMBRE</small>
+                    <h3>Bonjour, entrepreneur 👋</h3>
+                    <p>Voici ce qui se passe dans votre boutique.</p>
+                  </div>
+                  <button class="notification-button" type="button" aria-label="Notifications">♧</button>
                 </div>
 
-                <div class="stat-card">
-
-                  <small data-fr="Commandes"
-                         data-ar="الطلبات">
-                    Commandes
-                  </small>
-
-                  <strong>128</strong>
-
-                  <span class="stat-up">↗ +8,2%</span>
-
-                </div>
-
-              </div>
-
-
-              <div class="chart-card">
-
-                <div class="chart-title">
-
-                  <strong data-fr="Performance"
-                          data-ar="الأداء">
-                    Performance
-                  </strong>
-
-                  <small data-fr="Activité de la boutique"
-                         data-ar="نشاط المتجر">
-                    Activité de la boutique
-                  </small>
-
-                </div>
-
-
-                <div class="chart">
-
-                  <div class="chart-y">
-                    <span>300k</span>
-                    <span>200k</span>
-                    <span>100k</span>
-                    <span>0</span>
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <span>Chiffre d'affaires</span>
+                    <strong>245 800 <small>MRU</small></strong>
+                    <em>↗ +12,8 %</em>
                   </div>
 
-                  <svg
-                    viewBox="0 0 420 130"
-                    preserveAspectRatio="none"
-                    role="img"
-                    aria-label="Graphique illustratif des ventes">
+                  <div class="stat-card">
+                    <span>Commandes</span>
+                    <strong>128</strong>
+                    <em>↗ +8,4 %</em>
+                  </div>
 
-                    <defs>
-                      <linearGradient
-                        id="chartFill"
-                        x1="0"
-                        x2="0"
-                        y1="0"
-                        y2="1">
-
-                        <stop
-                          offset="0%"
-                          stop-color="#36c58b"
-                          stop-opacity=".3"/>
-
-                        <stop
-                          offset="100%"
-                          stop-color="#36c58b"
-                          stop-opacity="0"/>
-
-                      </linearGradient>
-                    </defs>
-
-                    <path
-                      d="M0 105 C30 95 35 80 65 88 S110 95 140 65 S190 75 215 54 S260 70 290 35 S335 50 360 23 S395 30 420 8 L420 130 L0 130Z"
-                      fill="url(#chartFill)"/>
-
-                    <path
-                      d="M0 105 C30 95 35 80 65 88 S110 95 140 65 S190 75 215 54 S260 70 290 35 S335 50 360 23 S395 30 420 8"
-                      fill="none"
-                      stroke="#36c58b"
-                      stroke-width="3"
-                      stroke-linecap="round"/>
-
-                  </svg>
-
+                  <div class="stat-card">
+                    <span>Clients</span>
+                    <strong>86</strong>
+                    <em>↗ +5,2 %</em>
+                  </div>
                 </div>
 
+                <div class="dashboard-chart">
+                  <div class="chart-heading">
+                    <div>
+                      <b>Performance de la boutique</b>
+                      <small>Évolution des ventes</small>
+                    </div>
+                    <span>Cette semaine ⌄</span>
+                  </div>
 
-                <div class="chart-days">
-                  <span>Lun</span>
-                  <span>Mar</span>
-                  <span>Mer</span>
-                  <span>Jeu</span>
-                  <span>Ven</span>
-                  <span>Sam</span>
-                  <span>Dim</span>
+                  <div class="chart-visual">
+                    <div class="chart-y-labels">
+                      <span>50k</span>
+                      <span>40k</span>
+                      <span>30k</span>
+                      <span>20k</span>
+                      <span>10k</span>
+                    </div>
+
+                    <svg viewBox="0 0 500 160" role="img" aria-label="Graphique illustratif de progression des ventes">
+                      <defs>
+                        <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stop-color="#8B5CF6" stop-opacity=".35"/>
+                          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0 125 C35 115 45 120 75 100 S125 110 150 85 S195 95 225 65 S275 80 300 55 S350 75 375 38 S425 60 450 20 S480 30 500 10 L500 160 L0 160 Z" fill="url(#chartFill)"/>
+                      <path d="M0 125 C35 115 45 120 75 100 S125 110 150 85 S195 95 225 65 S275 80 300 55 S350 75 375 38 S425 60 450 20 S480 30 500 10" fill="none" stroke="#9B7BFF" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="450" cy="20" r="6" fill="#C4B5FD" stroke="#fff" stroke-width="3"/>
+                    </svg>
+                  </div>
+
+                  <div class="chart-days">
+                    <span>Lun</span><span>Mar</span><span>Mer</span>
+                    <span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                  </div>
+                </div>
+
+                <div class="dashboard-orders">
+                  <div class="orders-heading">
+                    <b>Commandes récentes</b>
+                    <a href="#features">Voir tout ↗</a>
+                  </div>
+
+                  <div class="order-row">
+                    <span class="order-avatar">A</span>
+                    <span><b>Amadou</b><small>Commande #1048</small></span>
+                    <strong>8 500 MRU</strong>
+                    <span class="order-badge">En attente</span>
+                  </div>
+
+                  <div class="order-row">
+                    <span class="order-avatar purple">M</span>
+                    <span><b>Mariam</b><small>Commande #1047</small></span>
+                    <strong>4 200 MRU</strong>
+                    <span class="order-badge delivered">Confirmée</span>
+                  </div>
+
                 </div>
 
               </div>
-
-
-              <div class="dash-order">
-
-                <span class="order-icon">📦</span>
-
-                <div>
-
-                  <strong
-                    data-fr="Nouvelle commande reçue"
-                    data-ar="تم استلام طلب جديد">
-                    Nouvelle commande reçue
-                  </strong>
-
-                  <small>#TJ-00128 · 12 500 MRU</small>
-
-                </div>
-
-                <span class="order-pill"
-                      data-fr="À traiter"
-                      data-ar="قيد المعالجة">
-                  À traiter
-                </span>
-
-              </div>
-
             </div>
-
           </div>
 
-        </div>
-
-
-        <div class="floating-card floating-top">
-
-          <span class="float-icon">↗</span>
-
-          <div>
-            <strong>+28,4%</strong>
-
-            <small
-              data-fr="Croissance des ventes"
-              data-ar="نمو المبيعات">
-              Croissance des ventes
-            </small>
+          <div class="floating-card floating-card-top">
+            <span class="floating-icon purple-icon">↗</span>
+            <div><small>Votre croissance</small><b>+24,8 %</b></div>
           </div>
 
-        </div>
-
-
-        <div class="floating-card floating-bottom">
-
-          <span class="float-check">✓</span>
-
-          <div>
-
-            <strong
-              data-fr="Commande confirmée"
-              data-ar="تم تأكيد الطلب">
-              Commande confirmée
-            </strong>
-
-            <small
-              data-fr="Votre boutique fonctionne"
-              data-ar="متجرك يعمل">
-              Votre boutique fonctionne
-            </small>
-
+          <div class="floating-card floating-card-bottom">
+            <span class="floating-icon green-icon">✓</span>
+            <div><small>Nouvelle commande</small><b>Reçue avec succès</b></div>
           </div>
 
         </div>
 
       </div>
 
-
-      <div class="hero-bottom">
-
-        <span>01 / 03</span>
-
-        <div class="hero-progress">
-          <i></i>
-        </div>
-
-        <span
-          data-fr="FAIT POUR L'AFRIQUE"
-          data-ar="صنع لأفريقيا">
-          FAIT POUR L'AFRIQUE
-        </span>
-
+      <div class="hero-bottom container">
+        <span>UNE PLATEFORME</span>
+        <div class="hero-bottom-line"></div>
+        <span>UN SEUL ESPACE</span>
+        <div class="hero-bottom-line"></div>
+        <span>DES POSSIBILITÉS INFINIES</span>
       </div>
 
     </section>
 
 
-    <!-- BANDEAU DES AVANTAGES -->
-
+    <!-- TRUST STRIP -->
     <section class="trust-strip">
-
-      <span
-        data-fr="TOUT CE QU'IL FAUT POUR ENTREPRENDRE"
-        data-ar="كل ما تحتاجه للنجاح">
-        TOUT CE QU'IL FAUT POUR ENTREPRENDRE
-      </span>
-
-      <div><b>✳</b> Boutique en ligne</div>
-      <div><b>✳</b> Gestion simplifiée</div>
-      <div><b>✳</b> Commerce mobile</div>
-      <div><b>✳</b> Paiement à la livraison</div>
-
+      <div class="container trust-strip-inner">
+        <p>TOUT CE DONT VOTRE COMMERCE A BESOIN</p>
+        <div class="trust-items">
+          <span>✦ Boutique en ligne</span>
+          <span>✦ Gestion des commandes</span>
+          <span>✦ Livraison</span>
+          <span>✦ Statistiques</span>
+        </div>
+      </div>
     </section>
 
 
-    <!-- SOLUTIONS -->
+    <!-- FEATURES -->
+    <section class="features-section section-padding" id="features">
+      <div class="container">
 
-    <section class="section solutions" id="solutions">
-
-      <div class="section-heading reveal">
-
-        <span class="section-kicker">
-          01 — NOS SOLUTIONS
-        </span>
-
-        <h2
-          data-fr="Tout commence avec<br><span>votre propre boutique.</span>"
-          data-ar="كل شيء يبدأ مع<br><span>متجرك الخاص.</span>">
-          Tout commence avec
-          <br>
-          <span>votre propre boutique.</span>
-        </h2>
-
-        <p
-          data-fr="Votre activité mérite plus qu'une simple page sur les réseaux sociaux. Donnez-lui une vraie présence en ligne."
-          data-ar="تجارتك تستحق أكثر من مجرد صفحة على وسائل التواصل. امنحها حضوراً حقيقياً على الإنترنت.">
-          Votre activité mérite plus qu'une simple page sur les réseaux sociaux.
-          Donnez-lui une vraie présence en ligne.
-        </p>
-
-      </div>
-
-
-      <div class="solution-grid">
-
-        <article class="solution-card large reveal">
-
-          <div class="solution-number">01</div>
-
-          <div class="solution-art store-art">
-
-            <div class="store-mock">
-
-              <div class="store-mock-top">
-                YOUR BRAND <span>↗</span>
-              </div>
-
-              <div class="store-mock-content">
-
-                <small>COLLECTION 2026</small>
-
-                <strong>
-                  Discover
-                  <br>
-                  your style.
-                </strong>
-
-                <div class="store-mock-btn">
-                  SHOP NOW ↗
-                </div>
-
-              </div>
-
-            </div>
-
+        <div class="section-heading reveal">
+          <div class="eyebrow dark-eyebrow">
+            <span class="eyebrow-dot"></span>
+            UNE NOUVELLE FAÇON DE VENDRE
           </div>
 
-          <h3
-            data-fr="Votre boutique, votre identité."
-            data-ar="متجرك، هويتك.">
-            Votre boutique, votre identité.
-          </h3>
+          <h2>
+            Tout votre commerce.<br>
+            <span class="dark-gradient-text">Un seul endroit.</span>
+          </h2>
 
-          <p
-            data-fr="Un site à votre image pour présenter vos produits et accueillir vos clients."
-            data-ar="موقع يعكس هويتك لعرض منتجاتك واستقبال عملائك.">
-            Un site à votre image pour présenter vos produits et accueillir vos clients.
+          <p>
+            Oubliez les outils compliqués. Tijara rassemble les outils
+            essentiels pour gérer et développer votre activité.
           </p>
-
-        </article>
-
-
-        <article class="solution-card reveal delay-1">
-
-          <div class="solution-number">02</div>
-
-          <div class="solution-art order-art">
-
-            <div class="order-mock">
-
-              <div>
-                Nouvelle commande <span>●</span>
-              </div>
-
-              <strong>#TJ-00482</strong>
-
-              <p>3 articles · 18 500 MRU</p>
-
-              <div class="order-progress">
-                <i></i>
-              </div>
-
-              <small>Commande en préparation</small>
-
-            </div>
-
-          </div>
-
-          <h3
-            data-fr="Vos commandes, maîtrisées."
-            data-ar="طلباتك تحت السيطرة.">
-            Vos commandes, maîtrisées.
-          </h3>
-
-          <p
-            data-fr="Suivez les commandes et organisez votre activité depuis un seul espace."
-            data-ar="تابع الطلبات ونظم نشاطك من مساحة واحدة.">
-            Suivez les commandes et organisez votre activité depuis un seul espace.
-          </p>
-
-        </article>
-
-
-        <article class="solution-card reveal delay-2">
-
-          <div class="solution-number">03</div>
-
-          <div class="solution-art delivery-art">
-
-            <div class="delivery-circle">
-              🚚 <span>✓</span>
-            </div>
-
-            <div class="delivery-label">
-              CASH ON DELIVERY
-            </div>
-
-          </div>
-
-          <h3
-            data-fr="La simplicité du paiement à la livraison."
-            data-ar="سهولة الدفع عند الاستلام.">
-            La simplicité du paiement à la livraison.
-          </h3>
-
-          <p
-            data-fr="Vos clients commandent en ligne et règlent à la réception."
-            data-ar="يطلب عملاؤك عبر الإنترنت ويدفعون عند الاستلام.">
-            Vos clients commandent en ligne et règlent à la réception.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- FONCTIONNALITÉS -->
-
-    <section class="feature-section" id="fonctionnalites">
-
-      <div class="feature-copy reveal">
-
-        <span class="section-kicker">
-          02 — VOTRE ESPACE
-        </span>
-
-        <h2
-          data-fr="Pilotez votre commerce.<br><span>En toute simplicité.</span>"
-          data-ar="أدر تجارتك.<br><span>بكل سهولة.</span>">
-          Pilotez votre commerce.
-          <br>
-          <span>En toute simplicité.</span>
-        </h2>
-
-        <p
-          data-fr="Un tableau de bord clair et puissant pour garder le contrôle de votre boutique, où que vous soyez."
-          data-ar="لوحة تحكم واضحة وقوية لإدارة متجرك أينما كنت.">
-          Un tableau de bord clair et puissant pour garder le contrôle de votre boutique, où que vous soyez.
-        </p>
-
-
-        <ul class="feature-list">
-
-          <li>
-            <span>✓</span>
-            <div>
-              <strong
-                data-fr="Catalogue de produits"
-                data-ar="كتالوج المنتجات">
-                Catalogue de produits
-              </strong>
-
-              <small
-                data-fr="Ajoutez vos articles, photos, prix et stocks."
-                data-ar="أضف منتجاتك وصورها وأسعارها ومخزونها.">
-                Ajoutez vos articles, photos, prix et stocks.
-              </small>
-            </div>
-          </li>
-
-
-          <li>
-            <span>✓</span>
-            <div>
-              <strong
-                data-fr="Gestion des commandes"
-                data-ar="إدارة الطلبات">
-                Gestion des commandes
-              </strong>
-
-              <small
-                data-fr="Retrouvez et organisez toutes vos ventes."
-                data-ar="اعثر على جميع مبيعاتك ونظمها.">
-                Retrouvez et organisez toutes vos ventes.
-              </small>
-            </div>
-          </li>
-
-
-          <li>
-            <span>✓</span>
-            <div>
-              <strong
-                data-fr="Statistiques de votre activité"
-                data-ar="إحصائيات نشاطك">
-                Statistiques de votre activité
-              </strong>
-
-              <small
-                data-fr="Comprenez vos ventes et suivez votre évolution."
-                data-ar="افهم مبيعاتك وتابع تطورك.">
-                Comprenez vos ventes et suivez votre évolution.
-              </small>
-            </div>
-          </li>
-
-        </ul>
-
-
-        <button
-          class="primary-btn"
-          type="button"
-          data-open="signup">
-
-          <span
-            data-fr="Créer mon espace"
-            data-ar="أنشئ مساحتك">
-            Créer mon espace
-          </span>
-
-          ↗
-
-        </button>
-
-      </div>
-
-
-      <!-- APERÇU MOBILE -->
-
-      <div class="feature-visual reveal delay-2">
-
-        <div class="phone-frame">
-
-          <div class="phone-notch"></div>
-
-          <div class="phone-screen">
-
-            <div class="phone-greeting">
-              Bonjour ↗
-              <strong>Votre boutique</strong>
-            </div>
-
-            <div class="phone-total">
-
-              <small>VENTES DU MOIS</small>
-
-              <strong>245 800 <i>MRU</i></strong>
-
-              <span>↗ +12,8% ce mois</span>
-
-            </div>
-
-
-            <div class="phone-mini-title">
-              Vos commandes
-              <small>Voir tout ↗</small>
-            </div>
-
-
-            <div class="phone-item">
-
-              <span>📦</span>
-
-              <div>
-                <b>#TJ-00128</b>
-                <small>12 500 MRU</small>
-              </div>
-
-              <em>En cours</em>
-
-            </div>
-
-
-            <div class="phone-item">
-
-              <span>📦</span>
-
-              <div>
-                <b>#TJ-00127</b>
-                <small>8 000 MRU</small>
-              </div>
-
-              <em>Confirmée</em>
-
-            </div>
-
-
-            <div class="phone-nav">
-              ⌂ ▦ ＋ ▤ ♙
-            </div>
-
-          </div>
-
         </div>
 
-        <div class="phone-glow"></div>
+        <div class="features-grid">
 
-      </div>
+          <article class="feature-card feature-large reveal">
+            <div class="feature-top">
+              <span class="feature-icon">⌂</span>
+              <span class="feature-number">01 / 06</span>
+            </div>
+            <h3>Votre propre boutique en ligne</h3>
+            <p>
+              Créez une vitrine professionnelle à votre image.
+              Présentez vos produits, vos prix et vos collections.
+            </p>
+            <div class="store-preview">
+              <div class="store-preview-top">
+                <b>MA BOUTIQUE</b><span>☰</span>
+              </div>
+              <div class="store-preview-hero">
+                <small>COLLECTION EXCLUSIVE</small>
+                <b>Découvrez<br>notre univers.</b>
+                <span>Explorer la collection ↗</span>
+              </div>
+              <div class="store-preview-products">
+                <div>👜<small>Accessoires</small></div>
+                <div>👟<small>Chaussures</small></div>
+                <div>⌚<small>Montres</small></div>
+              </div>
+            </div>
+          </article>
 
-    </section>
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon purple-feature">▤</span>
+              <span class="feature-number">02 / 06</span>
+            </div>
+            <h3>Commandes simplifiées</h3>
+            <p>
+              Retrouvez toutes les commandes dans un espace clair.
+              Suivez leur progression facilement.
+            </p>
+            <div class="mini-order-demo">
+              <span>Nouvelle commande</span>
+              <b>#TJ-1048</b>
+              <small>● En attente de confirmation</small>
+            </div>
+          </article>
 
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon sand-feature">◇</span>
+              <span class="feature-number">03 / 06</span>
+            </div>
+            <h3>Gestion des produits</h3>
+            <p>
+              Ajoutez vos articles, photos, prix, variantes et stocks
+              depuis votre tableau de bord.
+            </p>
+            <div class="inventory-demo">
+              <div><span>Produit A</span><b>24 en stock</b></div>
+              <div><span>Produit B</span><b>12 en stock</b></div>
+              <div><span>Produit C</span><b>08 en stock</b></div>
+            </div>
+          </article>
 
-    <!-- ÉTAPES -->
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon green-feature">♧</span>
+              <span class="feature-number">04 / 06</span>
+            </div>
+            <h3>Suivi des clients</h3>
+            <p>
+              Centralisez les informations de vos clients et
+              retrouvez leur historique de commandes.
+            </p>
+            <div class="customer-demo">
+              <div class="customer-avatar">A</div>
+              <div><b>Amadou Diallo</b><small>Client fidèle</small></div>
+              <span>↗</span>
+            </div>
+          </article>
 
-    <section class="steps-section" id="comment">
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon coral-feature">⌁</span>
+              <span class="feature-number">05 / 06</span>
+            </div>
+            <h3>Livraison organisée</h3>
+            <p>
+              Organisez le traitement des commandes et le suivi
+              de leur livraison.
+            </p>
+            <div class="delivery-demo">
+              <span class="delivery-point"></span>
+              <div><b>Commande en préparation</b><small>Suivi de livraison</small></div>
+              <span class="delivery-arrow">→</span>
+            </div>
+          </article>
 
-      <div class="section-heading centered reveal">
-
-        <span class="section-kicker">
-          03 — C'EST SIMPLE
-        </span>
-
-        <h2
-          data-fr="Lancez-vous en <span>3 étapes.</span>"
-          data-ar="ابدأ في <span>3 خطوات.</span>">
-          Lancez-vous en <span>3 étapes.</span>
-        </h2>
-
-        <p
-          data-fr="Pas besoin d'être développeur. Tijara vous accompagne."
-          data-ar="لا تحتاج إلى أن تكون مبرمجاً. تيجارة ترافقك.">
-          Pas besoin d'être développeur. Tijara vous accompagne.
-        </p>
-
-      </div>
-
-
-      <div class="steps-grid">
-
-        <article class="step-card reveal">
-
-          <span class="step-count">01</span>
-
-          <div class="step-symbol">♙</div>
-
-          <h3
-            data-fr="Créez votre compte"
-            data-ar="أنشئ حسابك">
-            Créez votre compte
-          </h3>
-
-          <p
-            data-fr="Inscrivez-vous et renseignez les informations de votre commerce."
-            data-ar="سجل وأدخل معلومات تجارتك.">
-            Inscrivez-vous et renseignez les informations de votre commerce.
-          </p>
-
-        </article>
-
-
-        <article class="step-card reveal delay-1">
-
-          <span class="step-count">02</span>
-
-          <div class="step-symbol">✳</div>
-
-          <h3
-            data-fr="Personnalisez votre boutique"
-            data-ar="خصص متجرك">
-            Personnalisez votre boutique
-          </h3>
-
-          <p
-            data-fr="Ajoutez votre logo, vos produits et vos informations."
-            data-ar="أضف شعارك ومنتجاتك ومعلوماتك.">
-            Ajoutez votre logo, vos produits et vos informations.
-          </p>
-
-        </article>
-
-
-        <article class="step-card reveal delay-2">
-
-          <span class="step-count">03</span>
-
-          <div class="step-symbol">↗</div>
-
-          <h3
-            data-fr="Commencez à vendre"
-            data-ar="ابدأ البيع">
-            Commencez à vendre
-          </h3>
-
-          <p
-            data-fr="Partagez votre boutique et recevez vos premières commandes."
-            data-ar="شارك متجرك واستقبل طلباتك الأولى.">
-            Partagez votre boutique et recevez vos premières commandes.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- TARIFICATION INTERACTIVE -->
-
-    <section class="section" id="tarifs">
-
-      <div class="section-heading reveal">
-
-        <span class="section-kicker">
-          04 — NOS TARIFS
-        </span>
-
-        <h2
-          data-fr="Payez seulement<br><span>ce que vous utilisez.</span>"
-          data-ar="ادفع فقط<br><span>مقابل ما تستخدمه.</span>">
-          Payez seulement
-          <br>
-          <span>ce que vous utilisez.</span>
-        </h2>
-
-        <p
-          data-fr="Choisissez le volume de commandes et les options adaptées à votre activité."
-          data-ar="اختر حجم الطلبات والخيارات المناسبة لنشاطك.">
-          Choisissez le volume de commandes et les options adaptées à votre activité.
-        </p>
-
-      </div>
-
-
-      <!-- MENSUEL / TRIMESTRIEL / ANNUEL -->
-
-      <div class="bill" id="bill" aria-label="Période de facturation">
-      </div>
-
-
-      <div class="price-grid">
-
-        <div class="box">
-
-          <label for="usage"
-                 data-fr="Commandes par mois"
-                 data-ar="الطلبات شهرياً">
-            Commandes par mois
-          </label>
-
-          <output id="usageOut" for="usage">200</output>
-
-          <input
-            type="range"
-            id="usage"
-            name="usage"
-            min="10"
-            max="3000"
-            step="10"
-            value="200">
-
-          <div id="packs"></div>
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon purple-feature">▥</span>
+              <span class="feature-number">06 / 06</span>
+            </div>
+            <h3>Statistiques intelligentes</h3>
+            <p>
+              Visualisez vos ventes, vos commandes et l'évolution
+              de votre activité.
+            </p>
+            <div class="mini-bars">
+              <span style="height:35%"></span>
+              <span style="height:55%"></span>
+              <span style="height:45%"></span>
+              <span style="height:75%"></span>
+              <span style="height:60%"></span>
+              <span style="height:95%"></span>
+              <span style="height:82%"></span>
+            </div>
+          </article>
 
         </div>
+      </div>
+    </section>
 
 
-        <div class="box total" aria-live="polite">
+    <!-- BEFORE / AFTER -->
+    <section class="transformation-section section-padding" id="demo">
+      <div class="container transformation-grid">
 
-          <small
-            data-fr="Votre total estimé"
-            data-ar="المجموع التقديري">
-            Votre total estimé
-          </small>
+        <div class="transformation-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            LE CHANGEMENT COMMENCE ICI
+          </div>
 
-          <strong id="total">—</strong>
+          <h2>
+            Passez du désordre<br>
+            à <span class="gradient-text">l'organisation.</span>
+          </h2>
 
-          <p id="save">
-            Sélectionnez votre formule.
+          <p>
+            Votre commerce mérite plus que des messages dispersés
+            et des commandes difficiles à suivre.
+            Avec Tijara, donnez une vraie structure à votre activité.
           </p>
 
-          <button
-            class="primary-btn"
-            type="button"
-            data-open="signup"
-            data-fr="Créer ma boutique"
-            data-ar="أنشئ متجرك">
-            Créer ma boutique
+          <div class="comparison-list">
+            <div class="comparison-item old-way">
+              <span>×</span>
+              <div><b>Avant Tijara</b><small>Commandes dispersées, suivi compliqué.</small></div>
+            </div>
+            <div class="comparison-item new-way">
+              <span>✓</span>
+              <div><b>Avec Tijara</b><small>Une boutique organisée, un tableau de bord centralisé.</small></div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-large" data-open-auth="signup" type="button">
+            Je lance ma boutique <span>↗</span>
           </button>
+        </div>
 
-          <a
-            class="wa"
-            id="wa"
-            href="https://wa.me/22241375308"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-fr="Commander sur WhatsApp"
-            data-ar="تواصل معنا عبر واتساب">
-            Commander sur WhatsApp
-          </a>
+        <div class="transformation-visual reveal">
+          <div class="before-card">
+            <span class="comparison-label">AVANT</span>
+            <h3>Tout est dispersé.</h3>
+            <div class="fake-chat">
+              <span>WhatsApp</span>
+              <p>Bonjour, je veux commander...</p>
+              <p>Vous avez encore le produit ?</p>
+              <p>Je veux deux articles.</p>
+              <small>Et si une commande se perdait ?</small>
+            </div>
+          </div>
 
+          <div class="transform-arrow">→</div>
+
+          <div class="after-card">
+            <span class="comparison-label">AVEC TIJARA</span>
+            <h3>Tout est organisé.</h3>
+            <div class="fake-dashboard">
+              <div><span>Commandes</span><b>128</b></div>
+              <div><span>Produits</span><b>46</b></div>
+              <div><span>Clients</span><b>86</b></div>
+              <div class="fake-progress"><span></span></div>
+              <small>Votre activité en un seul espace.</small>
+            </div>
+          </div>
         </div>
 
       </div>
-
-      <p class="pricing-note">
-        Les tarifs affichés sont indicatifs et restent à confirmer.
-        Le paiement des commandes de vos clients s'effectue à la livraison.
-      </p>
-
     </section>
 
 
-    <!-- APPEL À L'ACTION -->
+    <!-- HOW IT WORKS -->
+    <section class="steps-section section-padding">
+      <div class="container">
 
-    <section class="final-cta reveal">
+        <div class="section-heading reveal">
+          <div class="eyebrow dark-eyebrow">
+            <span class="eyebrow-dot"></span>
+            SIMPLE COMME BONJOUR
+          </div>
+          <h2>Votre boutique en <span class="dark-gradient-text">3 étapes.</span></h2>
+          <p>Pas besoin d'être développeur pour commencer à vendre en ligne.</p>
+        </div>
 
-      <div class="cta-orb"></div>
+        <div class="steps-grid">
 
-      <span class="section-kicker"
-            data-fr="LE COMMERCE DE DEMAIN COMMENCE AUJOURD'HUI"
-            data-ar="تجارة المستقبل تبدأ اليوم">
-        LE COMMERCE DE DEMAIN COMMENCE AUJOURD'HUI
-      </span>
+          <article class="step-card reveal">
+            <span class="step-number">01</span>
+            <div class="step-icon">♙</div>
+            <h3>Créez votre compte</h3>
+            <p>Inscrivez-vous et renseignez les informations de votre activité.</p>
+          </article>
 
-      <h2
-        data-fr="Prêt à faire grandir<br><span>votre commerce ?</span>"
-        data-ar="هل أنت مستعد لتنمية<br><span>تجارتك؟</span>">
-        Prêt à faire grandir
-        <br>
-        <span>votre commerce ?</span>
-      </h2>
+          <article class="step-card reveal">
+            <span class="step-number">02</span>
+            <div class="step-icon">✧</div>
+            <h3>Personnalisez votre boutique</h3>
+            <p>Ajoutez vos produits, votre logo, vos images et vos informations.</p>
+          </article>
 
-      <p
-        data-fr="Votre prochaine étape commence ici."
-        data-ar="خطوتك القادمة تبدأ من هنا.">
-        Votre prochaine étape commence ici.
-      </p>
+          <article class="step-card reveal">
+            <span class="step-number">03</span>
+            <div class="step-icon">↗</div>
+            <h3>Commencez à recevoir des commandes</h3>
+            <p>Partagez votre boutique et gérez vos commandes depuis Tijara.</p>
+          </article>
 
-      <button
-        class="primary-btn"
-        type="button"
-        data-open="signup">
+        </div>
+      </div>
+    </section>
 
-        <span
-          data-fr="Créer ma boutique gratuitement"
-          data-ar="أنشئ متجرك مجاناً">
-          Créer ma boutique gratuitement
-        </span>
 
-        ↗
+    <!-- PRICING -->
+    <section class="pricing-section section-padding" id="pricing">
+      <div class="container">
 
-      </button>
+        <div class="section-heading reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            DES OFFRES POUR GRANDIR
+          </div>
+          <h2>Choisissez votre <span class="gradient-text">rythme.</span></h2>
+          <p>Des formules pensées pour accompagner votre commerce à chaque étape.</p>
+        </div>
 
+        <div class="billing-toggle">
+          <button class="billing-option active" data-period="monthly" type="button">Mensuel</button>
+          <button class="billing-option" data-period="quarterly" type="button">Trimestriel</button>
+          <button class="billing-option" data-period="yearly" type="button">Annuel <span>-20 %</span></button>
+        </div>
+
+        <div class="pricing-grid">
+
+          <article class="price-card reveal">
+            <span class="plan-label">POUR DÉMARRER</span>
+            <h3>Starter</h3>
+            <p>Pour découvrir la vente en ligne.</p>
+            <div class="price-value" data-monthly="0" data-quarterly="0" data-yearly="0">
+              <strong>Gratuit</strong>
+            </div>
+            <span class="price-period">Pour commencer</span>
+
+            <button class="btn btn-outline price-button" data-open-auth="signup" type="button">
+              Commencer gratuitement
+            </button>
+
+            <div class="price-divider"></div>
+            <ul>
+              <li>✓ Une boutique en ligne</li>
+              <li>✓ Gestion des produits</li>
+              <li>✓ Gestion des commandes</li>
+              <li>✓ Commandes à la livraison</li>
+            </ul>
+          </article>
+
+          <article class="price-card price-featured reveal">
+            <span class="popular-label">LE PLUS POPULAIRE</span>
+            <span class="plan-label">POUR DÉVELOPPER</span>
+            <h3>Business</h3>
+            <p>Pour les commerçants ambitieux.</p>
+            <div class="price-value" data-monthly="690" data-quarterly="1790" data-yearly="6624">
+              <strong>690</strong><small> MRU</small>
+            </div>
+            <span class="price-period">par mois</span>
+
+            <button class="btn btn-primary price-button" data-open-auth="signup" type="button">
+              Choisir Business ↗
+            </button>
+
+            <div class="price-divider"></div>
+            <ul>
+              <li>✓ Tout Starter</li>
+              <li>✓ Personnalisation avancée</li>
+              <li>✓ Statistiques détaillées</li>
+              <li>✓ Gestion des clients</li>
+              <li>✓ Outils promotionnels</li>
+              <li>✓ Assistance prioritaire</li>
+            </ul>
+          </article>
+
+          <article class="price-card reveal">
+            <span class="plan-label">POUR LES ÉQUIPES</span>
+            <h3>Enterprise</h3>
+            <p>Pour les activités en croissance.</p>
+            <div class="price-value">
+              <strong>Sur mesure</strong>
+            </div>
+            <span class="price-period">Selon vos besoins</span>
+
+            <button class="btn btn-outline price-button" type="button" data-contact>
+              Nous contacter
+            </button>
+
+            <div class="price-divider"></div>
+            <ul>
+              <li>✓ Tout Business</li>
+              <li>✓ Gestion d'équipe</li>
+              <li>✓ Accès personnalisés</li>
+              <li>✓ Accompagnement dédié</li>
+              <li>✓ Solutions adaptées</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <p class="pricing-note">
+          Les prix affichés sont des exemples de présentation à confirmer avant le lancement commercial.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="cta-section section-padding" id="about">
+      <div class="container">
+        <div class="cta-box reveal">
+
+          <div class="cta-decoration cta-decoration-one"></div>
+          <div class="cta-decoration cta-decoration-two"></div>
+
+          <div class="cta-content">
+            <span class="cta-kicker">LE FUTUR DE VOTRE COMMERCE COMMENCE MAINTENANT</span>
+            <h2>
+              Prêt à faire passer<br>
+              votre commerce au niveau supérieur ?
+            </h2>
+            <p>
+              Rejoignez la nouvelle génération d'entrepreneurs
+              qui construisent leur présence en ligne avec Tijara.
+            </p>
+
+            <button class="btn btn-light btn-large" data-open-auth="signup" type="button">
+              Créer ma boutique <span>↗</span>
+            </button>
+          </div>
+
+          <div class="cta-symbol">T<span>.</span></div>
+        </div>
+      </div>
     </section>
 
   </main>
 
 
-  <!-- PIED DE PAGE -->
-
+  <!-- FOOTER -->
   <footer class="footer">
+    <div class="container">
 
-    <a href="#top" class="brand">
-      <span class="brand-icon">T</span>
-      tijara<span class="brand-dot">.</span>
-    </a>
+      <div class="footer-main">
 
-    <p
-      data-fr="Le commerce africain, nouvelle génération."
-      data-ar="التجارة الأفريقية، جيل جديد.">
-      Le commerce africain, nouvelle génération.
-    </p>
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-symbol">T</span>
+            <span class="brand-name">tijara<span>.</span></span>
+          </a>
+          <p>
+            Les outils pour construire,<br>
+            organiser et développer votre commerce.
+          </p>
+        </div>
 
-    <a
-      href="https://wa.me/22241375308"
-      target="_blank"
-      rel="noopener noreferrer">
-      WhatsApp +222 41 37 53 08
-    </a>
+        <div class="footer-column">
+          <b>Plateforme</b>
+          <a href="#features">Fonctionnalités</a>
+          <a href="#demo">Découvrir</a>
+          <a href="#pricing">Tarifs</a>
+        </div>
 
-    <span>
-      © 2026 TIJARA.
-      <span
-        data-fr="Tous droits réservés."
-        data-ar="جميع الحقوق محفوظة.">
-        Tous droits réservés.
-      </span>
-    </span>
+        <div class="footer-column">
+          <b>Entreprise</b>
+          <a href="#about">À propos</a>
+          <a href="mailto:contact@tijara.africa">Contact</a>
+        </div>
 
-  </footer>
-
-
-  <!-- NAVIGATION MOBILE -->
-
-  <nav class="dock" id="dock" aria-label="Navigation mobile">
-
-    <i></i>
-
-    <a href="#top">
-      ⌂
-      <span data-fr="Accueil" data-ar="الرئيسية">Accueil</span>
-    </a>
-
-    <a href="#solutions">
-      ▦
-      <span data-fr="Solutions" data-ar="الحلول">Solutions</span>
-    </a>
-
-    <a href="#tarifs">
-      ◎
-      <span data-fr="Tarifs" data-ar="الأسعار">Tarifs</span>
-    </a>
-
-    <a href="#comment">
-      ↗
-      <span data-fr="Étapes" data-ar="الخطوات">Étapes</span>
-    </a>
-
-    <button type="button" data-open="login">
-      ♙
-      <span data-fr="Compte" data-ar="حسابي">Compte</span>
-    </button>
-
-  </nav>
-
-
-  <!-- FENÊTRE DE CONNEXION / INSCRIPTION -->
-
-  <div
-    class="modal-overlay"
-    id="authModal"
-    aria-hidden="true">
-
-    <div
-      class="auth"
-      id="auth"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Compte Tijara">
-
-      <button
-        class="x"
-        id="modalClose"
-        type="button"
-        aria-label="Fermer">
-        ×
-      </button>
-
-      <i class="slash"></i>
-
-
-      <!-- CONNEXION -->
-
-      <form class="pane login" id="loginForm">
-
-        <h2
-          data-fr="Connexion"
-          data-ar="تسجيل الدخول">
-          Connexion
-        </h2>
-
-        <label for="loginEmail" class="sr-only">
-          Adresse e-mail
-        </label>
-
-        <input
-          id="loginEmail"
-          type="email"
-          name="email"
-          placeholder="E-mail"
-          autocomplete="email"
-          required>
-
-
-        <label for="loginPassword" class="sr-only">
-          Mot de passe
-        </label>
-
-        <input
-          id="loginPassword"
-          type="password"
-          name="current-password"
-          placeholder="Mot de passe"
-          autocomplete="current-password"
-          required>
-
-
-        <button
-          class="primary-btn"
-          type="submit"
-          data-fr="Se connecter"
-          data-ar="دخول">
-          Se connecter
-        </button>
-
-        <button
-          type="button"
-          class="switch"
-          data-fr="Pas de compte ? Créer un compte"
-          data-ar="ليس لديك حساب؟ أنشئ حساباً">
-          Pas de compte ? Créer un compte
-        </button>
-
-      </form>
-
-
-      <!-- INSCRIPTION -->
-
-      <form class="pane signup" id="signupForm">
-
-        <h2
-          data-fr="Créer un compte"
-          data-ar="إنشاء حساب">
-          Créer un compte
-        </h2>
-
-
-        <label for="signupName" class="sr-only">
-          Nom complet
-        </label>
-
-        <input
-          id="signupName"
-          type="text"
-          name="name"
-          placeholder="Nom complet"
-          autocomplete="name"
-          required>
-
-
-        <label for="signupEmail" class="sr-only">
-          Adresse e-mail
-        </label>
-
-        <input
-          id="signupEmail"
-          type="email"
-          name="email"
-          placeholder="E-mail"
-          autocomplete="email"
-          required>
-
-
-        <label for="signupPhone" class="sr-only">
-          Numéro de téléphone
-        </label>
-
-        <input
-          id="signupPhone"
-          type="tel"
-          name="tel"
-          placeholder="+222 XX XX XX XX"
-          autocomplete="tel"
-          required>
-
-
-        <label for="signupPassword" class="sr-only">
-          Mot de passe
-        </label>
-
-        <input
-          id="signupPassword"
-          type="password"
-          name="new-password"
-          placeholder="Mot de passe (8 min.)"
-          autocomplete="new-password"
-          minlength="8"
-          required>
-
-
-        <button
-          class="primary-btn"
-          type="submit"
-          data-fr="Créer mon compte"
-          data-ar="إنشاء حسابي">
-          Créer mon compte
-        </button>
-
-
-        <button
-          type="button"
-          class="switch"
-          data-fr="Déjà inscrit ? Se connecter"
-          data-ar="لديك حساب؟ سجل الدخول">
-          Déjà inscrit ? Se connecter
-        </button>
-
-      </form>
-
-
-      <!-- MESSAGES -->
-
-      <div class="hello h-login">
-
-        <h3
-          data-fr="Bon retour !"
-          data-ar="مرحباً بعودتك!">
-          Bon retour !
-        </h3>
-
-        <p
-          data-fr="Vos commandes vous attendent."
-          data-ar="طلباتك في انتظارك.">
-          Vos commandes vous attendent.
-        </p>
+        <div class="footer-column">
+          <b>Compte</b>
+          <a href="#" data-open-auth="login">Connexion</a>
+          <a href="#" data-open-auth="signup">Créer une boutique</a>
+        </div>
 
       </div>
 
-
-      <div class="hello h-signup">
-
-        <h3
-          data-fr="Bienvenue !"
-          data-ar="أهلاً بك!">
-          Bienvenue !
-        </h3>
-
-        <p
-          data-fr="Votre boutique commence ici."
-          data-ar="متجرك يبدأ من هنا.">
-          Votre boutique commence ici.
-        </p>
-
-      </div>
-
-
-      <div
-        class="demo-message"
-        id="demoMessage"
-        role="status"
-        aria-live="polite">
+      <div class="footer-bottom">
+        <span>© 2026 Tijara. Tous droits réservés.</span>
+        <span>Conçu pour les entrepreneurs africains. ✦</span>
       </div>
 
     </div>
+  </footer>
 
+
+  <!-- AUTHENTICATION MODAL -->
+  <div class="auth-modal" id="authModal" aria-hidden="true">
+    <div class="auth-overlay" data-close-auth></div>
+
+    <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+
+      <button class="auth-close" data-close-auth type="button" aria-label="Fermer">×</button>
+
+      <div class="auth-brand">
+        <span class="brand-symbol">T</span>
+        <span class="brand-name">tijara<span>.</span></span>
+      </div>
+
+      <div class="auth-heading">
+        <span class="eyebrow dark-eyebrow">BIENVENUE CHEZ TIJARA</span>
+        <h2 id="authTitle">Votre commerce commence ici.</h2>
+        <p>Accédez à votre espace professionnel.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="signup" type="button">Créer un compte</button>
+        <button class="auth-tab" data-auth-tab="login" type="button">Connexion</button>
+      </div>
+
+      <form id="signupForm" class="auth-form">
+
+        <label for="signupName">Nom complet</label>
+        <input id="signupName" name="name" type="text" placeholder="Votre nom complet" autocomplete="name" required>
+
+        <label for="signupEmail">Adresse e-mail</label>
+        <input id="signupEmail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+
+        <label for="signupPhone">Numéro de téléphone</label>
+        <input id="signupPhone" name="phone" type="tel" placeholder="+222 XX XX XX XX" autocomplete="tel" required>
+
+        <label for="signupPassword">Mot de passe</label>
+        <input id="signupPassword" name="password" type="password" placeholder="Créer un mot de passe" autocomplete="new-password" required>
+
+        <button class="btn btn-primary auth-submit" type="submit">
+          Créer mon compte <span>↗</span>
+        </button>
+
+        <p class="auth-message" id="signupMessage" role="status"></p>
+      </form>
+
+      <form id="loginForm" class="auth-form hidden">
+
+        <label for="loginEmail">Adresse e-mail</label>
+        <input id="loginEmail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+
+        <label for="loginPassword">Mot de passe</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+
+        <button class="btn btn-primary auth-submit" type="submit">
+          Me connecter <span>↗</span>
+        </button>
+
+        <p class="auth-message" id="loginMessage" role="status"></p>
+      </form>
+
+      <p class="auth-legal">
+        En continuant, vous acceptez les conditions d'utilisation de Tijara.
+      </p>
+
+    </div>
   </div>
+
+
+  <!-- NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js" defer></script>
 
 </body>
 </html>
