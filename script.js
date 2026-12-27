@@ -1,4 +1,3 @@
-
 const modal = document.getElementById("authModal");
 const signupPanel = document.getElementById("signupPanel");
 const loginPanel = document.getElementById("loginPanel");
