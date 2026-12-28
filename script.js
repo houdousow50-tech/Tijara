@@ -1,3 +1,4 @@
+
 /* =====================================================
    TIJARA — JAVASCRIPT COMPLET CORRIGÉ
    ===================================================== */
@@ -28,7 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  window.addEventListener("load", hidePreloader);
+  // Masquer le chargement lorsque la page est prête
+  window.addEventListener("load", hidePreloader, { once: true });
+
+  // Sécurité : ne jamais rester bloqué sur le chargement
   setTimeout(hidePreloader, 4000);
 
   /* =========================================
@@ -63,6 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuButton = $("#mobileMenuBtn");
   const mobileMenu = $("#navLinks");
 
+  function closeMobileMenu() {
+    if (!mobileMenu || !menuButton) return;
+
+    mobileMenu.classList.remove("active");
+    menuButton.classList.remove("active");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+
   if (menuButton && mobileMenu) {
 
     menuButton.addEventListener("click", () => {
@@ -72,12 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton.setAttribute("aria-expanded", String(opened));
     });
 
+    // CORRECTION : utiliser $$ pour récupérer tous les liens
     $$("a", mobileMenu).forEach(link => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("active");
-        menuButton.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
     });
 
     document.addEventListener("click", event => {
@@ -85,10 +94,10 @@ document.addEventListener("DOMContentLoaded", () => {
         !mobileMenu.contains(event.target) &&
         !menuButton.contains(event.target)
       ) {
-        mobileMenu.classList.remove("active");
-        menuButton.classList.remove("active");
+        closeMobileMenu();
       }
     });
+
   }
 
   /* =========================================
@@ -246,7 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
   ========================================= */
 
   const billingButtons = $$("[data-billing]");
-
   const priceNodes = $$(".price strong[data-monthly]");
 
   function updateBilling(period) {
@@ -260,7 +268,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const active = button.dataset.billing === period;
 
       button.classList.toggle("active", active);
-
       button.setAttribute("aria-pressed", String(active));
 
     });
@@ -339,7 +346,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (entry.isIntersecting) {
 
           entry.target.classList.add("visible");
-
           observer.unobserve(entry.target);
 
         }
@@ -435,7 +441,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!selector || selector === "#") return;
 
-      const target = $(selector);
+      let target = null;
+
+      try {
+        target = $(selector);
+      } catch (error) {
+        return;
+      }
 
       if (!target) return;
 
