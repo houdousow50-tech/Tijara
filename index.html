@@ -1,1053 +1,1274 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b20">
-  <meta name="description" content="Tijara : créez votre boutique en ligne et développez votre commerce en Afrique.">
-  <title>Tijara — Le commerce africain, autrement.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d20">
+<meta name="description" content="Tijara — Créez votre boutique en ligne et développez votre commerce partout en Afrique.">
+<title>Tijara — Le commerce africain, autrement</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --green:#153c2b;
-      --green-dark:#0b2118;
-      --green-light:#dcebdc;
-      --lime:#c8ef9b;
-      --cream:#f7f8f2;
-      --white:#fff;
-      --text:#17251d;
-      --muted:#78847b;
-      --line:rgba(21,60,43,.11);
-      --shadow:0 24px 70px rgba(16,43,30,.10);
-      --radius:24px;
-    }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
-    button,input,select{font:inherit}
-    button{cursor:pointer}
-    a{text-decoration:none;color:inherit}
-    .container{width:min(1160px,calc(100% - 44px));margin:auto}
-    .section-padding{padding:110px 0}
-    .gradient-text{background:linear-gradient(100deg,#4b9667,#9acb75);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .section-label{font-size:10px;letter-spacing:2px;font-weight:800;color:#568264}
-    .section-heading{text-align:center;max-width:650px;margin:0 auto 55px}
-    .section-heading h2,.showcase-content h2,.faq-intro h2{font:800 clamp(34px,5vw,54px)/1.12 "Manrope",sans-serif;letter-spacing:-2px;margin:17px 0}
-    .section-heading p,.showcase-content>p,.faq-intro>p{color:var(--muted);line-height:1.8;font-size:15px}
-
-    /* Preloader */
-    .preloader{position:fixed;inset:0;background:var(--green-dark);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;transition:opacity .6s,visibility .6s}
-    .preloader.hide{opacity:0;visibility:hidden}
-    .preloader-logo{font:800 65px "Manrope";color:var(--lime);animation:pulse 1.2s infinite alternate}
-    .preloader-logo span{color:white}
-    .loader-line{width:130px;height:3px;background:#ffffff25;border-radius:10px;overflow:hidden;margin:18px}
-    .loader-line:after{content:"";display:block;width:45%;height:100%;background:var(--lime);animation:loading 1.1s infinite}
-    .preloader p{font-size:12px;color:#c0d0c5}
-    @keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
-    @keyframes pulse{to{transform:scale(1.08);opacity:.7}}
-
-    /* Background */
-    .ambient{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(100px);opacity:.15;pointer-events:none}
-    .ambient-one{background:#9bcf79;top:140px;left:-230px}
-    .ambient-two{background:#7cb79a;top:650px;right:-250px}
-
-    /* Header */
-    .header{height:82px;position:sticky;top:0;z-index:1000;background:rgba(247,248,242,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(21,60,43,.07)}
-    .navbar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Manrope";font-weight:800}
-    .brand-icon{width:37px;height:37px;background:var(--green);color:var(--lime);display:grid;place-items:center;border-radius:12px;font-size:20px;box-shadow:0 7px 18px #153c2b30}
-    .brand-name{font-size:23px;letter-spacing:-1px}
-    .brand-name span{color:#73a96d}
-    .nav-links{display:flex;align-items:center;gap:30px}
-    .nav-links a{font-size:12px;font-weight:700;color:#647168;transition:.25s}
-    .nav-links a:hover{color:var(--green)}
-    .nav-actions{display:flex;align-items:center;gap:10px}
-    .language-btn{border:0;background:transparent;color:var(--green);font-weight:800;font-size:12px;padding:10px}
-    .btn{border:1px solid transparent;border-radius:12px;padding:13px 19px;display:inline-flex;justify-content:center;align-items:center;gap:10px;font-weight:800;font-size:12px;transition:transform .25s,box-shadow .25s,background .25s}
-    .btn:hover{transform:translateY(-3px)}
-    .btn-primary{background:var(--green);color:white;box-shadow:0 9px 22px #153c2b25}
-    .btn-primary:hover{background:#24583c;box-shadow:0 14px 28px #153c2b35}
-    .btn-outline{background:transparent;border-color:#d5ded5;color:var(--green)}
-    .btn-outline:hover{background:#eaf0e8}
-    .btn-glass{background:#ffffffb8;border-color:#fff;color:var(--green);box-shadow:0 8px 25px #153c2b0c}
-    .btn-light{background:var(--lime);color:var(--green-dark)}
-    .btn-large{padding:17px 23px;font-size:13px}
-    .btn-full{width:100%}
-    .mobile-menu-btn{display:none;background:none;border:0;width:38px;height:38px}
-    .mobile-menu-btn span{display:block;height:2px;background:var(--green);margin:7px;border-radius:5px}
-
-    /* Hero */
-    .hero{padding-top:100px;padding-bottom:105px;position:relative}
-    .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:55px}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 13px;border-radius:30px;background:#e9f1e6;color:#477453;font-size:9px;letter-spacing:1.3px;font-weight:800;margin-bottom:25px}
-    .status-dot{width:7px;height:7px;border-radius:50%;background:#6eae69;box-shadow:0 0 0 5px #6eae6920}
-    .hero h1{font:800 clamp(45px,6vw,72px)/1.04 "Manrope";letter-spacing:-3.8px;color:#152c20}
-    .hero-description{font-size:15px;line-height:1.9;color:#718076;max-width:470px;margin:24px 0 28px}
-    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-    .hero-trust{display:flex;align-items:center;gap:14px;margin-top:35px}
-    .trust-avatars{display:flex;padding-left:7px}
-    .trust-avatars span{width:34px;height:34px;border:3px solid var(--cream);border-radius:50%;background:#e2e9dc;display:grid;place-items:center;margin-left:-7px;font-size:16px}
-    .hero-trust strong,.hero-trust small{display:block}
-    .hero-trust strong{font-size:11px}
-    .hero-trust small{font-size:10px;color:var(--muted);margin-top:4px}
-    .hero-visual{position:relative;min-width:0}
-    .visual-glow{position:absolute;width:80%;height:80%;background:#b5d7a0;filter:blur(90px);opacity:.4;top:10%;left:10%}
-    .dashboard-window{position:relative;background:white;border:1px solid #e7ece5;border-radius:19px;box-shadow:0 35px 90px #153c2b1c;overflow:hidden;transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);animation:float 6s ease-in-out infinite}
-    @keyframes float{0%,100%{transform:perspective(1200px) rotateY(-5deg) rotateX(2deg) translateY(0)}50%{transform:perspective(1200px) rotateY(-3deg) rotateX(1deg) translateY(-10px)}}
-    .dashboard-topbar{height:43px;border-bottom:1px solid #edf0eb;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
-    .window-dots{display:flex;gap:5px}
-    .window-dots span{width:7px;height:7px;border-radius:50%;background:#e6b2a6}
-    .window-dots span:nth-child(2){background:#e6d29b}
-    .window-dots span:nth-child(3){background:#a8d4a5}
-    .dashboard-title{font-size:10px;font-weight:800}
-    .online-indicator{font-size:8px;color:#5b9a68}
-    .online-indicator span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#6bb778;margin-right:4px}
-    .dashboard-content{display:grid;grid-template-columns:125px 1fr;min-height:340px}
-    .dashboard-sidebar{background:#f7f9f5;padding:17px 11px;display:flex;flex-direction:column}
-    .sidebar-logo{font-weight:800;font-size:12px;margin-bottom:24px}
-    .sidebar-logo span{display:inline-grid;place-items:center;background:var(--green);color:var(--lime);width:21px;height:21px;border-radius:6px;margin-right:5px}
-    .sidebar-menu{display:grid;gap:8px}
-    .sidebar-item{font-size:8px;color:#89938a;padding:9px 7px;border-radius:7px}
-    .sidebar-item span{margin-right:5px}
-    .sidebar-item.active{background:#e5eee2;color:var(--green);font-weight:800}
-    .sidebar-profile{margin-top:auto;display:flex;align-items:center;gap:6px;border-top:1px solid #e7ece5;padding-top:12px}
-    .profile-avatar{width:24px;height:24px;background:#d9e8d5;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800}
-    .sidebar-profile strong,.sidebar-profile small{display:block;font-size:7px}
-    .sidebar-profile small{color:#99a199;margin-top:3px}
-    .dashboard-main{padding:20px 17px}
-    .dashboard-heading{display:flex;justify-content:space-between;gap:8px}
-    .dashboard-heading small{font-size:7px;color:#91a095;letter-spacing:1px}
-    .dashboard-heading h3{font-size:14px;margin:6px 0}
-    .dashboard-heading p{font-size:8px;color:#89958b}
-    .dashboard-date{align-self:flex-start;border:1px solid #e8eee6;background:white;border-radius:6px;padding:7px;font-size:7px}
-    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:19px 0}
-    .stat-card{padding:12px 9px;border:1px solid #edf0eb;border-radius:9px}
-    .stat-card>span{font-size:8px;color:#8b978d}
-    .stat-card strong{display:block;font-size:14px;margin:7px 0}
-    .stat-card strong small{font-size:7px}
-    .stat-card em{font-size:7px;color:#65a66d;font-style:normal}
-    .dashboard-lower{display:grid;grid-template-columns:1.1fr .9fr;gap:9px}
-    .chart-card,.orders-card{border:1px solid #edf0eb;border-radius:9px;padding:11px}
-    .chart-heading{display:flex;justify-content:space-between}
-    .chart-heading strong,.chart-heading small{display:block;font-size:8px}
-    .chart-heading small{color:#9aa39b;margin-top:3px;font-size:7px}
-    .chart-heading>span{font-size:7px;color:#829083}
-    .chart-visual{height:85px;display:flex;align-items:end;margin-top:8px;border-bottom:1px solid #e8eee6}
-    .chart-bars{height:100%;display:flex;align-items:end;justify-content:space-around;width:100%;gap:7px}
-    .chart-bars i{display:block;flex:1;background:linear-gradient(#9ccf88,#4b8e60);border-radius:4px 4px 0 0;animation:grow 1.5s ease both;transform-origin:bottom}
-    @keyframes grow{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
-    .chart-days{display:flex;justify-content:space-around;margin-top:6px;font-size:6px;color:#a0aaa1}
-    .orders-card>strong{font-size:8px}
-    .mini-order{display:flex;align-items:center;gap:5px;margin-top:12px}
-    .order-icon{font-size:11px}
-    .mini-order b,.mini-order small{display:block;font-size:7px}
-    .mini-order small{color:#9aa39b;margin-top:3px}
-    .order-status{margin-left:auto;background:#edf4e9;color:#5e9161;border-radius:4px;padding:4px;font-size:6px}
-    .floating-card{position:absolute;background:white;box-shadow:0 15px 40px #153c2b20;border:1px solid #edf0eb;border-radius:12px;padding:12px;display:flex;align-items:center;gap:9px;animation:floatCard 5s ease-in-out infinite}
-    .floating-card strong,.floating-card small{display:block}
-    .floating-card strong{font-size:10px}
-    .floating-card small{font-size:8px;color:#929c93;margin-top:4px}
-    .floating-icon{width:27px;height:27px;border-radius:8px;background:#eaf3e6;display:grid;place-items:center;color:#568b5b}
-    .floating-orders{left:-25px;bottom:30px}
-    .floating-growth{right:-18px;top:30px}
-    .floating-growth>span{font-size:20px;color:#69a96c}
-    @keyframes floatCard{50%{transform:translateY(-8px)}}
-
-    /* Trust */
-    .trust-section{padding:27px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff9}
-    .trust-content{text-align:center}
-    .trust-content>p{font-size:9px;letter-spacing:1.7px;color:#89958b;font-weight:800;margin-bottom:18px}
-    .country-list{display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
-    .country-list span{font-size:12px;font-weight:700;color:#526458}
-
-    /* Features */
-    .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-    .feature-card{position:relative;overflow:hidden;background:white;border:1px solid #e9eee7;border-radius:var(--radius);padding:28px;transition:transform .35s,box-shadow .35s}
-    .feature-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-    .feature-large{grid-row:span 2}
-    .feature-wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-    .feature-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:19px;margin-bottom:23px}
-    .purple-icon{background:#eee9f8;color:#8c70b8}
-    .green-icon{background:#e7f2e5;color:#548a5b}
-    .sand-icon{background:#f4eee0;color:#a68c55}
-    .feature-number{font-size:9px;letter-spacing:1.5px;color:#96a398;font-weight:800}
-    .feature-card h3{font:800 22px "Manrope";letter-spacing:-.7px;margin:12px 0}
-    .feature-card p{font-size:12px;color:#7e8b80;line-height:1.8;max-width:420px}
-    .store-preview{margin-top:28px;background:#f1f5ed;border-radius:15px;overflow:hidden;min-height:205px}
-    .store-preview-top{display:flex;justify-content:space-between;padding:15px;font-size:9px;font-weight:800}
-    .store-preview-content{margin:10px;background:linear-gradient(130deg,#173d2a,#477b4d);border-radius:11px;padding:28px 20px;color:white;min-height:145px;display:flex;flex-direction:column;justify-content:center}
-    .store-preview-content small{font-size:8px;letter-spacing:1.5px;color:#c4e2b5}
-    .store-preview-content strong{font:800 22px "Manrope";max-width:200px;margin:10px 0}
-    .store-preview-button{font-size:9px;background:var(--lime);color:var(--green);padding:8px 11px;border-radius:6px;width:max-content;font-weight:800}
-    .feature-mini-list{display:grid;gap:9px;margin-top:25px}
-    .feature-mini-list span{background:#f6f8f4;border-radius:8px;padding:11px;font-size:10px;color:#657469}
-    .feature-mini-list b{float:right;color:#5c9664}
-    .product-preview{display:flex;align-items:center;gap:12px;background:#f7f8f4;border-radius:12px;padding:12px;margin-top:25px}
-    .product-preview-image{width:60px;height:60px;background:#e9eee5;border-radius:9px;display:grid;place-items:center;font-size:28px}
-    .product-preview strong,.product-preview small,.product-preview b{display:block;font-size:10px}
-    .product-preview small{color:#89958b;margin:5px 0}
-    .product-preview b{color:#54875c}
-    .analytics-preview{margin-top:25px;background:#f7f8f4;padding:16px;border-radius:12px}
-    .analytics-preview small,.analytics-preview strong{display:block}
-    .analytics-preview small{font-size:8px;color:#89958b}
-    .analytics-preview strong{font-size:23px;color:#538e5d;margin-top:5px}
-    .analytics-line{height:35px;margin-top:12px;border-bottom:3px solid #8ab77c;border-radius:50%;transform:skewY(-10deg)}
-    .delivery-visual{padding:20px;background:#f5f8f2;border-radius:16px}
-    .delivery-route{display:flex;align-items:center;justify-content:center;gap:8px}
-    .delivery-route span{color:#5e9b67}
-    .delivery-route i{width:55px;border-top:2px dashed #9cbf91}
-    .delivery-labels{display:flex;justify-content:space-between;font-size:8px;color:#839084;margin-top:10px}
-    .delivery-box{text-align:center;font-size:36px;margin-top:20px}
-
-    /* Steps */
-    .how-section{background:#edf3e9}
-    .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .step-card{position:relative;background:#ffffffb8;border:1px solid #fff;border-radius:18px;padding:25px;transition:.3s}
-    .step-card:hover{transform:translateY(-7px);background:white;box-shadow:var(--shadow)}
-    .step-number{font-size:10px;color:#80a47a;font-weight:800;letter-spacing:1px}
-    .step-icon{width:47px;height:47px;display:grid;place-items:center;background:#e3eee0;border-radius:14px;color:#477b4e;font-size:21px;margin:25px 0}
-    .step-card h3{font:800 16px "Manrope";margin-bottom:10px}
-    .step-card p{font-size:11px;line-height:1.8;color:#849087}
-
-    /* Showcase */
-    .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-    .showcase-content h2{max-width:500px}
-    .showcase-content>p{max-width:460px;margin-bottom:25px}
-    .showcase-list{list-style:none;display:grid;gap:14px;margin-bottom:30px}
-    .showcase-list li{font-size:12px;font-weight:700;color:#58685d}
-    .showcase-list span{color:#62a06a;margin-right:10px}
-    .showcase-visual{min-height:480px;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#e1ecd9,transparent 70%)}
-    .phone-mockup{width:260px;background:#15251c;border:7px solid #14241b;border-radius:37px;padding:8px;box-shadow:0 35px 70px #173d2a35;transform:rotate(-5deg);animation:phoneFloat 6s ease-in-out infinite}
-    @keyframes phoneFloat{50%{transform:rotate(-2deg) translateY(-10px)}}
-    .phone-notch{width:75px;height:15px;background:#15251c;border-radius:0 0 12px 12px;margin:-8px auto 7px;position:relative;z-index:2}
-    .phone-screen{background:#fff;border-radius:25px;overflow:hidden;min-height:420px}
-    .phone-store-header{display:flex;justify-content:space-between;padding:17px 14px;font-size:10px}
-    .phone-banner{margin:0 9px;background:linear-gradient(130deg,#1c412d,#6d9361);color:white;padding:24px 15px;border-radius:12px}
-    .phone-banner small{font-size:7px;color:#d1e8bd;letter-spacing:1px}
-    .phone-banner h3{font:800 21px "Manrope";margin:8px 0}
-    .phone-banner span{font-size:8px;background:var(--lime);color:var(--green);padding:7px;border-radius:5px;display:inline-block}
-    .phone-products-heading{display:flex;justify-content:space-between;padding:17px 12px 10px;font-size:9px}
-    .phone-products-heading small{color:#77a27a}
-    .phone-product-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 10px}
-    .phone-product{font-size:8px}
-    .phone-product-image{height:75px;border-radius:8px;display:grid;place-items:center;font-size:25px;background:#f0f2ed;margin-bottom:5px}
-    .product-two{background:#f3eee8}.product-three{background:#eef0e9}.product-four{background:#e9eee8}
-    .phone-product strong,.phone-product small{display:block}
-    .phone-product small{color:#7f967f;margin-top:3px}
-    .phone-bottom{display:flex;justify-content:space-around;padding:15px;font-size:14px;color:#6a9270}
-    .showcase-floating{position:absolute;right:0;bottom:65px;background:white;border-radius:13px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
-    .showcase-floating>span{width:30px;height:30px;display:grid;place-items:center;background:#eaf3e6;border-radius:8px;color:#64976a}
-    .showcase-floating strong,.showcase-floating small{display:block;font-size:9px}
-    .showcase-floating small{color:#89958b;margin-top:4px}
-
-    /* COD */
-    .cod-section{padding-top:30px}
-    .cod-container{display:flex;align-items:center;gap:25px;background:var(--green);color:white;border-radius:24px;padding:36px 42px;position:relative;overflow:hidden}
-    .cod-container:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#8fbe7c22;right:-70px;top:-160px}
-    .cod-icon{font-size:38px;width:75px;height:75px;border-radius:20px;background:#ffffff14;display:grid;place-items:center;flex-shrink:0}
-    .cod-content{flex:1}
-    .cod-content .section-label{color:#b5d6a6}
-    .cod-content h2{font:800 25px "Manrope";margin:10px 0}
-    .cod-content p{font-size:12px;color:#d0ddd2;line-height:1.8;max-width:600px}
-    .cod-badge{position:relative;z-index:1;white-space:nowrap;border:1px solid #ffffff35;border-radius:30px;padding:13px 16px;font-size:10px;font-weight:800}
-    .cod-badge span{color:var(--lime);margin-right:7px}
-
-    /* Pricing */
-    .pricing-toggle{display:flex;justify-content:center;gap:5px;background:#eaf0e7;border-radius:12px;padding:5px;width:max-content;margin:0 auto 35px}
-    .billing-option{border:0;background:transparent;padding:10px 15px;border-radius:8px;font-size:10px;font-weight:800;color:#718174}
-    .billing-option.active{background:white;color:var(--green);box-shadow:0 3px 12px #153c2b10}
-    .billing-option span{font-size:8px;color:#5c9861;margin-left:3px}
-    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .pricing-card{position:relative;background:white;border:1px solid #e8eee6;border-radius:20px;padding:28px;transition:.3s}
-    .pricing-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-    .pricing-featured{border:1.5px solid #6c9b6b;box-shadow:0 15px 40px #315d3512}
-    .popular-tag{position:absolute;top:0;right:20px;background:var(--green);color:white;padding:8px 11px;border-radius:0 0 8px 8px;font-size:8px;font-weight:800;letter-spacing:.6px}
-    .plan-label{font-size:9px;letter-spacing:1.5px;color:#83a083;font-weight:800}
-    .pricing-card h3{font:800 25px "Manrope";margin:13px 0 7px}
-    .pricing-card>p{font-size:11px;color:#89958b}
-    .price{margin:25px 0}
-    .price strong{font:800 37px "Manrope";letter-spacing:-1.5px}
-    .price span{font-size:10px;color:#8a968c}
-    .plan-divider{height:1px;background:#edf0eb;margin:24px 0}
-    .plan-features{list-style:none;display:grid;gap:14px}
-    .plan-features li{font-size:11px;color:#68776c}
-    .plan-features li::first-letter{color:#65a36a}
-    .pricing-note{text-align:center;font-size:10px;color:#8b968c;margin-top:25px}
-
-    /* CTA */
-    .cta-card{position:relative;overflow:hidden;text-align:center;background:linear-gradient(130deg,#102c1e,#24543a);color:white;border-radius:28px;padding:75px 25px}
-    .cta-glow{position:absolute;width:400px;height:400px;border-radius:50%;background:#a8d77d20;filter:blur(80px);top:-230px;left:35%}
-    .cta-card>*:not(.cta-glow){position:relative}
-    .cta-card .section-label{color:#b6d6a6}
-    .cta-card h2{font:800 clamp(34px,5vw,52px)/1.12 "Manrope";letter-spacing:-2px;margin:18px 0}
-    .cta-card p{font-size:13px;color:#d0dfd2;line-height:1.8;max-width:500px;margin:0 auto 25px}
-    .cta-card small{display:block;color:#b9cbbb;font-size:10px;margin-top:18px}
-
-    /* FAQ */
-    .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
-    .faq-list{display:grid;gap:10px}
-    .faq-item{background:white;border:1px solid #e9eee7;border-radius:13px;padding:18px 20px}
-    .faq-item summary{list-style:none;display:flex;justify-content:space-between;gap:15px;font-size:12px;font-weight:800;cursor:pointer}
-    .faq-item summary::-webkit-details-marker{display:none}
-    .faq-item summary span{color:#6c9d6d;font-size:18px;transition:.2s}
-    .faq-item[open] summary span{transform:rotate(45deg)}
-    .faq-item p{font-size:11px;color:#849087;line-height:1.8;margin-top:13px}
-
-    /* Footer */
-    .footer{background:#10271b;color:white;padding:65px 0 25px}
-    .footer-top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:45px;padding-bottom:45px}
-    .footer .brand-name{color:white}
-    .footer-brand p{max-width:230px;font-size:11px;color:#a8b9ac;line-height:1.8;margin-top:18px}
-    .footer-column{display:grid;align-content:start;gap:13px}
-    .footer-column strong{font-size:11px;margin-bottom:5px}
-    .footer-column a{font-size:10px;color:#a9b8ac;transition:.2s}
-    .footer-column a:hover{color:var(--lime)}
-    .footer-bottom{border-top:1px solid #ffffff1b;padding-top:22px;display:flex;justify-content:space-between;gap:15px;color:#9cad9f;font-size:9px}
-
-    /* Authentication */
-    .auth-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:.3s}
-    .auth-modal.open{opacity:1;visibility:visible}
-    .auth-overlay{position:absolute;inset:0;background:#07150de0;backdrop-filter:blur(8px)}
-    .auth-box{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:23px;padding:32px;box-shadow:0 30px 100px #0004;transform:translateY(25px) scale(.97);transition:.35s}
-    .auth-modal.open .auth-box{transform:translateY(0) scale(1)}
-    .auth-close{position:absolute;right:17px;top:14px;border:0;background:#f0f3ed;width:32px;height:32px;border-radius:50%;font-size:22px;color:#4d6653}
-    .auth-logo{width:43px;height:43px;background:var(--green);color:var(--lime);border-radius:13px;display:grid;place-items:center;font:800 23px "Manrope";margin-bottom:20px}
-    .auth-heading h2{font:800 25px "Manrope";letter-spacing:-1px;margin:10px 0}
-    .auth-heading p{font-size:11px;color:#849087;line-height:1.7}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f0f4ee;border-radius:10px;padding:4px;margin:24px 0}
-    .auth-tab{border:0;background:transparent;padding:11px;border-radius:7px;font-size:11px;font-weight:800;color:#829084}
-    .auth-tab.active{background:white;color:var(--green);box-shadow:0 3px 12px #153c2b10}
-    .auth-form{display:none}
-    .auth-form.active{display:grid;animation:formIn .3s ease}
-    @keyframes formIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    .auth-form label{font-size:10px;font-weight:800;margin:12px 0 7px;color:#46594b}
-    .auth-form input,.auth-form select{width:100%;border:1px solid #e0e8df;border-radius:9px;padding:13px;background:#fbfcfa;outline:none;font-size:12px;color:#203729;transition:.2s}
-    .auth-form input:focus,.auth-form select:focus{border-color:#6b9b70;box-shadow:0 0 0 3px #6b9b7018}
-    .auth-form button{margin-top:20px;padding:15px}
-    .form-message{font-size:11px;line-height:1.6;margin-top:12px;color:#547d56;min-height:15px}
-    .form-message.error{color:#c04e4e}
-    .auth-legal{font-size:9px;line-height:1.6;color:#9aa39a;text-align:center;margin-top:14px}
-
-    /* Toast */
-    .toast{position:fixed;z-index:3000;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:#153c2b;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 12px 35px #102b2040;display:flex;align-items:center;gap:10px;font-size:11px;transition:.3s;max-width:calc(100% - 30px)}
-    .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-    .toast-icon{width:20px;height:20px;border-radius:50%;background:var(--lime);color:var(--green);display:grid;place-items:center;font-weight:800;flex-shrink:0}
-
-    /* Scroll reveal */
-    .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-    .reveal.visible{opacity:1;transform:translateY(0)}
-    .feature-card:nth-child(2),.step-card:nth-child(2){transition-delay:.08s}
-    .feature-card:nth-child(3),.step-card:nth-child(3){transition-delay:.16s}
-    .feature-card:nth-child(4),.step-card:nth-child(4){transition-delay:.24s}
-
-    @media(max-width:950px){
-      .nav-links{gap:15px}
-      .nav-links a{font-size:10px}
-      .hero-grid{gap:25px}
-      .hero h1{font-size:55px}
-      .dashboard-content{grid-template-columns:105px 1fr}
-      .dashboard-main{padding:14px 10px}
-      .floating-orders{left:-10px}
-      .floating-growth{right:-8px}
-      .showcase-grid{gap:35px}
-      .footer-top{gap:25px}
-    }
-    @media(max-width:760px){
-      .container{width:min(100% - 34px,560px)}
-      .section-padding{padding:75px 0}
-      .header{height:70px}
-      .nav-actions{margin-left:auto}
-      .nav-actions .login-trigger{display:none}
-      .nav-actions .signup-trigger{padding:11px 13px;font-size:10px}
-      .language-btn{display:none}
-      .mobile-menu-btn{display:block}
-      .nav-links{position:absolute;top:70px;left:0;right:0;background:#fbfcf8;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 25px;max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;box-shadow:0 15px 20px #102b2010}
-      .nav-links.open{max-height:300px;padding:12px 25px 20px}
-      .nav-links a{padding:13px 0;border-bottom:1px solid #edf0eb;font-size:12px}
-      .hero{padding-top:65px;padding-bottom:70px}
-      .hero-grid{grid-template-columns:1fr;gap:55px}
-      .hero h1{font-size:clamp(47px,12vw,65px);letter-spacing:-3px}
-      .hero-description{font-size:14px}
-      .hero-visual{margin:0 5px}
-      .dashboard-window{transform:none;animation:none}
-      .dashboard-content{min-height:290px;grid-template-columns:90px 1fr}
-      .dashboard-sidebar{padding:12px 7px}
-      .sidebar-item{font-size:7px;padding:8px 4px}
-      .dashboard-main{padding:13px 9px}
-      .dashboard-heading h3{font-size:11px}
-      .dashboard-heading p{font-size:7px}
-      .stat-card{padding:9px 6px}
-      .stat-card strong{font-size:11px}
-      .dashboard-lower{grid-template-columns:1fr}
-      .orders-card{display:none}
-      .chart-visual{height:60px}
-      .floating-card{padding:9px}
-      .floating-orders{left:-7px;bottom:-23px}
-      .floating-growth{right:-6px;top:-20px}
-      .floating-card strong{font-size:8px}
-      .floating-card small{font-size:7px}
-      .trust-section{padding:25px 0}
-      .country-list{gap:14px 20px}
-      .country-list span{font-size:10px}
-      .section-heading{margin-bottom:35px}
-      .features-grid{grid-template-columns:1fr}
-      .feature-large{grid-row:auto}
-      .feature-wide{grid-column:auto;grid-template-columns:1fr}
-      .feature-card{padding:23px}
-      .steps-grid{grid-template-columns:1fr 1fr}
-      .step-card{padding:18px}
-      .step-icon{margin:18px 0}
-      .step-card h3{font-size:14px}
-      .step-card p{font-size:10px}
-      .showcase-grid{grid-template-columns:1fr;gap:25px}
-      .showcase-visual{min-height:450px}
-      .showcase-floating{right:0;bottom:35px}
-      .cod-container{align-items:flex-start;flex-wrap:wrap;padding:25px;gap:15px}
-      .cod-icon{width:55px;height:55px;font-size:28px}
-      .cod-content{flex-basis:calc(100% - 75px)}
-      .cod-content h2{font-size:20px}
-      .cod-badge{margin-left:70px}
-      .pricing-grid{grid-template-columns:1fr;max-width:440px;margin:auto}
-      .pricing-card{padding:25px}
-      .pricing-featured{order:-1}
-      .faq-grid{grid-template-columns:1fr;gap:30px}
-      .footer-top{grid-template-columns:1fr 1fr;gap:35px 20px}
-      .footer-brand{grid-column:span 2}
-      .footer-bottom{flex-direction:column;line-height:1.7}
-    }
-    @media(max-width:390px){
-      .hero-buttons{display:grid}
-      .hero-buttons .btn{width:100%}
-      .dashboard-content{grid-template-columns:76px 1fr}
-      .dashboard-heading h3{font-size:9px}
-      .dashboard-date{font-size:6px}
-      .stats-grid{gap:4px}
-      .stat-card strong{font-size:9px}
-      .steps-grid{gap:9px}
-      .pricing-toggle{width:100%}
-      .billing-option{padding:9px 8px;flex:1;font-size:9px}
-      .auth-box{padding:25px 20px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-      .reveal{opacity:1;transform:none}
-    }
-  </style>
+<style>
+:root {
+  --green:#153d2b;
+  --green2:#1e563b;
+  --green3:#2c754f;
+  --lime:#c8f169;
+  --cream:#f7f8f3;
+  --white:#fff;
+  --ink:#17241c;
+  --muted:#78847b;
+  --line:#e8ede7;
+  --shadow:0 20px 60px rgba(17,48,31,.09);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+/* PRELOADER */
+#preloader{
+  position:fixed;inset:0;background:var(--green);
+  display:grid;place-items:center;z-index:9999;
+  transition:opacity .5s,visibility .5s;
+}
+#preloader.done{opacity:0;visibility:hidden}
+.loader-brand{color:white;font:800 35px Manrope;letter-spacing:-2px}
+.loader-brand span{color:var(--lime)}
+.loader-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--lime);display:inline-block;margin-left:5px;
+  animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{to{opacity:.2;transform:scale(.6)}}
+/* NAVIGATION */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,248,243,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(20,60,40,.07);
+}
+.nav{
+  height:82px;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
+}
+.brand{display:flex;align-items:center;gap:11px;font:800 24px Manrope;letter-spacing:-1.3px}
+.brand-icon{
+  width:40px;height:40px;border-radius:14px;
+  background:var(--green);color:var(--lime);
+  display:grid;place-items:center;font-size:22px;
+  box-shadow:0 7px 18px #153d2b30;
+}
+.brand span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:13px;font-weight:700;color:#5e6b61;transition:.2s}
+.nav-links a:hover{color:var(--green3)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{
+  border:0;border-radius:13px;padding:13px 20px;
+  font-weight:800;font-size:13px;transition:.25s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-dark{background:var(--green);color:white;box-shadow:0 8px 20px #153d2b20}
+.btn-dark:hover{background:var(--green2)}
+.btn-lime{background:var(--lime);color:var(--green)}
+.btn-light{background:white;color:var(--green);border:1px solid var(--line)}
+.btn-outline{background:transparent;border:1px solid #ffffff55;color:white}
+.menu-btn{display:none;background:white;border:1px solid var(--line);padding:10px;border-radius:12px;font-size:20px}
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  padding:100px 0 90px;
+  background:
+    radial-gradient(circle at 85% 20%,#d9eacb 0,transparent 27%),
+    radial-gradient(circle at 10% 90%,#e6efda 0,transparent 30%),
+    var(--cream);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 13px;border-radius:30px;
+  background:#e9f2e4;color:var(--green2);
+  font-size:11px;font-weight:800;letter-spacing:.7px;
+  text-transform:uppercase;
+}
+.eyebrow i{width:7px;height:7px;background:#70a74d;border-radius:50%;box-shadow:0 0 0 4px #70a74d22}
+.hero h1{
+  font:800 clamp(43px,6vw,70px)/1.07 Manrope;
+  letter-spacing:-4px;color:var(--green);
+  margin:24px 0;
+}
+.hero h1 span{color:#71a64e}
+.hero-copy{font-size:16px;line-height:1.9;color:#68766b;max-width:510px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-note{display:flex;align-items:center;gap:12px;margin-top:28px;color:#718074;font-size:12px}
+.avatars{display:flex}
+.avatars span{
+  width:29px;height:29px;border:2px solid var(--cream);
+  border-radius:50%;background:#dce9d3;margin-left:-7px;
+  display:grid;place-items:center;font-size:12px;
+}
+.avatars span:first-child{margin-left:0}
+.hero-visual{position:relative;min-height:470px;display:grid;place-items:center}
+.visual-glow{
+  position:absolute;width:390px;height:390px;border-radius:50%;
+  background:linear-gradient(135deg,#d7eac8,#edf2e6);
+  filter:blur(1px);
+}
+.dashboard-card{
+  position:relative;z-index:2;width:min(100%,440px);
+  background:white;border:1px solid #e9eee8;border-radius:25px;
+  box-shadow:0 35px 90px #153d2b20;
+  padding:22px;transform:rotate(-2deg);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(-1deg)}}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}
+.dash-title{font:800 15px Manrope}
+.live{font-size:10px;color:#428653;background:#eaf6e9;padding:7px 10px;border-radius:20px;font-weight:800}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-box{padding:16px;background:#f7f9f5;border-radius:15px}
+.stat-box small{font-size:10px;color:#829084;font-weight:700}
+.stat-box strong{display:block;font:800 23px Manrope;color:var(--green);margin-top:8px}
+.stat-box em{font-size:10px;color:#58a36b;font-style:normal;font-weight:700}
+.chart-box{margin-top:14px;padding:17px;background:#f8faf7;border-radius:15px}
+.chart-head{display:flex;justify-content:space-between;font-size:11px;font-weight:800}
+.chart{height:105px;display:flex;align-items:end;gap:9px;padding-top:18px}
+.chart span{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#a9d879,#2d7650);animation:grow 1.2s ease both;transform-origin:bottom}
+@keyframes grow{from{height:0!important}to{}}
+.float-tag{
+  position:absolute;z-index:3;background:white;padding:14px 17px;
+  border-radius:15px;box-shadow:var(--shadow);font-size:11px;font-weight:800;
+  animation:floatTag 5s ease-in-out infinite;
+}
+.float-tag.one{top:45px;right:-5px}
+.float-tag.two{bottom:55px;left:-12px;animation-delay:1s}
+@keyframes floatTag{50%{transform:translateY(-9px)}}
+/* TRUST */
+.trust{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:white}
+.trust-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.trust-label{font-size:11px;color:#8a958c;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.trust-item{font:800 14px Manrope;color:#637268;display:flex;align-items:center;gap:8px}
+/* SECTIONS */
+section.content-section{padding:100px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 52px}
+.section-tag{color:#679b4b;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.section-head h2{font:800 clamp(30px,4vw,45px)/1.2 Manrope;letter-spacing:-2px;color:var(--green);margin:15px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{
+  background:white;border:1px solid var(--line);padding:28px;
+  border-radius:21px;transition:.3s;
+}
+.feature:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#d5e4ce}
+.feature-icon{
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;background:#edf5e8;font-size:22px;
+  margin-bottom:22px;
+}
+.feature h3{font:800 17px Manrope;color:var(--green);margin-bottom:10px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;counter-reset:step}
+.step{position:relative;padding:25px}
+.step:before{
+  counter-increment:step;content:"0" counter(step);
+  display:block;font:800 48px Manrope;color:#d5e5cc;margin-bottom:15px;
+}
+.step h3{font:800 17px Manrope;color:var(--green);margin-bottom:10px}
+.step p{font-size:13px;color:var(--muted);line-height:1.8}
+.alt-section{background:#eef3e9}
+.cod-panel{
+  background:var(--green);border-radius:30px;padding:55px;
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+  color:white;overflow:hidden;position:relative;
+}
+.cod-panel:after{
+  content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+  background:#c8f16918;right:-80px;top:-120px;
+}
+.cod-panel h2{font:800 38px/1.15 Manrope;letter-spacing:-2px;margin:15px 0}
+.cod-panel p{color:#c6d5c9;font-size:14px;line-height:1.9}
+.cod-checks{display:grid;gap:14px;position:relative;z-index:1}
+.cod-check{background:#ffffff12;border:1px solid #ffffff20;padding:17px;border-radius:14px;font-size:13px;font-weight:700}
+.cod-check span{color:var(--lime);margin-right:9px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-card{background:white;border:1px solid var(--line);padding:28px;border-radius:22px}
+.price-card.popular{border:2px solid #80b65c;box-shadow:0 20px 50px #153d2b12;transform:translateY(-8px)}
+.price-label{font-size:11px;font-weight:800;color:#739b5c;text-transform:uppercase}
+.price{font:800 34px Manrope;color:var(--green);margin:17px 0 5px}
+.price small{font-size:12px;color:var(--muted);font-weight:500}
+.price-card p{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.price-list{list-style:none;display:grid;gap:13px;margin:20px 0 25px}
+.price-list li{font-size:12px;color:#647267}
+.price-list li:before{content:"✓";color:#6caa4c;font-weight:900;margin-right:9px}
+.price-card .btn{width:100%}
+.faq{max-width:760px;margin:auto;display:grid;gap:12px}
+.faq details{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.faq summary{font-weight:800;color:var(--green);font-size:14px;cursor:pointer}
+.faq details p{color:var(--muted);font-size:13px;line-height:1.8;padding-top:14px}
+.cta{
+  padding:65px 30px;text-align:center;border-radius:28px;
+  background:linear-gradient(135deg,#153d2b,#286344);color:white;
+}
+.cta h2{font:800 clamp(30px,4vw,43px) Manrope;letter-spacing:-2px;margin-bottom:15px}
+.cta p{color:#c9d8cc;font-size:14px;margin-bottom:25px}
+footer{padding:45px 0 25px;background:#102d20;color:#c4d2c7}
+.footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer .brand{color:white}
+footer p{font-size:12px;color:#9aafa0;margin-top:15px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12px}
+.footer-bottom{border-top:1px solid #ffffff20;margin-top:35px;padding-top:20px;font-size:11px;color:#8ea295}
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:#071b10b8;backdrop-filter:blur(8px);
+  z-index:500;display:grid;place-items:center;padding:18px;
+  opacity:0;visibility:hidden;transition:.25s;
+}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{
+  background:white;width:min(100%,460px);border-radius:25px;padding:30px;
+  position:relative;max-height:92vh;overflow-y:auto;
+  transform:translateY(20px);transition:.3s;
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;right:18px;top:17px;border:0;background:#f0f3ef;width:35px;height:35px;border-radius:50%;font-size:18px}
+.modal h2{font:800 25px Manrope;color:var(--green);margin:12px 0 7px}
+.modal-intro{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.auth-tabs{display:flex;background:#f0f4ee;padding:5px;border-radius:12px;margin:20px 0}
+.auth-tabs button{flex:1;padding:11px;border:0;background:transparent;border-radius:9px;font-size:12px;font-weight:800;color:#718074}
+.auth-tabs button.active{background:white;color:var(--green);box-shadow:0 3px 10px #0000000a}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:800;color:#526257;margin-bottom:7px}
+.field input,.field select{
+  width:100%;padding:14px 15px;border:1px solid #e1e8df;
+  border-radius:12px;background:#fbfcfa;outline:none;font-size:13px;
+  transition:.2s;color:var(--ink);
+}
+.field input:focus,.field select:focus{border-color:#6eaa53;box-shadow:0 0 0 3px #6eaa5318}
+.form-message{font-size:12px;line-height:1.6;margin:10px 0}
+.form-message.error{color:#c34444}
+.form-message.success{color:#39834d}
+.form-submit{width:100%;margin-top:8px;padding:15px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:55px}
+.show-password{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:#6e7d71;font-size:11px;font-weight:800}
+/* APP */
+#appView{min-height:100vh;background:#f5f7f3}
+.app-layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.sidebar{
+  background:#123624;color:white;padding:25px 17px;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+}
+.sidebar .brand{padding:0 10px 30px;color:white}
+.sidebar-label{font-size:9px;color:#8ca394;font-weight:800;letter-spacing:1.5px;padding:15px 12px 10px}
+.side-link{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:13px 12px;border:0;background:transparent;color:#c4d4c8;
+  border-radius:12px;text-align:left;font-size:12px;font-weight:700;margin:3px 0;
+}
+.side-link.active,.side-link:hover{background:#ffffff17;color:var(--lime)}
+.side-icon{font-size:17px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.user-mini{padding:15px 10px;border-top:1px solid #ffffff20;margin-top:20px;display:flex;align-items:center;gap:10px}
+.user-avatar{width:34px;height:34px;border-radius:12px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-weight:900}
+.user-mini strong{display:block;font-size:11px}
+.user-mini small{font-size:9px;color:#9fb4a4}
+.app-main{min-width:0}
+.app-topbar{
+  height:75px;background:white;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 35px;
+}
+.app-topbar h2{font:800 17px Manrope;color:var(--green)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-pill{font-size:10px;font-weight:800;background:#edf5e8;color:#548342;padding:9px 12px;border-radius:20px}
+.app-content{padding:35px;max-width:1200px;margin:auto}
+.welcome-row{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}
+.welcome-row h1{font:800 27px Manrope;color:var(--green);letter-spacing:-1px}
+.welcome-row p{font-size:12px;color:var(--muted);margin-top:6px}
+.app-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.app-stat{background:white;padding:20px;border:1px solid var(--line);border-radius:17px}
+.app-stat small{font-size:10px;color:var(--muted);font-weight:700}
+.app-stat strong{display:block;font:800 24px Manrope;color:var(--green);margin:10px 0 4px}
+.app-stat span{font-size:10px;color:#6a9a52}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.panel-head h3{font:800 15px Manrope;color:var(--green)}
+.panel-head small{font-size:10px;color:var(--muted)}
+.empty-state{text-align:center;padding:35px 15px;color:var(--muted)}
+.empty-icon{font-size:35px;margin-bottom:12px}
+.empty-state h3{font:800 15px Manrope;color:var(--green);margin-bottom:7px}
+.empty-state p{font-size:12px;line-height:1.7;margin-bottom:17px}
+.store-form{max-width:500px}
+.store-form .btn{margin-top:8px}
+.product-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product-form .full{grid-column:1/-1}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0eb;font-size:11px}
+th{color:#879288;font-size:10px;text-transform:uppercase}
+td{color:#435247}
+.status{display:inline-block;padding:6px 9px;border-radius:20px;background:#eef5e9;color:#548342;font-weight:800;font-size:9px}
+.notice{background:#eff6e9;border:1px solid #dcebd2;color:#4d7540;padding:13px 15px;border-radius:12px;font-size:11px;line-height:1.7;margin-bottom:18px}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#173e2b;color:white;padding:14px 20px;border-radius:13px;
+  box-shadow:var(--shadow);font-size:12px;font-weight:700;
+  z-index:999;opacity:0;visibility:hidden;transition:.3s;
+  max-width:calc(100% - 30px);text-align:center;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{gap:15px}
+  .hero-grid{gap:25px}
+  .hero h1{font-size:55px}
+  .app-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .container{width:min(100% - 30px,560px)}
+  .nav{height:70px}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:0;right:0;
+    background:white;padding:20px;box-shadow:var(--shadow);
+    flex-direction:column;align-items:stretch;gap:0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 5px;border-bottom:1px solid var(--line)}
+  .nav-actions .btn-light{display:none}
+  .menu-btn{display:block}
+  .hero{padding:65px 0 45px}
+  .hero-grid{grid-template-columns:1fr;gap:15px}
+  .hero h1{font-size:46px;letter-spacing:-2.8px}
+  .hero-copy{font-size:14px}
+  .hero-visual{min-height:390px;margin-top:10px}
+  .visual-glow{width:300px;height:300px}
+  .dashboard-card{width:90%;padding:17px}
+  .float-tag.one{right:0}
+  .float-tag.two{left:0}
+  section.content-section{padding:70px 0}
+  .features,.steps,.pricing{grid-template-columns:1fr}
+  .price-card.popular{transform:none}
+  .cod-panel{grid-template-columns:1fr;padding:30px 22px}
+  .cod-panel h2{font-size:31px}
+  .trust-inner{justify-content:center}
+  .trust-label{width:100%;text-align:center}
+  .app-layout{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;z-index:300;left:-270px;top:0;width:245px;
+    transition:.3s;height:100dvh;
+  }
+  .sidebar.mobile-open{left:0}
+  .app-topbar{padding:0 17px}
+  .app-content{padding:20px 14px}
+  .welcome-row{align-items:flex-start;flex-direction:column}
+  .app-stats{gap:9px}
+  .app-stat{padding:15px}
+  .app-stat strong{font-size:20px}
+  .product-form{grid-template-columns:1fr}
+  .product-form .full{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+[dir="rtl"]{font-family:'DM Sans',sans-serif}
+[dir="rtl"] .side-link{text-align:right}
+[dir="rtl"] .show-password{right:auto;left:12px}
+</style>
 </head>
 
 <body>
-  <div class="preloader" id="preloader">
-    <div class="preloader-logo">T<span>.</span></div>
-    <div class="loader-line"></div>
-    <p>Préparation de votre expérience...</p>
+
+<div id="preloader">
+  <div class="loader-brand">tijara<span>.</span><i class="loader-dot"></i></div>
+</div>
+
+<!-- SITE PUBLIC -->
+<div id="publicView">
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <div class="brand-icon">✳</div><span>Tijara</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#fonctionnement">Comment ça marche</a>
+      <a href="#livraison">Livraison</a>
+      <a href="#tarifs">Tarifs</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-light" data-open="login">Connexion</button>
+      <button class="btn btn-dark" data-open="signup">Créer ma boutique ↗</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
   </div>
+</header>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><i></i> Le commerce africain évolue</div>
+      <h1>Ton commerce.<br>Ton univers.<br><span>Ta boutique.</span></h1>
+      <p class="hero-copy">
+        Crée ta propre boutique en ligne, présente tes produits et reçois des commandes.
+        Tijara t'aide à développer ton activité, simplement, partout en Afrique.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-dark" data-open="signup">Créer ma boutique gratuitement ↗</button>
+        <a href="#fonctionnement" class="btn btn-light">Découvrir Tijara</a>
+      </div>
+      <div class="hero-note">
+        <div class="avatars"><span>🛍️</span><span>📦</span><span>🌍</span></div>
+        <span>Conçu pour les commerçants africains.</span>
+      </div>
+    </div>
 
-  <header class="header" id="header">
-    <nav class="navbar container">
-      <a href="#accueil" class="brand">
-        <span class="brand-icon">T</span>
-        <span class="brand-name">tijara<span>.</span></span>
-      </a>
+    <div class="hero-visual">
+      <div class="visual-glow"></div>
+      <div class="dashboard-card">
+        <div class="dash-top">
+          <div class="dash-title">Vue d'ensemble</div>
+          <div class="live">● Aperçu</div>
+        </div>
+        <div class="dash-stats">
+          <div class="stat-box"><small>Commandes</small><strong>128</strong><em>Votre activité</em></div>
+          <div class="stat-box"><small>Produits</small><strong>42</strong><em>Votre catalogue</em></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head"><span>Activité de la boutique</span><span>7 jours</span></div>
+          <div class="chart">
+            <span style="height:35%"></span><span style="height:55%"></span>
+            <span style="height:43%"></span><span style="height:76%"></span>
+            <span style="height:62%"></span><span style="height:90%"></span>
+            <span style="height:100%"></span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:17px;font-size:10px;color:#7b897e">
+          <span>Votre boutique, votre marque</span><strong style="color:#47844f">Tijara ✳</strong>
+        </div>
+      </div>
+      <div class="float-tag one">🌍 Prêt pour l'Afrique</div>
+      <div class="float-tag two">📦 Paiement à la livraison</div>
+    </div>
+  </div>
+</section>
 
-      <div class="nav-links" id="navLinks">
+<div class="trust">
+  <div class="container trust-inner">
+    <div class="trust-label">Une plateforme pensée pour les commerçants</div>
+    <div class="trust-item">🌍 Afrique</div>
+    <div class="trust-item">📱 Mobile first</div>
+    <div class="trust-item">🛍️ Boutique indépendante</div>
+    <div class="trust-item">📦 Paiement à la livraison</div>
+  </div>
+</div>
+
+<section class="content-section" id="fonctionnalites">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Tout au même endroit</div>
+      <h2>Les outils pour faire grandir ton commerce.</h2>
+      <p>Une solution simple pour gérer ton activité et offrir une meilleure expérience à tes clients.</p>
+    </div>
+    <div class="features">
+      <article class="feature reveal"><div class="feature-icon">🏪</div><h3>Ta propre boutique</h3><p>Crée un espace de vente à ton image, avec ton nom, tes produits et tes informations.</p></article>
+      <article class="feature reveal"><div class="feature-icon">📦</div><h3>Gestion des produits</h3><p>Ajoute tes produits, leurs prix, leurs descriptions et suis tes stocks.</p></article>
+      <article class="feature reveal"><div class="feature-icon">🧾</div><h3>Suivi des commandes</h3><p>Retrouve les commandes reçues et organise leur préparation et leur livraison.</p></article>
+      <article class="feature reveal"><div class="feature-icon">👥</div><h3>Clients</h3><p>Centralise les informations utiles pour mieux gérer tes relations commerciales.</p></article>
+      <article class="feature reveal"><div class="feature-icon">📊</div><h3>Vue d'ensemble</h3><p>Retrouve les informations essentielles de ton activité depuis ton tableau de bord.</p></article>
+      <article class="feature reveal"><div class="feature-icon">🌐</div><h3>Pour l'Afrique</h3><p>Une expérience pensée pour les marchés africains et les usages sur téléphone.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section alt-section" id="fonctionnement">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Simple et rapide</div>
+      <h2>Ta boutique en trois étapes.</h2>
+      <p>Pas besoin d'être développeur pour commencer à organiser ton commerce en ligne.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><h3>Crée ton compte</h3><p>Inscris-toi avec ton adresse e-mail et prépare ton espace commerçant.</p></article>
+      <article class="step reveal"><h3>Configure ta boutique</h3><p>Choisis un nom, ajoute tes produits, tes prix et tes informations.</p></article>
+      <article class="step reveal"><h3>Gère tes commandes</h3><p>Consulte les commandes et organise la livraison avec tes clients.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="livraison">
+  <div class="container">
+    <div class="cod-panel reveal">
+      <div>
+        <div class="section-tag" style="color:var(--lime)">Pensé pour les habitudes locales</div>
+        <h2>La vente en ligne, avec paiement à la livraison.</h2>
+        <p>Tijara démarre avec un parcours simple : tes clients commandent et règlent leurs achats à la réception. Aucun paiement en ligne n'est demandé dans cette première version.</p>
+      </div>
+      <div class="cod-checks">
+        <div class="cod-check"><span>✓</span> Commande enregistrée dans ta boutique</div>
+        <div class="cod-check"><span>✓</span> Informations client centralisées</div>
+        <div class="cod-check"><span>✓</span> Suivi du statut de la commande</div>
+        <div class="cod-check"><span>✓</span> Paiement en espèces à la réception</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section alt-section" id="tarifs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Nos offres</div>
+      <h2>Commence à ton rythme.</h2>
+      <p>Découvre Tijara et ses fonctionnalités. Les tarifs définitifs seront annoncés avant toute mise en paiement.</p>
+    </div>
+    <div class="pricing">
+      <article class="price-card reveal">
+        <div class="price-label">Découverte</div><div class="price">Gratuit</div>
+        <p>Pour découvrir la plateforme et préparer ta boutique.</p>
+        <ul class="price-list"><li>Création de compte</li><li>Configuration de boutique</li><li>Gestion de produits</li></ul>
+        <button class="btn btn-light" data-open="signup">Commencer</button>
+      </article>
+      <article class="price-card popular reveal">
+        <div class="price-label">Professionnel</div><div class="price">Bientôt</div>
+        <p>Pour les commerçants qui souhaitent développer leur activité.</p>
+        <ul class="price-list"><li>Outils de gestion</li><li>Suivi des commandes</li><li>Fonctionnalités avancées</li></ul>
+        <button class="btn btn-dark" data-open="signup">Rejoindre Tijara</button>
+      </article>
+      <article class="price-card reveal">
+        <div class="price-label">Business</div><div class="price">Bientôt</div>
+        <p>Pour les équipes et les activités en croissance.</p>
+        <ul class="price-list"><li>Gestion évoluée</li><li>Outils d'équipe</li><li>Accompagnement</li></ul>
+        <button class="btn btn-light" data-open="signup">Découvrir</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Questions fréquentes</div>
+      <h2>Tu veux en savoir plus ?</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Est-ce que Tijara est réservé à la Mauritanie ?</summary><p>Non. Le projet est conçu pour évoluer vers plusieurs marchés africains. La disponibilité de certaines fonctionnalités dépendra du pays.</p></details>
+      <details><summary>Est-ce que mes clients peuvent payer en ligne ?</summary><p>La première version est centrée sur le paiement à la livraison. Les paiements en ligne ne sont pas activés.</p></details>
+      <details><summary>Est-ce que chaque commerçant aura sa boutique ?</summary><p>Oui. Le principe de Tijara est de permettre à chaque commerçant de gérer sa propre boutique indépendante.</p></details>
+      <details><summary>Ai-je besoin de savoir coder ?</summary><p>Non. L'objectif est de proposer des outils simples à utiliser depuis un téléphone ou un ordinateur.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Ton prochain client est peut-être en ligne.</h2>
+      <p>Prépare ta boutique et fais tes premiers pas avec Tijara.</p>
+      <button class="btn btn-lime" data-open="signup">Créer mon compte gratuitement ↗</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div>
+        <a href="#" class="brand"><div class="brand-icon">✳</div><span style="color:white">Tijara</span></a>
+        <p>Le commerce africain, autrement.</p>
+      </div>
+      <div class="footer-links">
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#fonctionnement">Comment ça marche</a>
-        <a href="#boutiques">Boutiques</a>
         <a href="#tarifs">Tarifs</a>
       </div>
-
-      <div class="nav-actions">
-        <button class="language-btn" id="languageBtn" type="button">FR <span>⌄</span></button>
-        <button class="btn btn-outline login-trigger" type="button">Connexion</button>
-        <button class="btn btn-primary signup-trigger" type="button">Créer ma boutique <span>↗</span></button>
-      </div>
-
-      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Ouvrir le menu">
-        <span></span><span></span>
-      </button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero section-padding" id="accueil">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="eyebrow"><span class="status-dot"></span> LA NOUVELLE ÈRE DU COMMERCE AFRICAIN</div>
-          <h1>Votre commerce.<br>Votre univers.<br><span class="gradient-text">Votre succès.</span></h1>
-          <p class="hero-description">Créez votre propre boutique en ligne, présentez vos produits et gérez vos commandes depuis un seul endroit. Le commerce en ligne devient enfin plus simple.</p>
-          <div class="hero-buttons">
-            <button class="btn btn-primary btn-large signup-trigger" type="button">Créer ma boutique gratuitement <span>↗</span></button>
-            <a href="#fonctionnement" class="btn btn-glass btn-large">Découvrir Tijara <span>▶</span></a>
-          </div>
-          <div class="hero-trust">
-            <div class="trust-avatars"><span>👨🏾</span><span>👩🏽</span><span>👨🏿</span><span>👩🏾</span></div>
-            <div><strong>Pour les entrepreneurs africains</strong><small>Une plateforme pensée pour votre marché.</small></div>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal">
-          <div class="visual-glow"></div>
-          <div class="dashboard-window">
-            <div class="dashboard-topbar">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="dashboard-title">Tijara Studio</span>
-              <div class="online-indicator"><span></span> En ligne</div>
-            </div>
-            <div class="dashboard-content">
-              <aside class="dashboard-sidebar">
-                <div class="sidebar-logo"><span>T</span> Tijara</div>
-                <div class="sidebar-menu">
-                  <div class="sidebar-item active"><span>◈</span> Vue générale</div>
-                  <div class="sidebar-item"><span>▦</span> Commandes</div>
-                  <div class="sidebar-item"><span>◇</span> Produits</div>
-                  <div class="sidebar-item"><span>♙</span> Clients</div>
-                  <div class="sidebar-item"><span>▤</span> Ma boutique</div>
-                  <div class="sidebar-item"><span>⚙</span> Paramètres</div>
-                </div>
-                <div class="sidebar-profile"><div class="profile-avatar">T</div><div><strong>Ma boutique</strong><small>Administrateur</small></div></div>
-              </aside>
-              <div class="dashboard-main">
-                <div class="dashboard-heading">
-                  <div><small>TABLEAU DE BORD</small><h3>Bonjour, entrepreneur 👋</h3><p>Voici ce qui se passe dans votre boutique.</p></div>
-                  <button class="dashboard-date" type="button">Cette semaine ⌄</button>
-                </div>
-                <div class="stats-grid">
-                  <div class="stat-card"><span>Revenus</span><strong>245 800 <small>MRU</small></strong><em>↗ +12,8 %</em></div>
-                  <div class="stat-card"><span>Commandes</span><strong>128</strong><em>↗ +8,2 %</em></div>
-                  <div class="stat-card"><span>Clients</span><strong>96</strong><em>↗ +15,4 %</em></div>
-                </div>
-                <div class="dashboard-lower">
-                  <div class="chart-card">
-                    <div class="chart-heading"><div><strong>Performance</strong><small>Activité de votre boutique</small></div><span>7 jours</span></div>
-                    <div class="chart-visual"><div class="chart-bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:100%"></i></div></div>
-                    <div class="chart-days"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
-                  </div>
-                  <div class="orders-card">
-                    <strong>Commandes récentes</strong>
-                    <div class="mini-order"><span class="order-icon">📦</span><div><b>#TJ-1024</b><small>Nouvelle commande</small></div><span class="order-status">En attente</span></div>
-                    <div class="mini-order"><span class="order-icon">🛍️</span><div><b>#TJ-1023</b><small>Commande reçue</small></div><span class="order-status">Confirmée</span></div>
-                    <div class="mini-order"><span class="order-icon">🚚</span><div><b>#TJ-1022</b><small>Livraison</small></div><span class="order-status">Expédiée</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="floating-card floating-orders"><span class="floating-icon">✦</span><div><strong>Nouvelle commande !</strong><small>Votre boutique vient de vendre.</small></div></div>
-          <div class="floating-card floating-growth"><span>↗</span><div><strong>+24,8 %</strong><small>Progression des ventes</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust-section">
-      <div class="container trust-content">
-        <p>UNE PLATEFORME POUR LES ENTREPRENEURS DE TOUTE L'AFRIQUE</p>
-        <div class="country-list"><span>🇲🇷 Mauritanie</span><span>🇸🇳 Sénégal</span><span>🇨🇮 Côte d'Ivoire</span><span>🇲🇦 Maroc</span><span>🇨🇲 Cameroun</span><span>🇲🇱 Mali</span></div>
-      </div>
-    </section>
-
-    <section class="features section-padding" id="fonctionnalites">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-label">TOUT AU MÊME ENDROIT</span>
-          <h2>Tout ce qu'il faut.<br><span class="gradient-text">Rien de compliqué.</span></h2>
-          <p>Les outils essentiels pour développer votre activité, sans avoir besoin de savoir programmer.</p>
-        </div>
-        <div class="features-grid">
-          <article class="feature-card feature-large reveal">
-            <div class="feature-icon purple-icon">✦</div><span class="feature-number">01 / BOUTIQUE</span>
-            <h3>Votre boutique, à votre image.</h3>
-            <p>Créez une boutique indépendante avec votre nom, votre identité visuelle, vos produits et vos informations.</p>
-            <div class="store-preview"><div class="store-preview-top"><span>MON UNIVERS</span><span>☰</span></div><div class="store-preview-content"><small>BIENVENUE DANS NOTRE BOUTIQUE</small><strong>Découvrez notre collection.</strong><span class="store-preview-button">Explorer la boutique ↗</span></div></div>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-icon green-icon">▦</div><span class="feature-number">02 / COMMANDES</span>
-            <h3>Vos commandes organisées.</h3>
-            <p>Retrouvez les nouvelles commandes, confirmez-les et suivez leur progression.</p>
-            <div class="feature-mini-list"><span>Nouvelle commande <b>+1</b></span><span>En préparation <b>08</b></span><span>Livrées <b>24</b></span></div>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-icon sand-icon">◇</div><span class="feature-number">03 / PRODUITS</span>
-            <h3>Gérez vos produits facilement.</h3>
-            <p>Ajoutez des photos, des prix, des descriptions, des variantes et gérez votre stock.</p>
-            <div class="product-preview"><div class="product-preview-image">👟</div><div><strong>Produit exemple</strong><small>Disponible · Stock 24</small><b>1 500 MRU</b></div></div>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-icon purple-icon">◉</div><span class="feature-number">04 / ANALYTIQUE</span>
-            <h3>Comprenez votre activité.</h3>
-            <p>Visualisez vos ventes, vos commandes, vos produits populaires et votre évolution.</p>
-            <div class="analytics-preview"><div><small>ÉVOLUTION</small><strong>+18,6 %</strong></div><div class="analytics-line"></div></div>
-          </article>
-          <article class="feature-card feature-wide reveal">
-            <div class="feature-wide-content"><div class="feature-icon green-icon">🚚</div><span class="feature-number">05 / LIVRAISON</span><h3>Gardez le contrôle des livraisons.</h3><p>Organisez les livraisons et suivez le statut de chaque commande depuis votre tableau de bord.</p></div>
-            <div class="delivery-visual"><div class="delivery-route"><span>●</span><i></i><span>●</span><i></i><span>●</span></div><div class="delivery-labels"><span>Commande</span><span>Préparation</span><span>Livraison</span></div><div class="delivery-box">📦</div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="how-section section-padding" id="fonctionnement">
-      <div class="container">
-        <div class="section-heading reveal"><span class="section-label">SIMPLE COMME BONJOUR</span><h2>De l'idée à votre boutique.<br><span class="gradient-text">En quelques étapes.</span></h2><p>Pas besoin d'être développeur pour commencer à vendre.</p></div>
-        <div class="steps-grid">
-          <article class="step-card reveal"><span class="step-number">01</span><div class="step-icon">♙</div><h3>Créez votre compte</h3><p>Inscrivez-vous et renseignez les informations de votre activité.</p></article>
-          <article class="step-card reveal"><span class="step-number">02</span><div class="step-icon">✧</div><h3>Personnalisez votre boutique</h3><p>Choisissez votre nom, vos couleurs et ajoutez votre logo.</p></article>
-          <article class="step-card reveal"><span class="step-number">03</span><div class="step-icon">▧</div><h3>Ajoutez vos produits</h3><p>Présentez vos produits avec leurs photos, prix et descriptions.</p></article>
-          <article class="step-card reveal"><span class="step-number">04</span><div class="step-icon">↗</div><h3>Commencez à vendre</h3><p>Partagez votre boutique et recevez des commandes.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="showcase-section section-padding" id="boutiques">
-      <div class="container showcase-grid">
-        <div class="showcase-content reveal">
-          <span class="section-label">UN SITE QUI VOUS RESSEMBLE</span>
-          <h2>Votre marque mérite <span class="gradient-text">un vrai site.</span></h2>
-          <p>Chaque commerçant possède sa propre boutique. Une expérience professionnelle, adaptée aux téléphones et conçue pour présenter ses produits.</p>
-          <ul class="showcase-list">
-            <li><span>✓</span> Une boutique indépendante</li><li><span>✓</span> Un design adapté aux mobiles</li><li><span>✓</span> Vos couleurs et votre identité</li><li><span>✓</span> Un catalogue organisé</li><li><span>✓</span> Commandes avec paiement à la livraison</li>
-          </ul>
-          <button class="btn btn-primary signup-trigger" type="button">Créer mon espace <span>↗</span></button>
-        </div>
-        <div class="showcase-visual reveal">
-          <div class="phone-mockup"><div class="phone-notch"></div><div class="phone-screen">
-            <div class="phone-store-header"><strong>MON STORE.</strong><span>☰</span></div>
-            <div class="phone-banner"><small>LA NOUVELLE COLLECTION</small><h3>Style & élégance.</h3><span>Découvrir ↗</span></div>
-            <div class="phone-products-heading"><strong>Nos produits</strong><small>Tout voir ↗</small></div>
-            <div class="phone-product-grid">
-              <div class="phone-product"><div class="phone-product-image product-one">👟</div><strong>Sneakers</strong><small>2 500 MRU</small></div>
-              <div class="phone-product"><div class="phone-product-image product-two">👜</div><strong>Collection</strong><small>1 800 MRU</small></div>
-              <div class="phone-product"><div class="phone-product-image product-three">⌚</div><strong>Accessoires</strong><small>1 200 MRU</small></div>
-              <div class="phone-product"><div class="phone-product-image product-four">👕</div><strong>Vêtements</strong><small>1 500 MRU</small></div>
-            </div>
-            <div class="phone-bottom"><span>⌂</span><span>♡</span><span>▤</span><span>♙</span></div>
-          </div></div>
-          <div class="showcase-floating"><span>✦</span><div><strong>Votre boutique</strong><small>Prête à être personnalisée</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cod-section section-padding">
-      <div class="container cod-container reveal">
-        <div class="cod-icon">💵</div>
-        <div class="cod-content"><span class="section-label">PENSÉ POUR LE COMMERCE AFRICAIN</span><h2>Le paiement à la livraison, simplement.</h2><p>Vos clients passent leurs commandes sur votre boutique. Ils règlent directement à la réception de leurs achats.</p></div>
-        <div class="cod-badge"><span>✓</span> Paiement à la livraison</div>
-      </div>
-    </section>
-
-    <section class="pricing-section section-padding" id="tarifs">
-      <div class="container">
-        <div class="section-heading reveal"><span class="section-label">NOS OFFRES</span><h2>Commencez simplement.<br><span class="gradient-text">Grandissez librement.</span></h2><p>Choisissez la formule adaptée à votre activité.</p></div>
-        <div class="pricing-toggle reveal">
-          <button class="billing-option active" data-period="monthly" type="button">Mensuel</button>
-          <button class="billing-option" data-period="quarterly" type="button">Trimestriel</button>
-          <button class="billing-option" data-period="yearly" type="button">Annuel <span>Économisez</span></button>
-        </div>
-        <div class="pricing-grid">
-          <article class="pricing-card reveal"><span class="plan-label">DÉCOUVERTE</span><h3>Starter</h3><p>Pour lancer votre première boutique.</p><div class="price"><strong data-monthly="0" data-quarterly="0" data-yearly="0">0</strong><span>MRU / mois</span></div><button class="btn btn-outline btn-full signup-trigger" type="button">Commencer gratuitement</button><div class="plan-divider"></div><ul class="plan-features"><li>✓ Création de boutique</li><li>✓ Catalogue de produits</li><li>✓ Gestion des commandes</li><li>✓ Paiement à la livraison</li><li>✓ Interface mobile</li></ul></article>
-          <article class="pricing-card pricing-featured reveal"><div class="popular-tag">LE PLUS POPULAIRE</div><span class="plan-label">CROISSANCE</span><h3>Business</h3><p>Pour développer votre activité.</p><div class="price"><strong data-monthly="690" data-quarterly="590" data-yearly="490">690</strong><span>MRU / mois</span></div><button class="btn btn-primary btn-full signup-trigger" type="button">Choisir Business ↗</button><div class="plan-divider"></div><ul class="plan-features"><li>✓ Tout le plan Starter</li><li>✓ Personnalisation avancée</li><li>✓ Gestion des stocks</li><li>✓ Statistiques de vente</li><li>✓ Gestion des clients</li><li>✓ Outils promotionnels</li></ul></article>
-          <article class="pricing-card reveal"><span class="plan-label">PROFESSIONNEL</span><h3>Enterprise</h3><p>Pour les entreprises ambitieuses.</p><div class="price"><strong data-monthly="1490" data-quarterly="1290" data-yearly="1090">1 490</strong><span>MRU / mois</span></div><button class="btn btn-outline btn-full signup-trigger" type="button">Choisir Enterprise</button><div class="plan-divider"></div><ul class="plan-features"><li>✓ Tout le plan Business</li><li>✓ Gestion avancée</li><li>✓ Plusieurs membres d'équipe</li><li>✓ Rapports avancés</li><li>✓ Assistance prioritaire</li></ul></article>
-        </div>
-        <p class="pricing-note">Les tarifs affichés sont des exemples de présentation à confirmer avant le lancement commercial.</p>
-      </div>
-    </section>
-
-    <section class="final-cta section-padding">
-      <div class="container"><div class="cta-card reveal"><div class="cta-glow"></div><span class="section-label">LE MOMENT EST VENU</span><h2>Votre prochaine étape<br>commence ici.</h2><p>Construisez votre présence en ligne et donnez une nouvelle dimension à votre commerce.</p><button class="btn btn-light btn-large signup-trigger" type="button">Créer ma boutique gratuitement ↗</button><small>Simple. Moderne. Pensé pour l'Afrique.</small></div></div>
-    </section>
-
-    <section class="faq-section section-padding">
-      <div class="container faq-grid">
-        <div class="faq-intro reveal"><span class="section-label">QUESTIONS FRÉQUENTES</span><h2>Vous avez des <span class="gradient-text">questions ?</span></h2><p>Voici quelques réponses pour vous aider à découvrir Tijara.</p></div>
-        <div class="faq-list reveal">
-          <details class="faq-item"><summary>Qu'est-ce que Tijara ? <span>+</span></summary><p>Tijara est une plateforme qui permet aux commerçants de créer et gérer leur propre boutique en ligne.</p></details>
-          <details class="faq-item"><summary>Dois-je savoir programmer ? <span>+</span></summary><p>Non. L'objectif est de vous permettre de créer et gérer votre boutique sans écrire de code.</p></details>
-          <details class="faq-item"><summary>Mes clients peuvent-ils payer à la livraison ? <span>+</span></summary><p>Oui. Le parcours de commande est conçu autour du paiement à la livraison.</p></details>
-          <details class="faq-item"><summary>Est-ce que chaque vendeur a sa boutique ? <span>+</span></summary><p>Oui. Chaque commerçant doit pouvoir disposer de son propre espace et de sa propre boutique.</p></details>
-          <details class="faq-item"><summary>Dans quels pays Tijara sera disponible ? <span>+</span></summary><p>Tijara est conçu pour accompagner les entrepreneurs de différents pays africains.</p></details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand"><a href="#accueil" class="brand"><span class="brand-icon">T</span><span class="brand-name">tijara<span>.</span></span></a><p>Une nouvelle façon de créer, gérer et développer votre commerce.</p></div>
-        <div class="footer-column"><strong>Plateforme</strong><a href="#fonctionnalites">Fonctionnalités</a><a href="#fonctionnement">Comment ça marche</a><a href="#boutiques">Boutiques</a><a href="#tarifs">Tarifs</a></div>
-        <div class="footer-column"><strong>Entreprise</strong><a href="#accueil">À propos</a><a href="#accueil">Contact</a><a href="#accueil">Partenaires</a></div>
-        <div class="footer-column"><strong>Informations</strong><a href="#accueil">Confidentialité</a><a href="#accueil">Conditions d'utilisation</a><a href="#accueil">Centre d'aide</a></div>
-      </div>
-      <div class="footer-bottom"><span>© 2026 Tijara. Tous droits réservés.</span><span>Conçu pour les entrepreneurs africains 🌍</span></div>
     </div>
-  </footer>
+    <div class="footer-bottom">© <span id="year"></span> Tijara. Tous droits réservés.</div>
+  </div>
+</footer>
+</div>
 
-  <!-- Fenêtre de connexion et inscription -->
-  <div class="auth-modal" id="authModal" aria-hidden="true">
-    <div class="auth-overlay" id="authOverlay"></div>
-    <div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <button class="auth-close" id="authClose" type="button" aria-label="Fermer">×</button>
-      <div class="auth-logo">T</div>
-      <div class="auth-heading"><span class="section-label">BIENVENUE SUR TIJARA</span><h2 id="authTitle">Votre commerce commence ici.</h2><p>Connectez-vous ou créez votre espace commerçant.</p></div>
-      <div class="auth-tabs">
-        <button class="auth-tab active" data-auth="signup" type="button">Inscription</button>
-        <button class="auth-tab" data-auth="login" type="button">Connexion</button>
+<!-- APPLICATION COMMERÇANT -->
+<div id="appView" class="hidden">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand"><div class="brand-icon">✳</div><span style="color:white">Tijara</span></a>
+      <div class="sidebar-label">ESPACE COMMERÇANT</div>
+      <button class="side-link active" data-page="overview"><span class="side-icon">⌂</span>Vue d'ensemble</button>
+      <button class="side-link" data-page="products"><span class="side-icon">▦</span>Mes produits</button>
+      <button class="side-link" data-page="orders"><span class="side-icon">▤</span>Commandes</button>
+      <button class="side-link" data-page="store"><span class="side-icon">🏪</span>Ma boutique</button>
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">COMPTE</div>
+        <button class="side-link" id="languageToggle"><span class="side-icon">🌐</span>Langue / Language</button>
+        <button class="side-link" id="logoutBtn"><span class="side-icon">↪</span>Déconnexion</button>
+        <div class="user-mini">
+          <div class="user-avatar" id="userAvatar">T</div>
+          <div><strong id="userName">Commerçant</strong><small id="userEmail">Compte Tijara</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <div class="app-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-btn" id="sidebarToggle">☰</button>
+          <h2 id="pageTitle">Vue d'ensemble</h2>
+        </div>
+        <div class="topbar-right"><span class="topbar-pill">● Espace sécurisé</span></div>
       </div>
 
-      <form class="auth-form active" id="signupForm">
-        <label for="signupName">Nom complet</label>
-        <input type="text" id="signupName" name="name" placeholder="Votre nom" autocomplete="name" required>
-        <label for="signupEmail">Adresse e-mail</label>
-        <input type="email" id="signupEmail" name="email" placeholder="exemple@email.com" autocomplete="email" required>
-        <label for="signupCountry">Pays</label>
-        <select id="signupCountry" name="country" required>
-          <option value="">Choisissez votre pays</option>
-          <option value="MR">Mauritanie</option><option value="SN">Sénégal</option><option value="CI">Côte d'Ivoire</option><option value="MA">Maroc</option><option value="ML">Mali</option><option value="CM">Cameroun</option><option value="GN">Guinée</option><option value="BF">Burkina Faso</option><option value="NE">Niger</option><option value="BJ">Bénin</option><option value="TG">Togo</option><option value="GA">Gabon</option><option value="CD">RD Congo</option><option value="OTHER">Autre pays africain</option>
-        </select>
-        <label for="signupPassword">Mot de passe</label>
-        <input type="password" id="signupPassword" name="password" placeholder="Minimum 8 caractères" autocomplete="new-password" minlength="8" required>
-        <button class="btn btn-primary btn-full" type="submit" id="signupSubmit">Créer mon compte ↗</button>
-        <p class="form-message" id="signupMessage" aria-live="polite"></p>
-        <small class="auth-legal">En créant un compte, vous acceptez nos conditions d'utilisation.</small>
-      </form>
+      <div class="app-content">
+        <div id="overviewPage">
+          <div class="welcome-row">
+            <div><h1 id="welcomeTitle">Bienvenue sur Tijara 👋</h1><p>Voici un aperçu de ton activité commerciale.</p></div>
+            <button class="btn btn-dark" data-go="products">＋ Ajouter un produit</button>
+          </div>
 
-      <form class="auth-form" id="loginForm">
-        <label for="loginEmail">Adresse e-mail</label>
-        <input type="email" id="loginEmail" name="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
-        <label for="loginPassword">Mot de passe</label>
-        <input type="password" id="loginPassword" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
-        <button class="btn btn-primary btn-full" type="submit" id="loginSubmit">Se connecter ↗</button>
-        <p class="form-message" id="loginMessage" aria-live="polite"></p>
-      </form>
+          <div id="storeNotice" class="notice hidden"></div>
+
+          <div class="app-stats">
+            <div class="app-stat"><small>Produits</small><strong id="statProducts">0</strong><span>Dans ton catalogue</span></div>
+            <div class="app-stat"><small>Commandes</small><strong id="statOrders">0</strong><span>Commandes reçues</span></div>
+            <div class="app-stat"><small>En attente</small><strong id="statPending">0</strong><span>À traiter</span></div>
+            <div class="app-stat"><small>Statut boutique</small><strong style="font-size:18px" id="statStore">À créer</strong><span>Ton espace de vente</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Activité récente</h3><small>Dernières commandes</small></div>
+            <div id="recentOrders" class="empty-state">
+              <div class="empty-icon">📦</div><h3>Pas encore de commande</h3>
+              <p>Les commandes de tes clients apparaîtront ici lorsque ta boutique sera configurée.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="productsPage" class="hidden">
+          <div class="welcome-row">
+            <div><h1>Mes produits</h1><p>Organise ton catalogue et tes stocks.</p></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Ajouter un produit</h3><small>Informations du produit</small></div>
+            <form id="productForm" class="product-form">
+              <div class="field"><label>Nom du produit</label><input id="productName" required placeholder="Ex : Sac à main"></div>
+              <div class="field"><label>Prix (MRU)</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="Ex : 1500"></div>
+              <div class="field"><label>Quantité en stock</label><input id="productStock" type="number" min="0" value="1" required></div>
+              <div class="field"><label>Image (URL facultative)</label><input id="productImage" type="url" placeholder="https://..."></div>
+              <div class="field full"><label>Description</label><textarea id="productDescription" rows="3" placeholder="Décris ton produit..." style="width:100%;padding:13px;border:1px solid #e1e8df;border-radius:12px;background:#fbfcfa;resize:vertical"></textarea></div>
+              <div class="full"><button class="btn btn-dark" type="submit" id="productSubmit">＋ Enregistrer le produit</button><p id="productMessage" class="form-message"></p></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Mon catalogue</h3><small id="productCount">0 produit</small></div>
+            <div id="productList" class="empty-state"><div class="empty-icon">🛍️</div><h3>Ton catalogue est vide</h3><p>Ajoute ton premier produit pour commencer.</p></div>
+          </div>
+        </div>
+
+        <div id="ordersPage" class="hidden">
+          <div class="welcome-row"><div><h1>Commandes</h1><p>Retrouve les commandes de tes clients.</p></div></div>
+          <div class="panel">
+            <div class="panel-head"><h3>Toutes les commandes</h3><small>Paiement à la livraison</small></div>
+            <div id="ordersList" class="empty-state"><div class="empty-icon">🧾</div><h3>Aucune commande</h3><p>Les commandes apparaîtront ici.</p></div>
+          </div>
+        </div>
+
+        <div id="storePage" class="hidden">
+          <div class="welcome-row"><div><h1>Ma boutique</h1><p>Configure ton espace de vente indépendant.</p></div></div>
+          <div class="panel">
+            <div class="panel-head"><h3>Informations de la boutique</h3><small>Configuration</small></div>
+            <div id="storeDetails" class="hidden"></div>
+            <form id="storeForm" class="store-form">
+              <div class="field"><label>Nom de ta boutique</label><input id="storeName" required placeholder="Ex : Boutique Amina"></div>
+              <div class="field"><label>Description</label><textarea id="storeDescription" rows="3" placeholder="Que vends-tu dans ta boutique ?" style="width:100%;padding:13px;border:1px solid #e1e8df;border-radius:12px;background:#fbfcfa;resize:vertical"></textarea></div>
+              <div class="field"><label>Pays</label>
+                <select id="storeCountry" required>
+                  <option value="">Choisir un pays</option>
+                  <option value="Mauritanie">Mauritanie</option><option value="Sénégal">Sénégal</option>
+                  <option value="Mali">Mali</option><option value="Maroc">Maroc</option>
+                  <option value="Côte d’Ivoire">Côte d’Ivoire</option><option value="Guinée">Guinée</option>
+                  <option value="Cameroun">Cameroun</option><option value="Bénin">Bénin</option>
+                  <option value="Burkina Faso">Burkina Faso</option><option value="Niger">Niger</option>
+                  <option value="Togo">Togo</option><option value="Gabon">Gabon</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <button class="btn btn-dark" type="submit" id="storeSubmit">Créer ma boutique</button>
+              <p id="storeMessage" class="form-message"></p>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span class="toast-message" id="toastMessage"></span></div>
+<!-- MODAL AUTHENTIFICATION -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+    <div class="brand"><div class="brand-icon">✳</div><span>Tijara</span></div>
+    <h2 id="authTitle">Bienvenue !</h2>
+    <p class="modal-intro" id="authIntro">Connecte-toi à ton espace commerçant ou crée ton compte.</p>
 
-  <!-- Supabase : bibliothèque officielle -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <div class="auth-tabs">
+      <button type="button" class="active" data-auth-tab="signup">Créer un compte</button>
+      <button type="button" data-auth-tab="login">Connexion</button>
+    </div>
 
-  <script>
-    "use strict";
+    <form id="signupForm">
+      <div class="field"><label>Nom complet</label><input id="signupName" autocomplete="name" required placeholder="Ton nom complet"></div>
+      <div class="field"><label>Adresse e-mail</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+      <div class="field"><label>Pays</label>
+        <select id="signupCountry" required>
+          <option value="">Choisir ton pays</option>
+          <option value="Mauritanie">Mauritanie</option><option value="Sénégal">Sénégal</option>
+          <option value="Mali">Mali</option><option value="Maroc">Maroc</option>
+          <option value="Côte d’Ivoire">Côte d’Ivoire</option><option value="Guinée">Guinée</option>
+          <option value="Cameroun">Cameroun</option><option value="Bénin">Bénin</option>
+          <option value="Burkina Faso">Burkina Faso</option><option value="Niger">Niger</option>
+          <option value="Togo">Togo</option><option value="Gabon">Gabon</option><option value="Autre">Autre</option>
+        </select>
+      </div>
+      <div class="field"><label>Mot de passe (6 caractères minimum)</label>
+        <div class="password-wrap"><input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="Créer un mot de passe"><button type="button" class="show-password" data-password="signupPassword">Voir</button></div>
+      </div>
+      <p id="signupMessage" class="form-message"></p>
+      <button class="btn btn-dark form-submit" id="signupSubmit" type="submit">Créer mon compte ↗</button>
+    </form>
 
-    // CONFIGURATION SUPABASE DE TIJARA
-    // La clé publishable est destinée à être utilisée dans le navigateur.
-    // Ne jamais mettre une clé sb_secret ici.
-    const SUPABASE_URL = "https://quxhosxdfbcksznxvwyp.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_7dI4MLR54fdXjahIpROBKQ_k5-p1OAH";
+    <form id="loginForm" class="hidden">
+      <div class="field"><label>Adresse e-mail</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+      <div class="field"><label>Mot de passe</label>
+        <div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Ton mot de passe"><button type="button" class="show-password" data-password="loginPassword">Voir</button></div>
+      </div>
+      <p id="loginMessage" class="form-message"></p>
+      <button class="btn btn-dark form-submit" id="loginSubmit" type="submit">Me connecter ↗</button>
+    </form>
+    <p style="font-size:10px;color:#89958b;line-height:1.6;margin-top:18px">En créant un compte, tu acceptes d'utiliser Tijara conformément à ses conditions d'utilisation.</p>
+  </div>
+</div>
 
-    let supabaseClient = null;
+<div class="toast" id="toast"></div>
 
-    try {
-      if (window.supabase && window.supabase.createClient) {
-        supabaseClient = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_PUBLISHABLE_KEY
-        );
-      }
-    } catch (error) {
-      console.error("Initialisation Supabase impossible :", error);
+<script>
+/* ==========================================
+   CONFIGURATION SUPABASE TIJARA
+   Utilise uniquement la clé publique.
+   Ne jamais mettre une clé secrète ici.
+========================================== */
+const SUPABASE_URL = "https://quxhosxdfbcksznxvwyp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_7dI4MLR54fdXjahIpROBKQ_k5-p1OAH";
+
+let db = null;
+let currentUser = null;
+let currentStore = null;
+let productsCache = [];
+let ordersCache = [];
+let currentLanguage = "fr";
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+function toast(message) {
+  const element = $("#toast");
+  if (!element) return;
+  element.textContent = message;
+  element.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => element.classList.remove("show"), 3200);
+}
+
+function setMessage(id, message, type = "") {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.textContent = message;
+  element.className = "form-message " + type;
+}
+
+function setLoading(button, loading, normalText) {
+  if (!button) return;
+  button.disabled = loading;
+  button.textContent = loading ? "Patiente un instant..." : normalText;
+  button.style.opacity = loading ? ".7" : "1";
+}
+
+function openAuth(mode = "signup") {
+  $("#authOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  switchAuth(mode);
+}
+
+function closeAuth() {
+  $("#authOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function switchAuth(mode) {
+  const signup = mode === "signup";
+  $("#signupForm").classList.toggle("hidden", !signup);
+  $("#loginForm").classList.toggle("hidden", signup);
+  $$("[data-auth-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.authTab === mode);
+  });
+  $("#authTitle").textContent = signup ? "Crée ton compte" : "Ravi de te revoir !";
+  $("#authIntro").textContent = signup
+    ? "Rejoins Tijara et prépare ta boutique en ligne."
+    : "Connecte-toi pour retrouver ton espace commerçant.";
+}
+
+function showPublic() {
+  $("#publicView").classList.remove("hidden");
+  $("#appView").classList.add("hidden");
+  closeAuth();
+}
+
+function showApp() {
+  $("#publicView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+  closeAuth();
+  if (currentUser) {
+    const name = currentUser.user_metadata?.full_name || currentUser.email?.split("@")[0] || "Commerçant";
+    $("#userName").textContent = name;
+    $("#userEmail").textContent = currentUser.email || "";
+    $("#userAvatar").textContent = name.charAt(0).toUpperCase();
+    $("#welcomeTitle").textContent = "Bienvenue " + name.split(" ")[0] + " 👋";
+  }
+  loadMerchantData();
+}
+
+async function initializeSupabase() {
+  try {
+    if (!window.supabase || !window.supabase.createClient) {
+      throw new Error("La bibliothèque Supabase n'a pas pu être chargée. Vérifie ta connexion Internet.");
     }
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+    currentUser = data.session?.user || null;
 
-    // Préchargement
-    const preloader = document.getElementById("preloader");
-    function hidePreloader() {
-      if (preloader) preloader.classList.add("hide");
-    }
-    window.addEventListener("load", () => setTimeout(hidePreloader, 450));
-    setTimeout(hidePreloader, 2500);
+    db.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      if (currentUser) showApp();
+      else showPublic();
+    });
 
-    // Apparition progressive des sections
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
+    if (currentUser) showApp();
+  } catch (error) {
+    console.error(error);
+    toast("Connexion Supabase impossible : " + error.message);
+  }
+}
+
+/* INSCRIPTION */
+$("#signupForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!db) return setMessage("signupMessage", "Supabase n'est pas encore connecté.", "error");
+
+  const name = $("#signupName").value.trim();
+  const email = $("#signupEmail").value.trim();
+  const country = $("#signupCountry").value;
+  const password = $("#signupPassword").value;
+  const button = $("#signupSubmit");
+
+  if (password.length < 6) {
+    return setMessage("signupMessage", "Le mot de passe doit contenir au moins 6 caractères.", "error");
+  }
+
+  setLoading(button, true, "Créer mon compte ↗");
+  setMessage("signupMessage", "Création de ton compte...");
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          country: country,
+          preferred_language: "fr"
         }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-
-    // Menu mobile
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const navLinks = document.getElementById("navLinks");
-
-    mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Tarifs
-    document.querySelectorAll(".billing-option").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".billing-option").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-        const period = button.dataset.period;
-
-        document.querySelectorAll(".price strong").forEach(price => {
-          const value = Number(price.dataset[period] || 0);
-          price.textContent = value.toLocaleString("fr-FR");
-        });
-      });
-    });
-
-    // Notifications
-    const toast = document.getElementById("toast");
-    const toastMessage = document.getElementById("toastMessage");
-    let toastTimer;
-
-    function showToast(message) {
-      toastMessage.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
-    }
-
-    // Fenêtre d'authentification
-    const authModal = document.getElementById("authModal");
-    const authOverlay = document.getElementById("authOverlay");
-    const authClose = document.getElementById("authClose");
-    const authTitle = document.getElementById("authTitle");
-
-    function openAuth(mode = "signup") {
-      authModal.classList.add("open");
-      authModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      switchAuth(mode);
-    }
-
-    function closeAuth() {
-      authModal.classList.remove("open");
-      authModal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    document.querySelectorAll(".signup-trigger").forEach(button => {
-      button.addEventListener("click", () => openAuth("signup"));
-    });
-
-    document.querySelectorAll(".login-trigger").forEach(button => {
-      button.addEventListener("click", () => openAuth("login"));
-    });
-
-    authClose.addEventListener("click", closeAuth);
-    authOverlay.addEventListener("click", closeAuth);
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeAuth();
-    });
-
-    function switchAuth(mode) {
-      document.querySelectorAll(".auth-tab").forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.auth === mode);
-      });
-
-      document.getElementById("signupForm").classList.toggle("active", mode === "signup");
-      document.getElementById("loginForm").classList.toggle("active", mode === "login");
-
-      authTitle.textContent = mode === "signup"
-        ? "Votre commerce commence ici."
-        : "Heureux de vous revoir.";
-
-      clearMessage("signupMessage");
-      clearMessage("loginMessage");
-    }
-
-    document.querySelectorAll(".auth-tab").forEach(tab => {
-      tab.addEventListener("click", () => switchAuth(tab.dataset.auth));
-    });
-
-    function setMessage(id, message, isError = false) {
-      const element = document.getElementById(id);
-      element.textContent = message;
-      element.classList.toggle("error", isError);
-    }
-
-    function clearMessage(id) {
-      setMessage(id, "");
-    }
-
-    function setLoading(button, loading, label) {
-      button.disabled = loading;
-      button.style.opacity = loading ? ".65" : "1";
-      button.textContent = loading ? "Veuillez patienter..." : label;
-    }
-
-    // Inscription Supabase
-    const signupForm = document.getElementById("signupForm");
-    const signupSubmit = document.getElementById("signupSubmit");
-
-    signupForm.addEventListener("submit", async event => {
-      event.preventDefault();
-
-      if (!supabaseClient) {
-        setMessage("signupMessage", "La connexion à Supabase n'a pas pu démarrer. Vérifie ta connexion Internet et la configuration.", true);
-        return;
-      }
-
-      const name = document.getElementById("signupName").value.trim();
-      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
-      const country = document.getElementById("signupCountry").value;
-      const password = document.getElementById("signupPassword").value;
-
-      if (!name || !email || !country || password.length < 8) {
-        setMessage("signupMessage", "Vérifie les informations saisies. Le mot de passe doit contenir au moins 8 caractères.", true);
-        return;
-      }
-
-      setLoading(signupSubmit, true, "Créer mon compte ↗");
-
-      try {
-        const redirectUrl = window.location.origin + window.location.pathname;
-
-        const { data, error } = await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: redirectUrl,
-            data: {
-              full_name: name,
-              country: country,
-              preferred_language: "fr"
-            }
-          }
-        });
-
-        if (error) throw error;
-
-        if (data.session) {
-          // Si la confirmation e-mail est désactivée, une session est créée immédiatement.
-          // Le pays et le nom sont également conservés dans les métadonnées Auth.
-          setMessage("signupMessage", "Ton compte Tijara a été créé avec succès !");
-          showToast("Bienvenue sur Tijara !");
-          signupForm.reset();
-
-          setTimeout(() => {
-            closeAuth();
-            showToast("Tu es connecté. Le tableau de bord sera ajouté à la prochaine étape.");
-          }, 1400);
-        } else {
-          // Si la confirmation par e-mail est activée dans Supabase.
-          setMessage("signupMessage", "Compte créé ! Consulte ta boîte e-mail et confirme ton adresse avant de te connecter.");
-          showToast("Vérifie ta boîte e-mail.");
-          signupForm.reset();
-        }
-      } catch (error) {
-        console.error("Erreur inscription :", error);
-        let message = error.message || "Une erreur est survenue pendant l'inscription.";
-
-        if (message.toLowerCase().includes("already registered")) {
-          message = "Cette adresse e-mail possède déjà un compte. Essaie de te connecter.";
-        }
-
-        setMessage("signupMessage", message, true);
-      } finally {
-        setLoading(signupSubmit, false, "Créer mon compte ↗");
       }
     });
+    if (error) throw error;
 
-    // Connexion Supabase
-    const loginForm = document.getElementById("loginForm");
-    const loginSubmit = document.getElementById("loginSubmit");
+    if (data.session && data.user) {
+      currentUser = data.user;
+      setMessage("signupMessage", "Compte créé avec succès !", "success");
+      toast("Bienvenue sur Tijara !");
+      showApp();
+    } else {
+      setMessage(
+        "signupMessage",
+        "Ton compte a été créé. Vérifie ta boîte e-mail et clique sur le lien de confirmation avant de te connecter.",
+        "success"
+      );
+    }
+  } catch (error) {
+    console.error(error);
+    setMessage("signupMessage", error.message || "Une erreur est survenue.", "error");
+  } finally {
+    setLoading(button, false, "Créer mon compte ↗");
+  }
+});
 
-    loginForm.addEventListener("submit", async event => {
-      event.preventDefault();
+/* CONNEXION */
+$("#loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!db) return setMessage("loginMessage", "Supabase n'est pas encore connecté.", "error");
 
-      if (!supabaseClient) {
-        setMessage("loginMessage", "Impossible de joindre Supabase. Vérifie ta connexion Internet.", true);
-        return;
-      }
+  const email = $("#loginEmail").value.trim();
+  const password = $("#loginPassword").value;
+  const button = $("#loginSubmit");
 
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
+  setLoading(button, true, "Me connecter ↗");
+  setMessage("loginMessage", "Connexion en cours...");
 
-      setLoading(loginSubmit, true, "Se connecter ↗");
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    currentUser = data.user;
+    setMessage("loginMessage", "Connexion réussie !", "success");
+    toast("Connexion réussie !");
+    showApp();
+  } catch (error) {
+    console.error(error);
+    setMessage("loginMessage", "Connexion impossible. Vérifie ton e-mail et ton mot de passe.", "error");
+  } finally {
+    setLoading(button, false, "Me connecter ↗");
+  }
+});
 
-      try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
+/* BOUTIQUE DU COMMERÇANT */
+async function loadMerchantData() {
+  if (!db || !currentUser) return;
 
-        if (error) throw error;
+  try {
+    const { data: stores, error } = await db
+      .from("stores")
+      .select("*")
+      .eq("owner_id", currentUser.id)
+      .limit(1);
 
-        setMessage("loginMessage", "Connexion réussie !");
-        showToast("Bienvenue, tu es connecté.");
+    if (error) throw error;
+    currentStore = stores?.[0] || null;
 
-        loginForm.reset();
-
-        setTimeout(() => {
-          closeAuth();
-          // Le tableau de bord marchand sera développé dans la prochaine étape.
-          showToast("Connexion active. Prochaine étape : ton espace marchand.");
-        }, 1200);
-
-      } catch (error) {
-        console.error("Erreur connexion :", error);
-        let message = error.message || "Impossible de se connecter.";
-
-        if (message.toLowerCase().includes("invalid login credentials")) {
-          message = "Adresse e-mail ou mot de passe incorrect.";
-        } else if (message.toLowerCase().includes("email not confirmed")) {
-          message = "Confirme d'abord ton adresse e-mail depuis ta boîte de réception.";
-        }
-
-        setMessage("loginMessage", message, true);
-      } finally {
-        setLoading(loginSubmit, false, "Se connecter ↗");
-      }
-    });
-
-    // Vérifier la session existante au chargement.
-    async function checkExistingSession() {
-      if (!supabaseClient) return;
-
-      try {
-        const { data, error } = await supabaseClient.auth.getSession();
-        if (error) throw error;
-
-        if (data.session) {
-          console.log("Session Tijara active :", data.session.user.email);
-        }
-      } catch (error) {
-        console.error("Vérification de session :", error);
-      }
+    if (!currentStore) {
+      $("#storeNotice").classList.remove("hidden");
+      $("#storeNotice").textContent = "Bienvenue ! Commence par créer ta boutique dans la rubrique « Ma boutique ».";
+      $("#statStore").textContent = "À créer";
+      $("#storeDetails").classList.add("hidden");
+      $("#storeForm").classList.remove("hidden");
+      $("#storeSubmit").textContent = "Créer ma boutique";
+      productsCache = [];
+      ordersCache = [];
+      renderProducts();
+      renderOrders();
+      updateStats();
+      return;
     }
 
-    checkExistingSession();
+    $("#storeNotice").classList.add("hidden");
+    $("#statStore").textContent = "Active";
+    $("#storeForm").classList.add("hidden");
+    $("#storeDetails").classList.remove("hidden");
+    $("#storeDetails").innerHTML = `
+      <div class="notice">
+        <strong>${escapeHTML(currentStore.name)}</strong><br>
+        ${escapeHTML(currentStore.description || "Ta boutique Tijara est configurée.")}<br>
+        Pays : ${escapeHTML(currentStore.country || "Non renseigné")}
+      </div>`;
+    $("#storeName").value = currentStore.name || "";
+    $("#storeDescription").value = currentStore.description || "";
+    $("#storeCountry").value = currentStore.country || "";
 
-    if (supabaseClient) {
-      supabaseClient.auth.onAuthStateChange((event, session) => {
-        console.log("Événement d'authentification :", event);
-        if (event === "SIGNED_OUT") {
-          showToast("Tu es déconnecté.");
-        }
-      });
+    await Promise.all([loadProducts(), loadOrders()]);
+  } catch (error) {
+    console.error(error);
+    toast("Erreur de chargement : " + error.message);
+  }
+}
+
+$("#storeForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!db || !currentUser) return;
+
+  const name = $("#storeName").value.trim();
+  const description = $("#storeDescription").value.trim();
+  const country = $("#storeCountry").value;
+  const slug = makeSlug(name) + "-" + currentUser.id.slice(0, 5);
+  const button = $("#storeSubmit");
+
+  setLoading(button, true, "Créer ma boutique");
+  setMessage("storeMessage", "Création de ta boutique...");
+
+  try {
+    const { data, error } = await db.from("stores").insert({
+      owner_id: currentUser.id,
+      name,
+      slug,
+      description,
+      country,
+      currency: "MRU",
+      language: "fr",
+      is_active: true
+    }).select().single();
+
+    if (error) throw error;
+    currentStore = data;
+    toast("Ta boutique a été créée !");
+    setMessage("storeMessage", "Boutique créée avec succès !", "success");
+    await loadMerchantData();
+    navigateTo("overview");
+  } catch (error) {
+    console.error(error);
+    setMessage("storeMessage", "Impossible de créer la boutique : " + error.message, "error");
+  } finally {
+    setLoading(button, false, "Créer ma boutique");
+  }
+});
+
+/* PRODUITS */
+async function loadProducts() {
+  if (!currentStore) return;
+  const { data, error } = await db.from("products")
+    .select("*").eq("store_id", currentStore.id).order("created_at", { ascending: false });
+  if (error) throw error;
+  productsCache = data || [];
+  renderProducts();
+  updateStats();
+}
+
+function renderProducts() {
+  $("#productCount").textContent = productsCache.length + (productsCache.length > 1 ? " produits" : " produit");
+  if (!productsCache.length) {
+    $("#productList").className = "empty-state";
+    $("#productList").innerHTML = '<div class="empty-icon">🛍️</div><h3>Ton catalogue est vide</h3><p>Ajoute ton premier produit pour commencer.</p>';
+    return;
+  }
+
+  $("#productList").className = "table-wrap";
+  $("#productList").innerHTML = `
+    <table><thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Statut</th></tr></thead>
+    <tbody>${productsCache.map(product => `
+      <tr>
+        <td><strong>${escapeHTML(product.name)}</strong></td>
+        <td>${Number(product.price).toLocaleString("fr-FR")} MRU</td>
+        <td>${Number(product.stock || 0)}</td>
+        <td><span class="status">${product.is_active ? "Actif" : "Inactif"}</span></td>
+      </tr>`).join("")}
+    </tbody></table>`;
+}
+
+$("#productForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentStore) {
+    setMessage("productMessage", "Crée d'abord ta boutique dans « Ma boutique ».", "error");
+    return;
+  }
+
+  const button = $("#productSubmit");
+  const payload = {
+    store_id: currentStore.id,
+    name: $("#productName").value.trim(),
+    price: Number($("#productPrice").value),
+    stock: Number($("#productStock").value),
+    image_url: $("#productImage").value.trim() || null,
+    description: $("#productDescription").value.trim(),
+    is_active: true
+  };
+
+  if (!payload.name || payload.price < 0 || payload.stock < 0) {
+    return setMessage("productMessage", "Vérifie les informations du produit.", "error");
+  }
+
+  setLoading(button, true, "＋ Enregistrer le produit");
+  setMessage("productMessage", "Enregistrement...");
+  try {
+    const { error } = await db.from("products").insert(payload);
+    if (error) throw error;
+    $("#productForm").reset();
+    $("#productStock").value = 1;
+    setMessage("productMessage", "Produit ajouté avec succès !", "success");
+    toast("Produit ajouté !");
+    await loadProducts();
+  } catch (error) {
+    console.error(error);
+    setMessage("productMessage", "Erreur : " + error.message, "error");
+  } finally {
+    setLoading(button, false, "＋ Enregistrer le produit");
+  }
+});
+
+/* COMMANDES */
+async function loadOrders() {
+  if (!currentStore) return;
+  const { data, error } = await db.from("orders")
+    .select("*").eq("store_id", currentStore.id).order("created_at", { ascending: false }).limit(30);
+  if (error) throw error;
+  ordersCache = data || [];
+  renderOrders();
+  updateStats();
+}
+
+function renderOrders() {
+  const target = $("#ordersList");
+  const recent = $("#recentOrders");
+
+  if (!ordersCache.length) {
+    const empty = '<div class="empty-icon">📦</div><h3>Aucune commande pour le moment</h3><p>Les commandes de tes clients apparaîtront ici.</p>';
+    target.className = "empty-state";
+    target.innerHTML = empty;
+    recent.className = "empty-state";
+    recent.innerHTML = empty;
+    return;
+  }
+
+  const rows = ordersCache.map(order => `
+    <tr>
+      <td>#${escapeHTML(String(order.order_number || order.id).slice(0, 12))}</td>
+      <td>${escapeHTML(order.status || "pending")}</td>
+      <td>${Number(order.total || 0).toLocaleString("fr-FR")} MRU</td>
+      <td>${new Date(order.created_at).toLocaleDateString("fr-FR")}</td>
+    </tr>`).join("");
+
+  const table = `<div class="table-wrap"><table><thead><tr><th>Commande</th><th>Statut</th><th>Total</th><th>Date</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  target.className = "";
+  target.innerHTML = table;
+  recent.className = "";
+  recent.innerHTML = table;
+}
+
+function updateStats() {
+  $("#statProducts").textContent = productsCache.length;
+  $("#statOrders").textContent = ordersCache.length;
+  $("#statPending").textContent = ordersCache.filter(order => order.status === "pending").length;
+}
+
+/* NAVIGATION INTERNE */
+function navigateTo(page) {
+  const pages = ["overview", "products", "orders", "store"];
+  if (!pages.includes(page)) page = "overview";
+
+  pages.forEach(name => {
+    const el = document.getElementById(name + "Page");
+    if (el) el.classList.toggle("hidden", name !== page);
+  });
+
+  const titles = {
+    overview: "Vue d'ensemble",
+    products: "Mes produits",
+    orders: "Commandes",
+    store: "Ma boutique"
+  };
+  $("#pageTitle").textContent = titles[page];
+  $$(".side-link[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === page));
+  $("#sidebar").classList.remove("mobile-open");
+}
+
+$$("[data-page]").forEach(button => {
+  button.addEventListener("click", () => navigateTo(button.dataset.page));
+});
+$$("[data-go]").forEach(button => {
+  button.addEventListener("click", () => navigateTo(button.dataset.go));
+});
+$("#sidebarToggle").addEventListener("click", () => $("#sidebar").classList.toggle("mobile-open"));
+
+/* DÉCONNEXION */
+$("#logoutBtn").addEventListener("click", async () => {
+  if (!db) return;
+  const { error } = await db.auth.signOut();
+  if (error) return toast("Erreur de déconnexion : " + error.message);
+  currentUser = null;
+  currentStore = null;
+  showPublic();
+  toast("Tu es déconnecté.");
+});
+
+/* LANGUE : BASE FR / AR */
+$("#languageToggle").addEventListener("click", () => {
+  currentLanguage = currentLanguage === "fr" ? "ar" : "fr";
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  toast(currentLanguage === "ar" ? "تم تفعيل اتجاه الكتابة من اليمين إلى اليسار. الترجمة العربية complète sera ajoutée." : "Langue française activée.");
+});
+
+/* PETITES FONCTIONS */
+function makeSlug(value) {
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "boutique";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+/* EVENEMENTS DU SITE */
+$$("[data-open]").forEach(button => {
+  button.addEventListener("click", () => {
+    openAuth(button.dataset.open);
+    $("#navLinks").classList.remove("open");
+  });
+});
+
+$$("[data-auth-tab]").forEach(button => {
+  button.addEventListener("click", () => switchAuth(button.dataset.authTab));
+});
+
+$("#modalClose").addEventListener("click", closeAuth);
+$("#authOverlay").addEventListener("click", event => {
+  if (event.target === $("#authOverlay")) closeAuth();
+});
+
+$$("[data-password]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.password);
+    input.type = input.type === "password" ? "text" : "password";
+    button.textContent = input.type === "password" ? "Voir" : "Masquer";
+  });
+});
+
+$("#menuBtn").addEventListener("click", () => $("#navLinks").classList.toggle("open"));
+$("#navLinks a").forEach(link => link.addEventListener("click", () => $("#navLinks").classList.remove("open")));
+
+$("#year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
     }
+  });
+}, {threshold:0.12});
+$$(".reveal").forEach(element => observer.observe(element));
 
-    // Bouton de langue : la traduction arabe complète sera ajoutée ensuite.
-    document.getElementById("languageBtn").addEventListener("click", () => {
-      showToast("La version arabe sera ajoutée dans une prochaine étape.");
-    });
+/* DEMARRAGE */
+window.addEventListener("load", () => {
+  setTimeout(() => $("#preloader").classList.add("done"), 500);
+});
 
-    // Année automatique
-    const footerYear = document.querySelector(".footer-bottom span");
-    if (footerYear) footerYear.textContent = "© " + new Date().getFullYear() + " Tijara. Tous droits réservés.";
-  </script>
+initializeSupabase();
+</script>
 </body>
 </html>
