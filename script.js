@@ -1,15 +1,10 @@
-/* =========================================================
-   TIJARA — SCRIPT.JS
-   Interactions, animations, tarifs et navigation
-   ========================================================= */
+/* =====================================================
+   TIJARA — JAVASCRIPT COMPLET CORRIGÉ
+   ===================================================== */
 
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-
-  /* -----------------------------
-     OUTILS
-  ----------------------------- */
 
   const $ = (selector, parent = document) =>
     parent.querySelector(selector);
@@ -17,517 +12,430 @@ document.addEventListener("DOMContentLoaded", () => {
   const $$ = (selector, parent = document) =>
     [...parent.querySelectorAll(selector)];
 
-  const debounce = (callback, delay = 350) => {
-    let timer;
-    return (...args) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => callback(...args), delay);
-    };
-  };
+  /* =========================================
+     1. ÉCRAN DE CHARGEMENT
+  ========================================= */
 
-  /* -----------------------------
-     NOTIFICATIONS
-  ----------------------------- */
+  function hidePreloader() {
+    const preloader = $("#preloader");
 
-  function notify(message, type = "success") {
-    let container = $(".toast-container");
+    if (preloader) {
+      preloader.classList.add("hidden");
 
-    if (!container) {
-      container = document.createElement("div");
-      container.className = "toast-container";
-      container.setAttribute("aria-live", "polite");
-      document.body.appendChild(container);
+      setTimeout(() => {
+        preloader.remove();
+      }, 700);
     }
-
-    const toast = document.createElement("div");
-    toast.className = `toast toast-${type}`;
-    toast.textContent = message;
-
-    container.appendChild(toast);
-
-    requestAnimationFrame(() => toast.classList.add("show"));
-
-    setTimeout(() => {
-      toast.classList.remove("show");
-      setTimeout(() => toast.remove(), 300);
-    }, 3500);
   }
 
-  /* -----------------------------
-     MENU MOBILE
-  ----------------------------- */
+  window.addEventListener("load", hidePreloader);
+  setTimeout(hidePreloader, 4000);
 
-  const menuButton = $("[data-menu-toggle]");
-  const mobileMenu = $("[data-mobile-menu]");
+  /* =========================================
+     2. NOTIFICATIONS
+  ========================================= */
+
+  function notify(message) {
+    let toast = $("#tijara-toast");
+
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "tijara-toast";
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toast.timer);
+
+    toast.timer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3000);
+  }
+
+  /* =========================================
+     3. MENU MOBILE
+  ========================================= */
+
+  const menuButton = $("#mobileMenuBtn");
+  const mobileMenu = $("#navLinks");
 
   if (menuButton && mobileMenu) {
+
     menuButton.addEventListener("click", () => {
       const opened = mobileMenu.classList.toggle("active");
 
+      menuButton.classList.toggle("active", opened);
       menuButton.setAttribute("aria-expanded", String(opened));
-      document.body.classList.toggle("menu-open", opened);
     });
 
     $$("a", mobileMenu).forEach(link => {
       link.addEventListener("click", () => {
         mobileMenu.classList.remove("active");
-        document.body.classList.remove("menu-open");
+        menuButton.classList.remove("active");
         menuButton.setAttribute("aria-expanded", "false");
       });
     });
-  }
 
-  /* -----------------------------
-     NAVBAR AU DÉFILEMENT
-  ----------------------------- */
-
-  const navbar = $(".navbar, header");
-
-  let lastScroll = 0;
-  let ticking = false;
-
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-
-    ticking = true;
-
-    requestAnimationFrame(() => {
-      const currentScroll = window.scrollY;
-
-      if (navbar) {
-        navbar.classList.toggle("scrolled", currentScroll > 40);
+    document.addEventListener("click", event => {
+      if (
+        !mobileMenu.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        mobileMenu.classList.remove("active");
+        menuButton.classList.remove("active");
       }
-
-      lastScroll = currentScroll;
-      ticking = false;
     });
-  }, { passive: true });
-
-  /* -----------------------------
-     LANGUES FRANÇAIS / ARABE
-  ----------------------------- */
-
-  const translations = {
-    fr: {
-      "nav.home": "Accueil",
-      "nav.features": "Fonctionnalités",
-      "nav.pricing": "Tarifs",
-      "nav.login": "Connexion",
-      "nav.signup": "Créer ma boutique",
-      "hero.badge": "La nouvelle génération du commerce africain",
-      "hero.title": "Votre commerce mérite mieux.",
-      "hero.description": "Créez une boutique en ligne professionnelle et développez votre activité partout en Afrique.",
-      "hero.cta": "Créer ma boutique gratuitement",
-      "hero.demo": "Découvrir la plateforme"
-    },
-    ar: {
-      "nav.home": "الرئيسية",
-      "nav.features": "المميزات",
-      "nav.pricing": "الأسعار",
-      "nav.login": "تسجيل الدخول",
-      "nav.signup": "أنشئ متجرك",
-      "hero.badge": "الجيل الجديد من التجارة الأفريقية",
-      "hero.title": "تجارتك تستحق الأفضل.",
-      "hero.description": "أنشئ متجراً إلكترونياً احترافياً وطور نشاطك التجاري في جميع أنحاء أفريقيا.",
-      "hero.cta": "أنشئ متجرك مجاناً",
-      "hero.demo": "اكتشف المنصة"
-    }
-  };
-
-  function setLanguage(language) {
-    if (!translations[language]) return;
-
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    $$("[data-i18n]").forEach(element => {
-      const key = element.dataset.i18n;
-      const translation = translations[language][key];
-
-      if (translation) element.textContent = translation;
-    });
-
-    $$("[data-language]").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.language === language
-      );
-    });
-
-    try {
-      localStorage.setItem("tijara-language", language);
-    } catch (_) {}
-
-    document.dispatchEvent(
-      new CustomEvent("tijara:language-change", {
-        detail: { language }
-      })
-    );
   }
 
-  $$("[data-language]").forEach(button => {
-    button.addEventListener("click", () => {
-      setLanguage(button.dataset.language);
-    });
+  /* =========================================
+     4. NAVIGATION AU SCROLL
+  ========================================= */
+
+  const header = $("#header") || $("header");
+
+  function updateHeader() {
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 35);
+    }
+  }
+
+  updateHeader();
+
+  window.addEventListener("scroll", updateHeader, {
+    passive: true
   });
 
-  try {
-    const savedLanguage = localStorage.getItem("tijara-language");
-    if (savedLanguage) setLanguage(savedLanguage);
-  } catch (_) {}
+  /* =========================================
+     5. MODALE CONNEXION / INSCRIPTION
+  ========================================= */
 
-  /* -----------------------------
-     MODALES CONNEXION / INSCRIPTION
-  ----------------------------- */
+  const authModal = $("#authModal");
+  const authClose = $("#authClose");
+  const authOverlay = $("#authOverlay");
 
-  const authModal = $("[data-auth-modal]");
+  const signupForm = $("#signupForm");
+  const loginForm = $("#loginForm");
+
+  const authTabs = $$(".auth-tab");
 
   function openAuth(mode = "signup") {
+
     if (!authModal) {
-      notify("Le formulaire sera bientôt disponible.", "info");
+      notify("Formulaire bientôt disponible.");
       return;
     }
 
     authModal.classList.add("active");
     authModal.setAttribute("aria-hidden", "false");
+
     document.body.classList.add("modal-open");
 
-    $$("[data-auth-tab]").forEach(tab => {
-      tab.classList.toggle("active", tab.dataset.authTab === mode);
+    authTabs.forEach(tab => {
+      const active = tab.dataset.auth === mode;
+
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
     });
 
-    $$("[data-auth-panel]").forEach(panel => {
-      panel.hidden = panel.dataset.authPanel !== mode;
-    });
+    if (signupForm) {
+      signupForm.classList.toggle("active", mode === "signup");
+    }
+
+    if (loginForm) {
+      loginForm.classList.toggle("active", mode === "login");
+    }
   }
 
   function closeAuth() {
+
     if (!authModal) return;
 
     authModal.classList.remove("active");
     authModal.setAttribute("aria-hidden", "true");
+
     document.body.classList.remove("modal-open");
   }
 
-  $$("[data-open-signup]").forEach(button => {
-    button.addEventListener("click", () => openAuth("signup"));
+  $$(".signup-trigger").forEach(button => {
+    button.addEventListener("click", () => {
+      openAuth("signup");
+    });
   });
 
-  $$("[data-open-login]").forEach(button => {
-    button.addEventListener("click", () => openAuth("login"));
+  $$(".login-trigger").forEach(button => {
+    button.addEventListener("click", () => {
+      openAuth("login");
+    });
   });
 
-  $$("[data-close-modal]").forEach(button => {
-    button.addEventListener("click", closeAuth);
+  authTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      openAuth(tab.dataset.auth);
+    });
   });
 
-  $$("[data-auth-tab]").forEach(tab => {
-    tab.addEventListener("click", () => openAuth(tab.dataset.authTab));
-  });
+  if (authClose) {
+    authClose.addEventListener("click", closeAuth);
+  }
+
+  if (authOverlay) {
+    authOverlay.addEventListener("click", closeAuth);
+  }
 
   if (authModal) {
     authModal.addEventListener("click", event => {
-      if (event.target === authModal) closeAuth();
+      if (event.target === authModal) {
+        closeAuth();
+      }
     });
   }
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeAuth();
+    if (event.key === "Escape") {
+      closeAuth();
+    }
   });
 
-  /* -----------------------------
-     FORMULAIRES DE DÉMONSTRATION
-  ----------------------------- */
+  /* =========================================
+     6. FORMULAIRES
+     MODE DÉMONSTRATION
+  ========================================= */
 
-  $$("[data-demo-form]").forEach(form => {
+  [signupForm, loginForm].filter(Boolean).forEach(form => {
+
     form.addEventListener("submit", event => {
+
       event.preventDefault();
 
       if (!form.reportValidity()) return;
 
       const button = $('button[type="submit"]', form);
-      const originalText = button?.textContent;
+
+      const originalText = button
+        ? button.textContent
+        : "";
 
       if (button) {
         button.disabled = true;
-        button.textContent = "Chargement...";
+        button.textContent = "Veuillez patienter...";
       }
 
       setTimeout(() => {
+
         if (button) {
           button.disabled = false;
           button.textContent = originalText;
         }
 
         notify(
-          "Démo : Supabase doit être connecté pour activer les comptes réels.",
-          "info"
+          "Mode démonstration : connectez Supabase pour activer les comptes."
         );
-      }, 600);
+
+      }, 500);
+
     });
+
   });
 
-  /* -----------------------------
-     TARIFS : MENSUEL / ANNUEL
-  ----------------------------- */
+  /* =========================================
+     7. TARIFS MENSUELS / TRIMESTRIELS / ANNUELS
+  ========================================= */
 
   const billingButtons = $$("[data-billing]");
-  const priceElements = $$("[data-price]");
+
+  const priceNodes = $$(".price strong[data-monthly]");
 
   function updateBilling(period) {
+
+    if (!["monthly", "quarterly", "yearly"].includes(period)) {
+      period = "monthly";
+    }
+
     billingButtons.forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.billing === period
-      );
+
+      const active = button.dataset.billing === period;
+
+      button.classList.toggle("active", active);
+
+      button.setAttribute("aria-pressed", String(active));
+
     });
 
-    priceElements.forEach(element => {
-      const monthly = Number(element.dataset.monthly || 0);
-      const yearly = Number(element.dataset.yearly || monthly * 10);
+    priceNodes.forEach(node => {
 
-      const price = period === "yearly" ? yearly : monthly;
+      const amount =
+        node.dataset[period] ||
+        node.dataset.monthly ||
+        "0";
 
-      element.textContent = new Intl.NumberFormat("fr-FR").format(price);
+      node.textContent =
+        Number(amount).toLocaleString("fr-FR");
+
     });
 
-    $$("[data-billing-label]").forEach(label => {
-      label.textContent =
-        period === "yearly" ? "Par an" : "Par mois";
-    });
   }
 
   billingButtons.forEach(button => {
+
     button.addEventListener("click", () => {
       updateBilling(button.dataset.billing);
     });
+
   });
 
-  /* -----------------------------
-     SLIDER : TARIF DYNAMIQUE
-  ----------------------------- */
+  if (billingButtons.length) {
 
-  const usageSlider = $("[data-usage-slider]");
-  const usageValue = $("[data-usage-value]");
-  const usagePrice = $("[data-usage-price]");
-
-  function updateUsage() {
-    if (!usageSlider) return;
-
-    const value = Number(usageSlider.value);
-    const basePrice = Number(usageSlider.dataset.basePrice || 0);
-    const unitPrice = Number(usageSlider.dataset.unitPrice || 1);
-
-    const total = basePrice + value * unitPrice;
-
-    if (usageValue) usageValue.textContent = value.toLocaleString("fr-FR");
-
-    if (usagePrice) {
-      usagePrice.textContent = total.toLocaleString("fr-FR");
-    }
-  }
-
-  if (usageSlider) {
-    usageSlider.addEventListener("input", updateUsage);
-    updateUsage();
-  }
-
-  /* -----------------------------
-     CONSTRUIRE SON FORFAIT
-  ----------------------------- */
-
-  const packOptions = $$("[data-pack-option]");
-  const packTotal = $("[data-pack-total]");
-
-  function updatePack() {
-    let total = 0;
-
-    packOptions.forEach(option => {
-      if (option.checked) {
-        total += Number(option.dataset.price || 0);
-      }
-    });
-
-    if (packTotal) {
-      packTotal.textContent = total.toLocaleString("fr-FR");
-    }
-
-    document.dispatchEvent(
-      new CustomEvent("tijara:pack-change", {
-        detail: { total }
-      })
+    const activeButton = billingButtons.find(button =>
+      button.classList.contains("active")
     );
+
+    updateBilling(
+      activeButton
+        ? activeButton.dataset.billing
+        : "monthly"
+    );
+
   }
 
-  packOptions.forEach(option => {
-    option.addEventListener("change", updatePack);
-  });
+  /* =========================================
+     8. FAQ
+  ========================================= */
 
-  updatePack();
+  $$("details.faq-item").forEach(item => {
 
-  /* -----------------------------
-     FAQ ACCORDÉON
-  ----------------------------- */
+    item.addEventListener("toggle", () => {
 
-  $$("[data-faq-question]").forEach(question => {
-    question.addEventListener("click", () => {
-      const item = question.closest("[data-faq-item]");
-      if (!item) return;
+      const summary = $("summary", item);
 
-      const wasOpen = item.classList.contains("active");
-
-      $$("[data-faq-item]").forEach(other => {
-        other.classList.remove("active");
-
-        const button = $("[data-faq-question]", other);
-        if (button) button.setAttribute("aria-expanded", "false");
-      });
-
-      if (!wasOpen) {
-        item.classList.add("active");
-        question.setAttribute("aria-expanded", "true");
+      if (summary) {
+        summary.setAttribute(
+          "aria-expanded",
+          String(item.open)
+        );
       }
+
     });
+
   });
 
-  /* -----------------------------
-     ANIMATIONS AU SCROLL
-  ----------------------------- */
+  /* =========================================
+     9. ANIMATIONS AU SCROLL
+  ========================================= */
 
   const revealElements = $$(
     ".reveal, .fade-up, .animate-on-scroll, [data-reveal]"
   );
 
   if ("IntersectionObserver" in window) {
+
     const observer = new IntersectionObserver(entries => {
+
       entries.forEach(entry => {
+
         if (entry.isIntersecting) {
+
           entry.target.classList.add("visible");
+
           observer.unobserve(entry.target);
+
         }
+
       });
+
     }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px"
+      threshold: 0.12
     });
 
-    revealElements.forEach(element => observer.observe(element));
+    revealElements.forEach(element => {
+      observer.observe(element);
+    });
+
   } else {
-    revealElements.forEach(element => element.classList.add("visible"));
+
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+
   }
 
-  /* -----------------------------
-     COMPTEURS ANIMÉS
-  ----------------------------- */
+  /* =========================================
+     10. COMPTEURS ANIMÉS
+  ========================================= */
 
-  const counters = $$("[data-counter]");
+  $$("[data-counter]").forEach(counter => {
 
-  function animateCounter(element) {
-    const target = Number(element.dataset.counter);
-    const duration = 1400;
-    const start = performance.now();
+    const target = Number(counter.dataset.counter);
 
-    function frame(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 4);
+    if (!Number.isFinite(target)) return;
 
-      element.textContent = Math.round(target * eased).toLocaleString("fr-FR");
+    function animateCounter() {
 
-      if (progress < 1) requestAnimationFrame(frame);
-    }
+      const start = performance.now();
+      const duration = 1200;
 
-    requestAnimationFrame(frame);
-  }
+      function update(now) {
 
-  if ("IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
+        const progress = Math.min(
+          (now - start) / duration,
+          1
+        );
+
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        counter.textContent = Math.round(
+          target * eased
+        ).toLocaleString("fr-FR");
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
         }
-      });
-    });
 
-    counters.forEach(counter => counterObserver.observe(counter));
-  }
+      }
 
-  /* -----------------------------
-     AVANT / APRÈS
-  ----------------------------- */
+      requestAnimationFrame(update);
 
-  const comparisonSlider = $("[data-comparison-slider]");
-  const comparisonAfter = $("[data-comparison-after]");
-
-  function updateComparison() {
-    if (!comparisonSlider || !comparisonAfter) return;
-
-    const value = comparisonSlider.value;
-    comparisonAfter.style.clipPath = `inset(0 ${100 - value}% 0 0)`;
-  }
-
-  if (comparisonSlider) {
-    comparisonSlider.addEventListener("input", updateComparison);
-    updateComparison();
-  }
-
-  /* -----------------------------
-     RECHERCHE TEMPORISÉE
-  ----------------------------- */
-
-  const searchInputs = $$("[data-search-input]");
-
-  searchInputs.forEach(input => {
-    const performSearch = debounce(value => {
-      const query = value.trim().toLowerCase();
-
-      const target = input.dataset.searchTarget;
-      if (!target) return;
-
-      $$(target).forEach(item => {
-        const content = item.textContent.toLowerCase();
-        item.hidden = query.length > 0 && !content.includes(query);
-      });
-    }, 300);
-
-    input.addEventListener("input", event => {
-      performSearch(event.target.value);
-    });
-  });
-
-  /* -----------------------------
-     IMAGES : CHARGEMENT DIFFÉRÉ
-  ----------------------------- */
-
-  $$("img").forEach(image => {
-    if (!image.hasAttribute("loading")) {
-      image.loading = "lazy";
     }
 
-    image.decoding = "async";
-  });
+    if ("IntersectionObserver" in window) {
 
-  /* -----------------------------
-     BOUTONS RETOUR EN HAUT
-  ----------------------------- */
+      const observer = new IntersectionObserver(entries => {
 
-  $$("[data-scroll-top]").forEach(button => {
-    button.addEventListener("click", () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+        if (entries.some(entry => entry.isIntersecting)) {
+
+          animateCounter();
+          observer.disconnect();
+
+        }
+
       });
-    });
+
+      observer.observe(counter);
+
+    } else {
+
+      animateCounter();
+
+    }
+
   });
 
-  /* -----------------------------
-     LIENS ANCRES FLUIDES
-  ----------------------------- */
+  /* =========================================
+     11. LIENS ET DÉFILEMENT FLUIDE
+  ========================================= */
 
   $$('a[href^="#"]').forEach(link => {
+
     link.addEventListener("click", event => {
-      const id = link.getAttribute("href");
-      const target = id && $(id);
+
+      const selector = link.getAttribute("href");
+
+      if (!selector || selector === "#") return;
+
+      const target = $(selector);
 
       if (!target) return;
 
@@ -537,23 +445,60 @@ document.addEventListener("DOMContentLoaded", () => {
         behavior: "smooth",
         block: "start"
       });
+
     });
+
   });
 
-  /* -----------------------------
-     ANNÉE AUTOMATIQUE
-  ----------------------------- */
+  /* =========================================
+     12. IMAGES
+  ========================================= */
+
+  $$("img").forEach(image => {
+
+    if (!image.hasAttribute("loading")) {
+      image.loading = "lazy";
+    }
+
+    image.decoding = "async";
+
+  });
+
+  /* =========================================
+     13. RETOUR EN HAUT
+  ========================================= */
+
+  $$("[data-scroll-top]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
+
+  });
+
+  /* =========================================
+     14. ANNÉE AUTOMATIQUE
+  ========================================= */
 
   $$("[data-current-year]").forEach(element => {
+
     element.textContent = new Date().getFullYear();
+
   });
 
-  /* -----------------------------
-     FIN INITIALISATION
-  ----------------------------- */
+  /* =========================================
+     15. FIN DE L'INITIALISATION
+  ========================================= */
 
-  document.documentElement.classList.add("js-ready");
+  hidePreloader();
 
-  console.log("Tijara : interface initialisée avec succès.");
+  console.log(
+    "TIJARA : JavaScript initialisé correctement."
+  );
 
 });
