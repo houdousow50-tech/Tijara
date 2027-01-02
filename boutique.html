@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boutique</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b id="sn">Boutique</b><span class="small">Paiement à la livraison</span></header>
+<main><p id="msg" role="status"></p><div id="list" class="grid"></div>
+<article id="page" hidden><img id="pi" alt=""><h1 id="pn"></h1><p><b id="pp" style="font-size:28px"></b> <s id="pc"></s> <mark id="off"></mark></p><ul id="pd"></ul><p id="left" class="small"></p>
+<form id="order" class="card"><h3>Commander</h3><select name="qty" id="qty" aria-label="Quantité"></select><input name="p_name" placeholder="Ton nom" minlength="2" required><input name="p_phone" type="tel" placeholder="Téléphone" pattern="[0-9+ ]{8,20}" required><input name="p_city" placeholder="Ville" required><input name="p_address" placeholder="Quartier, repère"><button>Confirmer la commande</button></form>
+<a class="btn" id="wa" hidden>Poser une question sur WhatsApp</a>
+<details class="card"><summary>Quand est-ce que je paie ?</summary>À la livraison.</details>
+<details class="card"><summary>Comment ça se passe ?</summary>Le vendeur t’appelle pour confirmer, puis il livre.</details>
+<a href="#order" id="sticky" class="btn">Commander</a></article></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="app.js"></script>
+<script>
+(async()=>{const q=new URLSearchParams(location.search);
+ const shop=(await db.from('shops').select().eq('slug',q.get('s')).maybeSingle()).data;if(!shop)return say('Boutique introuvable.');
+ $('sn').textContent=document.title=shop.name;
+ const ps=(await db.from('products').select().eq('shop_id',shop.id).eq('active',true).order('created_at',{ascending:false})).data||[];
+ const p=ps.find(x=>x.id==q.get('p'))||(ps.length==1&&ps[0]);
+ if(!p){$('list').innerHTML=ps.map(x=>`<a class="card" href="?s=${esc(shop.slug)}&p=${x.id}"><img src="${esc(x.images[0])}" alt=""><b>${esc(x.name)}</b><div>${mru(x.price)}</div></a>`).join('')||'Aucun produit pour le moment.';return}
+ $('page').hidden=false;$('pi').src=p.images[0]||'';$('pi').alt=$('pn').textContent=p.name;$('pp').textContent=mru(p.price);
+ $('off').hidden=true;if(p.compare_price>p.price){$('pc').textContent=mru(p.compare_price);$('off').textContent='−'+Math.round(100-p.price*100/p.compare_price)+' %';$('off').hidden=false}
+ $('pd').innerHTML=(p.description||'').split('\n').filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('');
+ $('left').textContent=!p.stock?'Rupture de stock':p.stock<=5?'Plus que '+p.stock+' en stock':'En stock';
+ $('order').hidden=$('sticky').hidden=!p.stock;
+ $('qty').innerHTML=Array.from({length:Math.min(5,p.stock)},(_,i)=>`<option value="${i+1}">Quantité ${i+1} : ${mru(p.price*(i+1))}</option>`).join('');
+ const n=(shop.whatsapp||'').replace(/\D/g,'');if(n){$('wa').hidden=false;$('wa').href='https://wa.me/'+n+'?text='+encodeURIComponent('Bonjour, une question sur '+p.name)}
+ $('order').onsubmit=async e=>{e.preventDefault();const {qty,...v}=val(e.target),b=e.target.querySelector('button');b.disabled=true;
+  const {error}=await db.rpc('place_order',{...v,p_slug:shop.slug,p_items:[{id:p.id,qty:+qty}]});
+  if(error){b.disabled=false;return say(error.message.includes('too_many')?'Trop de commandes, réessaie plus tard.':'Commande impossible, vérifie tes informations.')}
+  say('Commande envoyée. Le vendeur va t’appeler.')};
+})();
+</script></body></html>

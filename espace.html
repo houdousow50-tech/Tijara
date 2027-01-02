@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RIZQI, mon espace</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>rizqi</b><a id="out" href="#" hidden>Se déconnecter</a></header>
+<main><p id="msg" role="status"></p>
+<form id="auth" class="card" hidden><h2>Mon espace</h2><input name="email" type="email" placeholder="E-mail" required><input name="password" type="password" placeholder="Mot de passe (8 caractères min.)" minlength="8" required><button value="in">Se connecter</button><button value="up">Créer mon compte</button></form>
+<form id="shop" class="card" hidden><h2>Crée ta boutique</h2><input name="name" placeholder="Nom de la boutique" required minlength="2"><input name="slug" placeholder="Adresse, ex. chez-houdou" pattern="[a-z0-9][a-z0-9\-]{1,38}[a-z0-9]" autocapitalize="off" required><input name="whatsapp" type="tel" placeholder="WhatsApp, ex. 222 XX XX XX XX"><button>Créer</button></form>
+<div id="dash" hidden><div class="card"><h2 id="sn"></h2><p id="stats"></p><a class="btn" id="see">Voir ma boutique</a><button id="share">Copier le lien</button></div>
+<h3>Commandes</h3><div id="olist"></div>
+<form id="prod" class="card"><h3>Ajouter un produit</h3><input name="name" placeholder="Nom" required><textarea name="description" placeholder="Un avantage par ligne"></textarea><input name="price" type="number" min="0" placeholder="Prix en MRU" required><input name="compare_price" type="number" min="0" placeholder="Ancien prix réel (facultatif)"><input name="stock" type="number" min="0" placeholder="Stock" required><input name="photo" type="file" accept="image/*" required><button>Publier</button></form>
+<h3>Produits</h3><div id="plist" class="grid"></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="app.js"></script>
+<script>
+let me,shop;const ST={new:'Nouvelle',confirmed:'Confirmée',shipping:'En route',delivered:'Livrée',cancelled:'Annulée'};
+async function load(){
+ me=(await db.auth.getSession()).data.session?.user;
+ $('auth').hidden=!!me;$('out').hidden=!me;$('shop').hidden=$('dash').hidden=true;
+ if(!me)return;
+ const r=await db.from('shops').select().eq('owner_id',me.id).limit(1);if(r.error)return say(r.error.message);
+ shop=r.data[0];$('shop').hidden=!!shop;$('dash').hidden=!shop;if(!shop)return;
+ $('sn').textContent=shop.name;$('see').href='boutique.html?s='+shop.slug;
+ const [p,o]=await Promise.all([db.from('products').select().eq('shop_id',shop.id).order('created_at',{ascending:false}),db.from('orders').select('*,order_items(name,qty)').eq('shop_id',shop.id).order('created_at',{ascending:false})]);
+ if(p.error||o.error)return say('Chargement impossible.');
+ $('stats').textContent=o.data.length+' commandes · '+mru(o.data.filter(x=>x.status=='delivered').reduce((a,x)=>a+x.total,0))+' livrés';
+ $('plist').innerHTML=p.data.map(x=>`<div class="card"><img src="${esc(x.images[0])}" alt=""><b>${esc(x.name)}</b><div>${mru(x.price)}</div><div class="small">Stock : ${x.stock}</div><button data-del="${x.id}">Supprimer</button></div>`).join('');
+ $('olist').innerHTML=o.data.map(x=>`<div class="card"><b>${esc(x.customer_name)}</b> · ${mru(x.total)}<div>${x.order_items.map(i=>i.qty+' × '+esc(i.name)).join(', ')}</div><div class="small">${esc(x.city)} ${esc(x.address)}</div><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a><select data-o="${x.id}">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k==x.status?' selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'<p class="small">Aucune commande pour le moment.</p>';
+}
+$('auth').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value=='up',v=val(e.target);const {data,error}=up?await db.auth.signUp(v):await db.auth.signInWithPassword(v);say(error?error.message:up&&!data.session?'Confirme ton e-mail pour continuer.':'');load()};
+$('out').onclick=async e=>{e.preventDefault();await db.auth.signOut();load()};
+$('shop').onsubmit=async e=>{e.preventDefault();const {error}=await db.from('shops').insert(val(e.target));say(error&&(error.code=='23505'?'Cette adresse est déjà prise.':error.message));load()};
+$('share').onclick=async()=>{await navigator.clipboard.writeText($('see').href);say('Lien copié.')};
+async function shrink(f){const i=await createImageBitmap(f),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.8))}
+$('prod').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),v=val(f);b.disabled=true;say('Envoi…');
+ try{const path=me.id+'/'+crypto.randomUUID()+'.jpg',s=db.storage.from('images');let r=await s.upload(path,await shrink(v.photo),{contentType:'image/jpeg'});if(r.error)throw r.error;
+ r=await db.from('products').insert({shop_id:shop.id,name:v.name,description:v.description,price:+v.price,compare_price:v.compare_price?+v.compare_price:null,stock:+v.stock,images:[s.getPublicUrl(path).data.publicUrl]});if(r.error)throw r.error;
+ f.reset();say('Produit publié.');await load()}catch(x){say(x.message)}b.disabled=false};
+$('plist').onclick=async e=>{const id=e.target.dataset.del;if(id&&confirm('Supprimer ce produit ?')){const r=await db.from('products').delete().eq('id',id);say(r.error?.message);load()}};
+$('olist').onchange=async e=>{const {error}=await db.from('orders').update({status:e.target.value}).eq('id',e.target.dataset.o);say(error?(error.code=='23514'?'Stock insuffisant.':error.message):'Commande mise à jour.');load()};
+load();
+</script></body></html>
