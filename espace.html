@@ -1,0 +1,107 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RIZQI, mon espace</title><link rel="stylesheet" href="style.css">
+<style>
+@keyframes in{from{opacity:0;transform:translateY(20px)}}.v>*{animation:in .5s cubic-bezier(.2,.8,.2,1) both}.v>:nth-child(2){animation-delay:.07s}.v>:nth-child(3){animation-delay:.14s}.v>:nth-child(n+4){animation-delay:.2s}
+main{padding-bottom:120px}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em}button,.btn{transition:transform .15s}button:active,.btn:active{transform:scale(.95)}
+.bar{height:6px;border-radius:9px;background:#8883;overflow:hidden}.bar i{display:block;height:100%;background:var(--l);transition:width .6s}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:26px;padding:6px;box-shadow:0 10px 30px #0005;z-index:5}
+nav button,.chips button,.ghost{background:none;color:var(--ink);margin:0;font-size:13px;padding:11px 4px;border-radius:20px}nav .on,.chips .on{background:var(--l);color:#0A4533}
+.chips{display:flex;gap:6px;overflow-x:auto}.chips button{width:auto;white-space:nowrap;padding:8px 14px;border:1px solid #8885}
+.k b{display:block;font-size:30px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .card{margin:12px 0}.two .k b{font-size:22px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}.chart i{flex:1;min-height:4px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--l),#0A4533);transform-origin:bottom;animation:grow .8s both}@keyframes grow{from{transform:scaleY(0)}}
+.drop{display:grid;place-items:center;position:relative;aspect-ratio:4/3;border:2px dashed #8886;border-radius:20px;overflow:hidden;text-align:center}.drop img{position:absolute;inset:0;height:100%}.drop input{position:absolute;inset:0;opacity:0}
+.steps div{padding:10px 0;opacity:.3;transition:.4s}.steps .on{opacity:1}.steps .on:before{content:"✓ "}#msg{bottom:96px}
+</style></head><body>
+<header><b>rizqi</b><a id="out" href="#" hidden>Se déconnecter</a></header>
+<main><p id="msg" role="status"></p><div id="app"></div></main><nav id="nav" hidden></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="app.js"></script>
+<script>
+let me,shop,P=[],O=[],days=0,flt='all';
+const ST={new:'Nouvelle',confirmed:'Confirmée',shipping:'En route',delivered:'Livrée',cancelled:'Annulée'};
+const toast=m=>{say(m);clearTimeout(toast.t);toast.t=setTimeout(()=>say(),3500)};
+const show=h=>{$('app').innerHTML='<div class="v">'+h+'</div>';scrollTo(0,0)};
+const all=s=>$('app').querySelectorAll(s);
+const ok=r=>{if(r.error)throw r.error;return r.data};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40).replace(/^-+|-+$/g,'');
+const url=()=>new URL('boutique.html?s='+shop.slug,location).href;
+const chips=(items,cur)=>'<div class="chips">'+items.map(([k,l])=>`<button data-c="${k}"${k==cur?' class="on"':''}>${l}</button>`).join('')+'</div>';
+const head=(n,t,s)=>`<div class="bar"><i style="width:${n*33}%"></i></div><h1>${t}</h1><p>${s}</p>`;
+async function boot(){
+ me=(await db.auth.getSession()).data.session?.user;$('out').hidden=!me;$('nav').hidden=true;
+ if(!me)return auth();
+ shop=ok(await db.from('shops').select().eq('owner_id',me.id).limit(1))[0];
+ if(!shop)return step1({});
+ await refresh();go('home');
+}
+async function refresh(){
+ P=ok(await db.from('products').select().eq('shop_id',shop.id).order('created_at',{ascending:false}));
+ O=ok(await db.from('orders').select('*,order_items(name,qty)').eq('shop_id',shop.id).order('created_at',{ascending:false}));
+}
+function auth(){
+ show(`<h1>Ton commerce,<br>ton rizq.</h1><p>Crée ta boutique en une minute.</p><form id="f" class="card"><input name="email" type="email" placeholder="E-mail" required><input name="password" type="password" placeholder="Mot de passe (8 caractères min.)" minlength="8" required><button value="up">Créer mon compte</button><button value="in" class="ghost">J’ai déjà un compte</button></form>`);
+ $('f').onsubmit=async e=>{e.preventDefault();const v=val(e.target),up=e.submitter?.value=='up';const r=up?await db.auth.signUp(v):await db.auth.signInWithPassword(v);if(r.error)return toast(up?'Inscription impossible : '+r.error.message:'E-mail ou mot de passe incorrect.');boot()};
+}
+function step1(d){
+ show(head(1,'Comment s’appelle ta boutique ?','Tu pourras changer le nom plus tard.')+`<form id="f"><input id="n" placeholder="Nom de la boutique" minlength="2" maxlength="60" value="${esc(d.name)}" required><input id="s" placeholder="Adresse, ex. chez-houdou" autocapitalize="off" autocorrect="off" value="${esc(d.slug)}" required><p class="small">L’adresse termine ton lien (lettres latines).</p><button>Continuer</button></form>`);
+ $('n').oninput=()=>$('s').value=slugify($('n').value);
+ $('f').onsubmit=e=>{e.preventDefault();const slug=slugify($('s').value);if(slug.length<3)return toast('Adresse trop courte : 3 lettres minimum.');step2({...d,name:$('n').value.trim(),slug})};
+}
+function step2(d){
+ show(head(2,'Où te joindre ?','Tes clients pourront t’écrire sur WhatsApp.')+`<form id="f"><input id="w" type="tel" placeholder="WhatsApp, ex. 222 XX XX XX XX"><p class="small">🇲🇷 Mauritanie, prix en MRU</p><button>Créer ma boutique</button></form><button id="b" class="ghost">Retour</button>`);
+ $('b').onclick=()=>step1(d);
+ $('f').onsubmit=async e=>{e.preventDefault();const r=await db.from('shops').insert({name:d.name,slug:d.slug,whatsapp:$('w').value}).select().single();
+  if(r.error){toast(r.error.code=='23505'?'Cette adresse est déjà prise.':r.error.message);return step1(d)}shop=r.data;productForm(true)};
+}
+function productForm(first){
+ show((first?head(3,'Ton premier produit','Une photo, un nom, un prix.'):'<h1>Nouveau produit</h1>')+`<form id="f"><label class="drop"><span>📷<br>Ajoute la photo</span><img id="pv" alt="" hidden><input name="photo" type="file" accept="image/*" required></label><input name="name" placeholder="Nom du produit" required><textarea name="description" placeholder="Un avantage par ligne"></textarea><div class="two"><input name="price" type="number" min="0" placeholder="Prix MRU" required><input name="stock" type="number" min="0" placeholder="Stock" required></div><input name="compare_price" type="number" min="0" placeholder="Ancien prix réel (facultatif)"><button>Publier</button></form><button id="b" class="ghost">${first?'Plus tard':'Annuler'}</button>`);
+ $('f').photo.onchange=e=>{const f=e.target.files[0];if(f){$('pv').src=URL.createObjectURL(f);$('pv').hidden=false}};
+ $('b').onclick=async()=>{await refresh();go(first?'home':'products')};
+ $('f').onsubmit=e=>{e.preventDefault();publish(val(e.target),first)};
+}
+async function shrink(f){const i=await createImageBitmap(f),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.8))}
+async function publish(v,first){
+ const box=$('app').firstElementChild;box.hidden=true;
+ $('app').insertAdjacentHTML('beforeend','<div class="v"><h1>Ta page se crée…</h1><div class="bar"><i id="pg" style="width:5%"></i></div><div class="card steps" id="st"><div>Photo optimisée</div><div>Photo envoyée</div><div>Produit en ligne</div></div></div>');
+ const pr=$('app').lastElementChild,tick=async i=>{$('st').children[i].className='on';$('pg').style.width=(i+1)*33.4+'%';await wait(500)};
+ try{const img=await shrink(v.photo);await tick(0);
+  const path=me.id+'/'+crypto.randomUUID()+'.jpg',s=db.storage.from('images');ok(await s.upload(path,img,{contentType:'image/jpeg'}));await tick(1);
+  ok(await db.from('products').insert({shop_id:shop.id,name:v.name,description:v.description,price:Math.round(v.price),stock:Math.round(v.stock),compare_price:v.compare_price?Math.round(v.compare_price):null,images:[s.getPublicUrl(path).data.publicUrl]}));await tick(2);
+  await refresh();go(first?'shop':'products');toast(first?'Ta boutique est prête.':'Produit publié.')
+ }catch(x){pr.remove();box.hidden=false;toast('Échec : '+x.message)}
+}
+function go(t){
+ $('nav').hidden=false;
+ $('nav').innerHTML=[['home','Accueil'],['orders','Commandes'],['products','Produits'],['shop','Boutique']].map(([k,l])=>`<button data-t="${k}"${k==t?' class="on"':''}>${l}</button>`).join('');
+ ({home,orders,products,shop:settings})[t]();
+}
+function home(){
+ const L=O.filter(o=>o.status!='cancelled'&&(!days||Date.now()-new Date(o.created_at)<days*864e5)),D=L.filter(o=>o.status=='delivered'),sum=a=>a.reduce((n,o)=>n+o.total,0);
+ const bars=[6,5,4,3,2,1,0].map(n=>{const d=new Date(Date.now()-n*864e5).toDateString();return sum(O.filter(o=>o.status!='cancelled'&&new Date(o.created_at).toDateString()==d))}),max=Math.max(...bars,1);
+ show(`<h1>${esc(shop.name)}</h1>${chips([[7,'7 jours'],[30,'30 jours'],[0,'Depuis toujours']],days)}<div class="card k">Chiffre d’affaires<b data-n="${sum(L)}" data-u=" MRU">0</b></div><div class="two"><div class="card k">Encaissé<b data-n="${sum(D)}" data-u=" MRU">0</b></div><div class="card k">Taux de livraison<b data-n="${L.length?Math.round(D.length/L.length*100):0}" data-u=" %">0</b></div></div><div class="card">Ventes des 7 derniers jours<div class="chart">${bars.map(b=>`<i style="height:${b/max*100}%"></i>`).join('')}</div></div><button id="see">Nouvelles commandes : ${O.filter(o=>o.status=='new').length}</button>`);
+ $('see').onclick=()=>{flt='new';go('orders')};
+ all('[data-c]').forEach(b=>b.onclick=()=>{days=+b.dataset.c;home()});
+ all('[data-n]').forEach(el=>{const t0=performance.now(),step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=Math.round(el.dataset.n*(1-(1-k)**3)).toLocaleString('fr-FR')+el.dataset.u;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+function orders(){
+ const L=O.filter(o=>flt=='all'||o.status==flt);
+ show(`<h1>Commandes</h1>${chips(Object.entries({all:'Toutes',...ST}),flt)}<div>${L.map(o=>{let p=o.phone.replace(/\D/g,'');if(p.length==8)p='222'+p;return `<div class="card"><b>${esc(o.customer_name)}</b> · ${mru(o.total)}<div>${o.order_items.map(i=>i.qty+' × '+esc(i.name)).join(', ')}</div><div class="small">${esc(o.city)} ${esc(o.address)}, ${new Date(o.created_at).toLocaleDateString('fr-FR')}</div><div class="two"><a class="btn" href="tel:${esc(o.phone)}">Appeler</a><a class="btn" href="https://wa.me/${p}">WhatsApp</a></div><select data-o="${o.id}" aria-label="Statut">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k==o.status?' selected':''}>${v}</option>`).join('')}</select></div>`}).join('')||'<p>Aucune commande ici.</p>'}</div><button id="x">Exporter (CSV)</button>`);
+ all('[data-c]').forEach(b=>b.onclick=()=>{flt=b.dataset.c;orders()});
+ all('select').forEach(s=>s.onchange=async()=>{const {error}=await db.from('orders').update({status:s.value}).eq('id',s.dataset.o);toast(error?(error.code=='23514'?'Stock insuffisant.':error.message):'Statut mis à jour.');await refresh();orders()});
+ $('x').onclick=()=>{const q=x=>'"'+String(x??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const csv=[['Date','Client','Téléphone','Ville','Total MRU','Statut'],...O.map(o=>[o.created_at.slice(0,10),o.customer_name,o.phone,o.city,o.total,ST[o.status]])].map(r=>r.map(q).join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='commandes.csv';a.click()};
+}
+function products(){
+ show(`<h1>Produits</h1><button id="add">+ Ajouter un produit</button><div class="grid">${P.map(p=>`<div class="card"><img src="${esc(p.images[0])}" alt=""><b>${esc(p.name)}</b><label class="small">Prix MRU<input type="number" min="0" value="${p.price}" data-id="${p.id}" data-k="price"></label><label class="small">Stock<input type="number" min="0" value="${p.stock}" data-id="${p.id}" data-k="stock"></label><button data-del="${p.id}" class="ghost">Supprimer</button></div>`).join('')}</div>`);
+ $('add').onclick=()=>productForm();
+ all('[data-k]').forEach(i=>i.onchange=async()=>{const {error}=await db.from('products').update({[i.dataset.k]:Math.max(0,Math.round(i.value))}).eq('id',i.dataset.id);toast(error?error.message:'Enregistré.')});
+ all('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer ce produit ?'))return;const {error}=await db.from('products').delete().eq('id',b.dataset.del);if(error)return toast(error.message);await refresh();products()});
+}
+function settings(){
+ show(`<h1>Ma boutique</h1><div class="card"><p class="small">${esc(url())}</p><a class="btn" href="${esc(url())}">Voir ma boutique</a><button id="c">Copier le lien</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(url())}">Partager sur WhatsApp</a></div><form id="f" class="card"><label>Nom<input id="n" value="${esc(shop.name)}" minlength="2" required></label><label>WhatsApp<input id="w" type="tel" value="${esc(shop.whatsapp)}"></label><label>Thème<select id="th"><option value="souk">Souk : vif et joyeux</option><option value="prestige">Prestige : luxe</option><option value="nuit">Nuit : tech</option></select></label><a class="btn" id="pvw">Aperçu du thème</a><label>Visibilité<select id="pub"><option value="1">En ligne</option><option value="">Masquée</option></select></label><button>Enregistrer</button></form>`);
+ $('pub').value=shop.published?'1':'';$('th').value=['prestige','nuit'].includes(shop.theme)?shop.theme:'souk';const pv=()=>$('pvw').href=url()+'&t='+$('th').value;$('th').onchange=pv;pv();
+ $('c').onclick=async()=>{await navigator.clipboard.writeText(url());toast('Lien copié.')};
+ $('f').onsubmit=async e=>{e.preventDefault();const r=await db.from('shops').update({theme:$('th').value,name:$('n').value.trim(),whatsapp:$('w').value,published:!!$('pub').value}).eq('id',shop.id).select().single();if(r.error)return toast(r.error.message);shop=r.data;toast('Enregistré.')};
+}
+$('nav').onclick=async e=>{const t=e.target.dataset.t;if(!t)return;try{await refresh()}catch{toast('Connexion perdue.')}go(t)};
+$('out').onclick=async e=>{e.preventDefault();await db.auth.signOut();boot()};
+boot().catch(e=>toast(e.message));
+</script></body></html>
