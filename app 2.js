@@ -1,0 +1,10 @@
+const db=supabase.createClient('https://kmjtmxtssmjbqcbktmcb.supabase.co','sb_publishable_fsrtf1Ztq82HIyd1EpE-eg_XUoKsaNK');
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let CUR='MRU';
+const mru=n=>Number(n).toLocaleString('fr-FR')+' '+({XOF:'FCFA',XAF:'FCFA',EUR:'€',USD:'$'}[CUR]||CUR);
+const say=m=>{$('msg').textContent=m||''};
+const val=f=>Object.fromEntries(new FormData(f));
+const dial=()=>'<select id="cc" name="cc" aria-label="Pays">'+'MR222 SN221 ML223 CI225 BF226 NE227 TG228 BJ229 GN224 GW245 GM220 CV238 GH233 NG234 LR231 SL232'.split(' ').map(x=>{const c=x.slice(0,2),n=x.slice(2);return `<option value="${n}">${String.fromCodePoint(...[...c].map(l=>127397+l.charCodeAt()))} ${new Intl.DisplayNames('fr',{type:'region'}).of(c)} +${n}</option>`}).join('')+'</select>';
+const phone=(cc,v)=>{let d=v.replace(/\D/g,'');if(d.startsWith(cc)&&d.length>9)d=d.slice(cc.length);return d?'+'+cc+d:''};
+const curSel=c=>'<select id="cur" aria-label="Devise">'+Object.entries({MRU:'Ouguiya (MRU)',XOF:'Franc CFA Ouest',XAF:'Franc CFA Centre',EUR:'Euro (€)',USD:'Dollar ($)',MAD:'Dirham marocain',GNF:'Franc guinéen',NGN:'Naira',GHS:'Cedi',GMD:'Dalasi',CVE:'Escudo cap-verdien'}).map(([k,v])=>`<option value="${k}"${k==c?' selected':''}>${v}</option>`).join('')+'</select>';

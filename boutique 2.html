@@ -1,0 +1,68 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boutique</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{--bg:#f5faf3;--card:#fff;--ink:#0f1f17;--ac:#0f9d4c;--on:#fff;--r:18px;--h:Poppins;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;padding-bottom:100px;overflow-x:hidden}
+body[data-th=prestige]{--bg:#f6f1e8;--card:#fffdf9;--ink:#191410;--ac:#191410;--on:#ecd29b;--r:2px;--h:'Cormorant Garamond'}
+body[data-th=nuit]{--bg:#070b1a;--card:#111833;--ink:#eef1ff;--ac:#5ee6ff;--on:#04101a;--r:24px;--h:'Space Grotesk'}
+h1,h2,h3{font-family:var(--h),serif;line-height:1.15}h1{font-size:28px;margin-top:16px}h2{font-size:23px;text-align:center;margin:30px 0 10px}
+[data-th=prestige] h1{font-size:40px;text-align:center}[data-th=prestige] h2{font-size:32px;font-style:italic}[data-th=prestige] .price{justify-content:center}
+.mq{overflow:hidden;white-space:nowrap;background:var(--ac);color:var(--on);font-size:13px;padding:7px 0}.mq span{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:4;background:var(--card);padding:13px;text-align:center;font:700 22px var(--h),serif;box-shadow:0 1px 0 #8883}
+main{max-width:560px;margin:auto;padding:16px}
+.img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);display:block;animation:zoom .9s both}@keyframes zoom{from{opacity:0;transform:scale(1.08)}}[data-th=nuit] .img{box-shadow:0 0 60px #5ee6ff40}
+.price{display:flex;gap:10px;align-items:center;margin:8px 0}.price b{font-size:30px;color:var(--ac)}.price s{opacity:.5}.off{background:#d6113c;color:#fff;border-radius:30px;padding:2px 10px;font-size:13px}
+.card{display:block;background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 10px 28px #00000012;color:inherit;text-decoration:none}[data-th=prestige] .card{box-shadow:none;border:1px solid #19141026}
+ul{list-style:none}li{padding:4px 0}li:before{content:"✓  ";color:var(--ac);font-weight:700}
+input{width:100%;font:inherit;padding:14px;margin:6px 0;border:1px solid #8886;border-radius:var(--r);background:var(--card);color:var(--ink)}
+.offer{display:flex;justify-content:space-between;align-items:center;border:2px solid #8884;border-radius:var(--r);padding:12px;margin:8px 0;transition:.25s}.offer:has(:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}.offer input{width:auto;margin:0 8px 0 0}
+button,.btn{display:block;width:100%;border:0;border-radius:var(--r);background:var(--ac);color:var(--on);font:700 16px Poppins,sans-serif;padding:15px;margin:8px 0;text-align:center;text-decoration:none;cursor:pointer}button:active{transform:scale(.97)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px;margin:22px 0}.steps i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--ac);color:var(--on);font:700 17px Poppins}
+.sticky{position:fixed;left:10px;right:10px;bottom:10px;width:auto;max-width:540px;margin:auto;z-index:6;box-shadow:0 12px 30px #0006;animation:pulse 2.4s infinite}@keyframes pulse{50%{transform:scale(1.025)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0;padding:10px}
+.r{opacity:0;transform:translateY(26px);transition:.7s}.r.in{opacity:1;transform:none}
+#msg{position:fixed;z-index:9;bottom:90px;left:12px;right:12px;padding:12px;border-radius:12px;background:var(--ink);color:var(--bg);text-align:center}#msg:empty,[hidden]{display:none!important}
+dialog{border:0;margin:auto;padding:28px;width:min(320px,90vw);border-radius:var(--r);background:var(--card);color:var(--ink);text-align:center}dialog::backdrop{background:#000a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nv{display:flex;justify-content:center;gap:22px;padding:10px}.nv a{color:inherit;text-decoration:none;font-weight:600}.hero{text-align:center;grid-column:1/-1}#cd{background:var(--ac);color:var(--on);border-radius:var(--r);padding:10px;text-align:center;font-weight:700}select{width:100%;font:inherit;padding:14px;margin:6px 0;border-radius:var(--r);border:1px solid #8886;background:var(--card);color:var(--ink)}</style></head><body>
+<div class="mq" id="mq"></div><header id="sn">…</header>
+<main><p id="msg" role="status"></p><div id="list" class="grid"></div>
+<article id="page" hidden><img id="pi" class="img" alt=""><h1 id="pn"></h1><div class="price"><b id="pp"></b><s id="pc"></s><span class="off" id="off" hidden></span></div><p id="left"></p><ul class="card" id="pd"></ul>
+<form id="order" class="card r"><h2 style="margin:0 0 8px">Commander</h2><div id="offers"></div><input name="p_name" placeholder="Nom et prénom" minlength="2" required><div id="ccw"></div><input name="p_phone" type="tel" placeholder="Téléphone" pattern="[0-9+ ]{8,20}" required><input name="p_city" placeholder="Ville, ex. Nouakchott" required><input name="p_address" placeholder="Quartier, repère"><button id="go"></button></form>
+<div class="steps r"><div><i>1</i>Tu commandes</div><div><i>2</i>On t’appelle</div><div><i>3</i>Tu reçois et tu paies</div></div>
+<h2 class="r">Questions</h2><details class="card r"><summary>Quand est-ce que je paie ?</summary>À la livraison.</details><details class="card r"><summary>Comment confirmer ?</summary>Le vendeur t’appelle après ta commande.</details>
+<div id="contact" class="r" hidden><a class="btn" id="wa">Écrire sur WhatsApp</a><a class="btn" id="tel">Appeler la boutique</a></div>
+<button class="sticky" id="st" type="button"></button></article></main>
+<dialog id="done"><h3>✅ Commande envoyée</h3><p>Le vendeur va t’appeler pour confirmer.</p><button onclick="done.close()">Fermer</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="app.js"></script>
+<script>
+(async()=>{const q=new URLSearchParams(location.search);
+const shop=(await db.from('shops').select().eq('slug',q.get('s')).maybeSingle()).data;if(!shop)return say('Boutique introuvable.');
+const th=q.get('t')||shop.theme;document.body.dataset.th=['prestige','nuit'].includes(th)?th:'souk';
+CUR=shop.currency;document.title=shop.name;$('sn').innerHTML=(shop.logo_url?`<img src="${esc(shop.logo_url)}" alt="" style="height:34px;vertical-align:middle;margin-right:8px">`:'')+esc(shop.name);
+const t=q.get('t')?'&t='+encodeURIComponent(q.get('t')):'',base='?s='+encodeURIComponent(shop.slug)+t;$('sn').insertAdjacentHTML('afterend',`<nav class="nv"><a href="${base}">Accueil</a><a href="${base}&v=cat">Catalogue</a></nav>`);
+if(shop.meta_pixel){const f=window.fbq=function(){f.callMethod?f.callMethod(...arguments):f.queue.push(arguments)};f.push=f;f.loaded=true;f.version='2.0';f.queue=[];window._fbq=f;const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);fbq('init',shop.meta_pixel);fbq('track','PageView')}
+$('mq').innerHTML='<span>'+`${esc(shop.name)}  •  Paiement à la livraison  •  Commande en ligne  •  `.repeat(8)+'</span>';
+const ps=(await db.from('products').select().eq('shop_id',shop.id).eq('active',true).order('created_at',{ascending:false})).data||[];
+const cat=q.get('v')=='cat',p=!cat&&(ps.find(x=>x.id==q.get('p'))||(ps.length==1&&ps[0]));
+if(!p){const draw=a=>$('list').innerHTML=a.map(x=>`<a class="card" href="${base}&p=${x.id}"><img class="img" src="${esc(x.images[0])}" alt=""><b>${esc(x.name)}</b><div>${mru(x.price)}</div></a>`).join('')||'Aucun produit.';
+ $('list').insertAdjacentHTML('beforebegin',cat?'<input id="sr" type="search" placeholder="Rechercher un produit">':`<div class="card hero"><h1>${esc(shop.name)}</h1><p>Commande en ligne, paie à la livraison.</p><a class="btn" href="${base}&v=cat">Voir le catalogue</a></div>`);
+ draw(cat?ps:ps.slice(0,4));if(cat)$('sr').oninput=e=>draw(ps.filter(x=>x.name.toLowerCase().includes(e.target.value.toLowerCase())));return}
+window.fbq&&fbq('track','ViewContent',{value:p.price,currency:CUR});
+const end=Date.parse(shop.promo_end);if(end>Date.now()){$('left').insertAdjacentHTML('beforebegin','<div id="cd"></div>');const tick=()=>{const s=Math.max(0,Math.floor((end-Date.now())/1000)),z=n=>String(n).padStart(2,'0');$('cd').textContent=s?`La promo se termine dans ${Math.floor(s/86400)} j ${z(Math.floor(s/3600)%24)}:${z(Math.floor(s/60)%60)}:${z(s%60)}`:'Promo terminée'};tick();setInterval(tick,1000)}
+$('page').hidden=false;$('ccw').innerHTML=dial();$('pi').src=p.images[0]||'';$('pi').alt=$('pn').textContent=p.name;$('pp').textContent=mru(p.price);
+if(p.compare_price>p.price){$('pc').textContent=mru(p.compare_price);$('off').textContent='−'+Math.round(100-p.price*100/p.compare_price)+' %';$('off').hidden=false}
+$('left').textContent=!p.stock?'Rupture de stock':p.stock<=5?'Plus que '+p.stock+' en stock':'En stock';
+const lines=(p.description||'').split('\n').filter(Boolean);$('pd').hidden=!lines.length;$('pd').innerHTML=lines.map(l=>`<li>${esc(l)}</li>`).join('');
+$('offers').innerHTML=Array.from({length:Math.min(3,p.stock)},(_,i)=>`<label class="offer"><span><input type="radio" name="qty" value="${i+1}"${i?'':' checked'}>${i+1} pièce${i?'s':''}</span><b>${mru(p.price*(i+1))}</b></label>`).join('');
+const label=()=>$('go').textContent=$('st').textContent='Valider ma commande, '+mru(p.price*($('order').elements.qty?.value||1));
+$('order').hidden=$('st').hidden=!p.stock;if(p.stock){label();$('offers').onchange=label}
+$('st').onclick=()=>{const f=$('order');if(f.checkValidity())f.requestSubmit();else{f.scrollIntoView();f.reportValidity()}};
+const n=(shop.whatsapp||'').replace(/\D/g,'');if(n){$('contact').hidden=false;$('wa').href='https://wa.me/'+n+'?text='+encodeURIComponent('Bonjour, une question sur '+p.name);$('tel').href='tel:+'+n}
+$('order').onsubmit=async e=>{e.preventDefault();const {qty,cc,...v}=val(e.target);v.p_phone=phone(cc,v.p_phone);$('go').disabled=$('st').disabled=true;
+ const {error}=await db.rpc('place_order',{...v,p_slug:shop.slug,p_items:[{id:p.id,qty:+qty}]});
+ if(error){$('go').disabled=$('st').disabled=false;return say(error.message.includes('subscription')?'Cette boutique ne prend pas de commandes pour le moment.':error.message.includes('too_many')?'Trop de commandes, réessaie plus tard.':'Commande impossible, vérifie tes informations.')}
+ say();window.fbq&&fbq('track','Purchase',{value:p.price*qty,currency:CUR});$('st').hidden=true;$('done').showModal()};
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.r').forEach(e=>io.observe(e));
+})();
+</script></body></html>
